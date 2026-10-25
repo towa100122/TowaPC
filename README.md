@@ -2,8 +2,6 @@
 
 TowaPCの公式Webサイトです。
 
-「What lasts? What changes?」を掲げ、難しい未来を少し近く、手に届くようにするためのものづくりを紹介しています。
-
 ## サイトの内容
 
 - TowaPCのProductsと開発プロジェクト
