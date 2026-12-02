@@ -354,6 +354,9 @@ body.dialog-open {
   outline-offset: 2px;
 }
 .catalog-search button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   flex: none;
   min-height: 36px;
   border: 0;
@@ -362,6 +365,11 @@ body.dialog-open {
   background: var(--ink);
   color: var(--paper);
   font: inherit;
+}
+.catalog-search button .icon,
+.catalog-sort > .icon {
+  width: 18px;
+  height: 18px;
 }
 
 .product-row .card-heading-separator,

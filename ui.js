@@ -51,6 +51,21 @@ export function icon(name) {
   return `<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${path}"></path></svg></span>`;
 }
 
+// Google Material Symbols Outlined, Apache-2.0. See assets/material-symbols-LICENSE.txt.
+const materialSymbolPaths = {
+  search:
+    "M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z",
+  sort: "M120-240v-80h240v80H120Zm0-200v-80h480v80H120Zm0-200v-80h720v80H120Z",
+  grid_view:
+    "M120-520v-320h320v320H120Zm0 400v-320h320v320H120Zm400-400v-320h320v320H520Zm0 400v-320h320v320H520ZM200-600h160v-160H200v160Zm400 0h160v-160H600v160Zm0 400h160v-160H600v160Zm-400 0h160v-160H200v160Zm400-400Zm0 240Zm-240 0Zm0-240Z",
+  view_list:
+    "M360-240h440v-107H360v107ZM160-613h120v-107H160v107Zm0 187h120v-107H160v107Zm0 186h120v-107H160v107Zm200-186h440v-107H360v107Zm0-187h440v-107H360v107ZM160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Z",
+};
+
+export function materialSymbol(name) {
+  return `<span class="icon" aria-hidden="true"><svg viewBox="0 -960 960 960"><path d="${materialSymbolPaths[name]}"></path></svg></span>`;
+}
+
 export function brandIcon(name) {
   const safeName = escapeHtml(name);
   return `<img class="brand-icon brand-${safeName}" src="/assets/social-${safeName}.svg" alt="" aria-hidden="true">`;

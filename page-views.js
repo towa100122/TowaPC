@@ -7,7 +7,13 @@ import {
 } from "./site-data.js";
 import { renderLegalMarkdown } from "./legal-markdown.js";
 import { newsTagLabels, productTypeLabels } from "./site-schema.js";
-import { brandIcon, icon, image, textWithBreaks } from "./ui.js";
+import {
+  brandIcon,
+  icon,
+  image,
+  materialSymbol,
+  textWithBreaks,
+} from "./ui.js";
 
 export const routes = [
   ["/", "Home"],
@@ -299,12 +305,12 @@ function home() {
 function catalogSearch(label) {
   return `<form class="catalog-search" role="search">
     <input type="search" placeholder="検索" aria-label="${label}を検索" data-catalog-search>
-    <button type="submit">検索</button>
+    <button type="submit">${materialSymbol("search")}検索</button>
   </form>`;
 }
 
 function catalogSort(kind) {
-  return `<label class="catalog-sort">並び順
+  return `<label class="catalog-sort">${materialSymbol("sort")}並び順
     <select data-catalog-sort>
       <option value="default">標準</option>
       <option value="az">A → Z</option>
@@ -330,8 +336,8 @@ function products() {
         <div class="filters">${filters}</div>
         ${catalogSort("product")}
         <div class="view-switch" role="group" aria-label="製品の表示形式">
-          <button class="view-button ${view === "grid" ? "active" : ""}" data-product-view="grid" aria-pressed="${view === "grid"}">${icon("grid")}グリッド</button>
-          <button class="view-button ${view === "list" ? "active" : ""}" data-product-view="list" aria-pressed="${view === "list"}">${icon("list")}リスト</button>
+          <button class="view-button ${view === "grid" ? "active" : ""}" data-product-view="grid" aria-pressed="${view === "grid"}">${materialSymbol("grid_view")}グリッド</button>
+          <button class="view-button ${view === "list" ? "active" : ""}" data-product-view="list" aria-pressed="${view === "list"}">${materialSymbol("view_list")}リスト</button>
         </div>
       </div>
       <div id="product-results">${productResults(site.products, view)}</div>
@@ -352,8 +358,8 @@ function news() {
         <div class="filters">${filters}</div>
         ${catalogSort("news")}
         <div class="view-switch" role="group" aria-label="お知らせの表示形式">
-          <button class="view-button ${view === "grid" ? "active" : ""}" data-news-view="grid" aria-pressed="${view === "grid"}">${icon("grid")}グリッド</button>
-          <button class="view-button ${view === "list" ? "active" : ""}" data-news-view="list" aria-pressed="${view === "list"}">${icon("list")}リスト</button>
+          <button class="view-button ${view === "grid" ? "active" : ""}" data-news-view="grid" aria-pressed="${view === "grid"}">${materialSymbol("grid_view")}グリッド</button>
+          <button class="view-button ${view === "list" ? "active" : ""}" data-news-view="list" aria-pressed="${view === "list"}">${materialSymbol("view_list")}リスト</button>
         </div>
       </div>
       <div id="news-results">${newsResults(site.news, view)}</div>
