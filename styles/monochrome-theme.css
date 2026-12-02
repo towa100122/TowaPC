@@ -247,7 +247,6 @@
 }
 
 :root[data-surface="monochrome"]:not([data-theme="dark"]) .badge {
-  border: 1px solid #111;
   background: #111;
   color: #fff;
 }
@@ -291,9 +290,12 @@
 }
 
 :root[data-theme="dark"][data-surface="monochrome"] .badge {
-  border: 1px solid #666;
   background: #1b1b1b;
   color: #fff;
+}
+
+:root[data-surface="monochrome"] .filter[data-tag] {
+  border-color: transparent;
 }
 
 /* Appearance motion preview */

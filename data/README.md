@@ -65,7 +65,15 @@ example,2026.09.19,update,更新のお知らせ,"本文です。\n次の行で�
 
 閲覧数順は、アクセス解析に同意した訪問者の閲覧をサイト全体で集計して使います。Newsは記事ページ、Productsは製品の詳細を開いた回数です。先頭に固定した項目は引き続き優先します。
 
-集計を更新するには、Data APIが有効なGA4のプロパティIDを `GA_PROPERTY_ID` に、プロパティを閲覧できる `analytics.readonly` スコープのOAuthアクセストークンを `GA_ACCESS_TOKEN` に設定します。`bun run sync:views` で `data/catalog-views.json` を更新し、`bun run sync-pages` で一覧に反映して公開します。トークンはリポジトリに保存しません。
+### 閲覧数を自動更新する初期設定
+
+1. Google Cloudで **Google Analytics Data API** と **IAM Service Account Credentials API** を有効にします。集計用のサービスアカウントを作り、そのアカウント自身に `Service Account Token Creator` ロールを付け、JSON鍵を発行します。
+2. GA4の「管理」→「プロパティのアクセス管理」で、サービスアカウントのメールアドレスを **閲覧者（Viewer）** として追加します。「プロパティの詳細」にある数字のプロパティIDを控えます。
+3. GitHubリポジトリの「Settings」→「Secrets and variables」→「Actions」で、Variablesに `GA_PROPERTY_ID`、SecretsにJSON鍵を `GA_SERVICE_ACCOUNT_JSON` として登録します。
+4. GitHubでこのリポジトリだけを対象とする fine-grained PAT を作り、リポジトリ権限の **Contents: Read and write** を付けます。ActionsのSecret `CATALOG_PUBLISH_TOKEN` に登録します。ブランチから公開するGitHub Pagesを起動するために使います。
+5. GitHubの「Actions」→「Sync catalog views」→「Run workflow」で、`main` を選んで初回を実行します。以後は毎日更新し、集計値に差がある場合だけ公開します。
+
+鍵やトークンはチャットやリポジトリに貼らず、GitHubのSecretsに登録してください。手元で更新する場合は、`GA_PROPERTY_ID` と `analytics.readonly` のアクセストークンを `GA_ACCESS_TOKEN` に設定し、`bun run sync:views` と `bun run sync-pages` を実行します。
 
 管理GUIでは、各項目の「固定表示」で切り替えて保存します。固定した項目はHomeと各一覧で先に表示されます。複数固定した場合はCSVの行順です。
 

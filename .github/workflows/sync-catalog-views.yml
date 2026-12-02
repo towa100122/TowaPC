@@ -1,0 +1,50 @@
+name: Sync catalog views
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 20 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-views-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && vars.GA_PROPERTY_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          token: ${{ secrets.CATALOG_PUBLISH_TOKEN }}
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - id: google
+        uses: google-github-actions/auth@v3
+        with:
+          credentials_json: ${{ secrets.GA_SERVICE_ACCOUNT_JSON }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/analytics.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - run: bun run sync:views
+        env:
+          GA_PROPERTY_ID: ${{ vars.GA_PROPERTY_ID }}
+          GA_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+      - run: bun run sync-pages
+      - run: bun run check
+      - name: Publish updated counts
+        run: |
+          git add -- data/catalog-views.json products/index.html news/index.html
+          git diff --exit-code
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "閲覧数を更新"
+          git push origin HEAD:main

@@ -39,7 +39,11 @@ const response = await fetch(
           "screenPageViews",
           stringFilter("pagePath", "^/news/[^/]+/?$", "FULL_REGEXP"),
         ),
-        report("itemId", "itemsViewed", stringFilter("eventName", "view_item")),
+        report(
+          "itemId",
+          "itemsViewed",
+          stringFilter("itemId", "^[a-z0-9-]+$", "FULL_REGEXP"),
+        ),
       ],
     }),
     signal: AbortSignal.timeout(20000),
