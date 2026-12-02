@@ -18,7 +18,7 @@
   gap: 23px;
 }
 .product {
-  height: 360px;
+  min-height: 360px;
   background: #fff;
   border-radius: 22px;
   overflow: hidden;
@@ -51,7 +51,9 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  min-height: 0;
+}
+.product-copy > * {
+  flex-shrink: 0;
 }
 .category {
   color: var(--muted);
@@ -129,7 +131,7 @@
 .product-row {
   display: grid;
   grid-template-columns: 144px minmax(0, 1fr);
-  height: 176px;
+  min-height: 176px;
   overflow: hidden;
   border-radius: 22px;
   background: #fff;
