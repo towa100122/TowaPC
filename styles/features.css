@@ -471,6 +471,10 @@ body.dialog-open {
 .news-article-body li + li {
   margin-top: 8px;
 }
+:root .news-article .detail-copy .news-article-body,
+:root .news-article .detail-copy .news-article-body p {
+  color: #000;
+}
 :root[data-theme="dark"] .news-article .detail-copy .news-article-body,
 :root[data-theme="dark"] .news-article .detail-copy .news-article-body p {
   color: #fff;
