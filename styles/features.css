@@ -290,24 +290,17 @@ body.dialog-open {
   border-color: transparent;
   box-shadow: none;
 }
-:root .filter[data-tag][aria-pressed="true"] {
-  background: color-mix(in srgb, var(--tag-tint) 80%, #242822);
-  border-color: transparent;
-  box-shadow: none;
-}
 :root[data-theme="dark"] .badge[data-tag],
 :root[data-theme="dark"] .filter[data-tag] {
   background: color-mix(in srgb, var(--tag-tint) 12%, #171916);
   color: var(--tag-tint);
 }
-:root[data-theme="dark"] .filter[data-tag][aria-pressed="true"] {
-  background: color-mix(in srgb, var(--tag-tint) 26%, #171916);
-  box-shadow: none;
-}
-:root .filter[data-filter="all"][aria-pressed="true"],
-:root .filter[data-news-filter="all"][aria-pressed="true"] {
+:root .filter[data-filter][aria-pressed="true"],
+:root .filter[data-news-filter][aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .catalog-hero-row {
