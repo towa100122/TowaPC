@@ -994,8 +994,10 @@ body.dialog-open {
 }
 
 .dialog-link {
+  display: flex;
   width: fit-content;
   margin-top: 20px;
+  margin-inline-start: auto;
 }
 
 .project-dialog {
