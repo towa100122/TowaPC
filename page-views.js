@@ -443,25 +443,18 @@ function directory(kind) {
     : "TowaPCのメンバー";
   const entries = list
     .map((item, index) => {
-      if (cooperation) {
-        return `<button class="directory-card partner-card floating" type="button" data-partner-index="${index}" aria-label="${escapeHtml(item.name)}の詳細を表示">
-          ${image(item.image, item.name, "directory-image company-logo")}
-          <div class="directory-copy">
-            <h2>${escapeHtml(item.name)}</h2>
-            <span class="category">${escapeHtml(item.role || "")}</span>
-            <p>${escapeHtml(item.description || "")}</p>
-            <span class="directory-more">詳細 ${icon("popup")}</span>
-          </div>
-        </button>`;
-      }
-      return `<button class="directory-card member-card floating" type="button" data-member-index="${index}" aria-label="${escapeHtml(item.name)}の詳細を表示">
-        ${image(item.image, item.name, "directory-image member-image")}
+      const kind = cooperation ? "partner" : "member";
+      const imageClass = cooperation ? "company-logo" : "member-image";
+      return `<button class="directory-card ${kind}-card floating" type="button" data-${kind}-index="${index}" aria-label="${escapeHtml(item.name)}の詳細を表示">
+        ${image(item.image, item.name, `directory-image ${imageClass}`)}
         <div class="directory-copy">
-          <h2>${escapeHtml(item.name)}</h2>
-          <span class="category">${escapeHtml(item.role || "")}</span>
+          <div class="directory-heading">
+            <h2>${escapeHtml(item.name)}</h2>
+            ${item.role ? `<span class="directory-role">${escapeHtml(item.role)}</span>` : ""}
+          </div>
           <p>${escapeHtml(item.description || "")}</p>
-          <span class="directory-more">詳細 ${icon("popup")}</span>
         </div>
+        <span class="directory-more">詳細 ${icon("popup")}</span>
       </button>`;
     })
     .join("");
@@ -472,7 +465,7 @@ function directory(kind) {
   </div>`;
   return `${pageHero(title, subtitle, "", { label: "About", href: "/about/" })}
     <section class="section wrap">
-      <div class="directory-grid ${cooperation ? "partner-grid" : "member-grid"}">${entries || emptyState}</div>
+      <div class="directory-list">${entries || emptyState}</div>
     </section>`;
 }
 

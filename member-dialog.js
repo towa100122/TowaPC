@@ -68,8 +68,10 @@ function openDialog(item, trigger, kind) {
     <button class="member-dialog-close" type="button" aria-label="閉じる" data-member-dialog-close>${icon("close")}</button>
     ${imageSource ? `<img src="${escapeHtml(imageSource)}" alt="${escapeHtml(item.name)}" class="member-dialog-image">` : ""}
     <div class="member-dialog-copy">
-      <h2 id="member-dialog-title">${escapeHtml(item.name)}</h2>
-      <span class="category">${escapeHtml(item.role || "")}</span>
+      <div class="directory-heading">
+        <h2 id="member-dialog-title">${escapeHtml(item.name)}</h2>
+        ${item.role ? `<span class="directory-role">${escapeHtml(item.role)}</span>` : ""}
+      </div>
       <p>${textWithBreaks(item.description || "")}</p>
       ${url ? `<a class="cta dialog-link" href="${escapeHtml(url)}" target="_blank" rel="noopener">${label} ${icon("right")}</a>` : ""}
     </div>

@@ -799,17 +799,14 @@ body.dialog-open {
   color: #6e7469;
 }
 
-.directory-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 560px));
-}
-
 .directory-card,
 .partner-card {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  grid-template-areas: "image copy more";
   width: 100%;
   padding: 20px;
-  align-items: start;
+  align-items: center;
   gap: 20px;
   border: 0;
   color: inherit;
@@ -824,9 +821,12 @@ body.dialog-open {
   height: 112px;
   aspect-ratio: 1;
 }
+.directory-image {
+  grid-area: image;
+}
 
 .partner-card.is-wide {
-  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr) auto;
 }
 
 .partner-card.is-wide .company-logo {
@@ -836,7 +836,30 @@ body.dialog-open {
 }
 
 .directory-copy {
+  grid-area: copy;
   min-width: 0;
+}
+
+.directory-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 9px;
+}
+
+.directory-role {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: #474b45;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+:root[data-theme="dark"] .directory-role {
+  background: transparent;
 }
 
 .directory-card h2 {
@@ -852,7 +875,8 @@ body.dialog-open {
 }
 
 .directory-more {
-  margin-top: 10px;
+  grid-area: more;
+  justify-self: end;
 }
 
 .member-dialog-backdrop,
@@ -1030,6 +1054,19 @@ body.dialog-open {
   .partner-card,
   .partner-card.is-wide {
     grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      "image copy"
+      "image more";
+    gap: 4px 12px;
+  }
+
+  .directory-copy {
+    align-self: center;
+  }
+
+  .directory-more {
+    align-self: end;
   }
 
   .directory-image,

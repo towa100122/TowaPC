@@ -744,7 +744,7 @@ body.animation-mode .nav-selection {
   font-size: 12px;
   box-shadow: var(--inner);
 }
-.directory-grid {
+.directory-list {
   display: grid;
   gap: 18px;
 }
