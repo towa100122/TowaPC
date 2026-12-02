@@ -208,7 +208,19 @@
   .news-card-copy,
   .news-list-copy {
     min-width: 0;
-    padding: 8px 10px;
+    padding: 10px 12px;
+  }
+  .product .card-heading,
+  .news-card .card-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0;
+  }
+  .product .card-heading-separator,
+  .news-card .card-heading-separator {
+    display: inline;
+    color: var(--muted);
   }
   .product-description,
   .news-card .news-card-copy p {

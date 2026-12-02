@@ -60,12 +60,18 @@ function productDetails(product) {
   return `<button class="product-detail-action" type="button" data-project-id="${escapeHtml(product.id)}" aria-label="${escapeHtml(product.name)}の詳細を表示">詳細 ${icon("right")}</button>`;
 }
 
+function productHeading(product) {
+  return `<div class="card-heading">
+    <h3>${pinnedMark(product)}${escapeHtml(product.name)}</h3>
+    <span class="category"><span class="card-heading-separator" aria-hidden="true">・</span>${escapeHtml(product.category)}</span>
+  </div>`;
+}
+
 function productGridCard(product) {
   return `<article class="product floating" data-project-card="${escapeHtml(product.id)}">
     ${productArt(product)}
     <div class="product-copy">
-      <h3>${pinnedMark(product)}${escapeHtml(product.name)}</h3>
-      <span class="category">${escapeHtml(product.category)}</span>
+      ${productHeading(product)}
       <p class="product-description">${plainText(product.description)}</p>
       <div class="product-row-actions">
         ${productDetails(product)}
@@ -79,8 +85,7 @@ function productListRow(product) {
   return `<article class="product-row floating" data-project-card="${escapeHtml(product.id)}">
     ${productArt(product)}
     <div class="product-copy">
-      <h3>${pinnedMark(product)}${escapeHtml(product.name)}</h3>
-      <span class="category">${escapeHtml(product.category)}</span>
+      ${productHeading(product)}
       <p class="product-description">${plainText(product.description)}</p>
       <div class="product-row-actions">
         ${productDetails(product)}
@@ -182,6 +187,13 @@ function newsArt(item, imageClass) {
     : `<span>${icon("bell")}</span>`;
 }
 
+function newsCardHeading(item) {
+  return `<div class="card-heading">
+    <h2>${pinnedMark(item)}${escapeHtml(item.title)}</h2>
+    <div class="news-meta"><span class="card-heading-separator" aria-hidden="true">・</span><time>${escapeHtml(item.date)}</time>${newsBadge(item)}</div>
+  </div>`;
+}
+
 export function newsRows(items) {
   return `<div class="news-list-view">${items
     .map(
@@ -189,8 +201,7 @@ export function newsRows(items) {
         `<a class="news-list-row floating" href="/news/${escapeHtml(item.id)}/">
           <div class="news-list-art">${newsArt(item, "news-list-image")}</div>
           <div class="news-list-copy">
-            <h2>${pinnedMark(item)}${escapeHtml(item.title)}</h2>
-            <div class="news-meta"><time>${escapeHtml(item.date)}</time>${newsBadge(item)}</div>
+            ${newsCardHeading(item)}
             <p>${plainText(item.body)}</p>
             <span class="news-list-more">詳しく見る ${icon("right")}</span>
           </div>
@@ -207,8 +218,7 @@ export function newsCards(items) {
       ) => `<a class="news-card floating" href="/news/${escapeHtml(item.id)}/">
         <div class="news-card-art">${newsArt(item, "news-card-image")}</div>
         <div class="news-card-copy">
-          <h2>${pinnedMark(item)}${escapeHtml(item.title)}</h2>
-          <div class="news-meta"><time>${escapeHtml(item.date)}</time>${newsBadge(item)}</div>
+          ${newsCardHeading(item)}
           <p>${plainText(item.body)}</p>
           <span class="news-card-more">詳しく見る ${icon("right")}</span>
         </div>

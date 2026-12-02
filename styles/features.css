@@ -250,12 +250,15 @@ body.dialog-open {
   margin: 24px 0 0 auto;
 }
 
-.product-copy h3 {
-  margin: 0 0 5px;
+.card-heading h3,
+.card-heading h2 {
+  margin: 0;
 }
 
-.product-copy .category {
-  margin-bottom: 3px;
+.product-row .card-heading-separator,
+.news-list-row .card-heading-separator {
+  display: inline;
+  color: var(--muted);
 }
 
 .news-meta {
@@ -263,11 +266,6 @@ body.dialog-open {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-.news-card-copy h2,
-.news-list-copy h2 {
-  margin-bottom: 7px;
 }
 
 .news-row {
