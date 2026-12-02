@@ -190,21 +190,47 @@ function setupContactActions() {
   });
 }
 
+function setupViewButtons(kind, applyView) {
+  const attribute = `data-${kind}-view`;
+  const buttons = [...document.querySelectorAll(`[${attribute}]`)];
+  if (!buttons.length) return false;
+
+  const storageKey = `towapc-${kind}-view`;
+  let savedView;
+  try {
+    savedView = localStorage.getItem(storageKey);
+  } catch {}
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      try {
+        localStorage.setItem(storageKey, button.getAttribute(attribute));
+      } catch {}
+      applyView(button);
+    });
+  }
+
+  const savedButton = buttons.find(
+    (button) => button.getAttribute(attribute) === savedView,
+  );
+  if (!savedButton || savedButton.getAttribute("aria-pressed") === "true")
+    return false;
+
+  applyView(savedButton);
+  return true;
+}
+
 function setupPageControls() {
   document.querySelectorAll("[data-filter]").forEach((button) => {
     button.addEventListener("click", () => filterProducts(button));
   });
-  document.querySelectorAll("[data-product-view]").forEach((button) => {
-    button.addEventListener("click", () => switchProductView(button));
-  });
+  const restoredProductView = setupViewButtons("product", switchProductView);
   document.querySelectorAll("[data-news-filter]").forEach((button) => {
     button.addEventListener("click", () => filterNews(button));
   });
-  document.querySelectorAll("[data-news-view]").forEach((button) => {
-    button.addEventListener("click", () => switchNewsView(button));
-  });
+  setupViewButtons("news", switchNewsView);
   setupMemberDialogs();
-  setupProjectDialogs();
+  if (!restoredProductView) setupProjectDialogs();
   setupContactActions();
   setupAppearanceEgg((path) => location.assign(path));
   setupAppearanceControls();
@@ -222,10 +248,6 @@ function showDataWarning(failures) {
 }
 
 async function start() {
-  try {
-    localStorage.removeItem("towapc-product-view");
-    localStorage.removeItem("towapc-news-view");
-  } catch {}
   const { route } = currentLocation();
   renderNavigation(route);
   resetMenu();
