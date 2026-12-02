@@ -268,28 +268,6 @@ body.dialog-open {
   gap: 8px;
 }
 
-.news-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto max-content;
-  grid-template-areas:
-    "title title actions"
-    "meta meta actions";
-  row-gap: 5px;
-}
-
-.news-row .news-title {
-  grid-area: title;
-}
-
-.news-row .news-meta {
-  grid-area: meta;
-}
-
-.news-row .row-actions {
-  grid-area: actions;
-  margin-left: 0;
-}
-
 .detail-copy h2 {
   margin-bottom: 7px;
 }
@@ -501,13 +479,6 @@ body.dialog-open {
   .member-dialog {
     max-height: calc(100vh - 32px);
     padding: 28px 22px;
-  }
-
-  .news-row {
-    grid-template-columns: minmax(0, 1fr) 24px;
-    grid-template-areas:
-      "title actions"
-      "meta actions";
   }
 }
 

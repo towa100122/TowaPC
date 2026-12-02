@@ -134,9 +134,13 @@
   border-top: 1px solid color-mix(in srgb, var(--line) 38%, transparent);
 }
 .news-row time {
-  flex: 0 0 72px;
   font-family: "Google Sans", sans-serif;
   color: #727669;
+}
+.news-row .news-meta {
+  flex: none;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 .news-title {
   flex: 1 1 auto;
@@ -146,6 +150,7 @@
   text-overflow: ellipsis;
 }
 .row-actions {
+  flex: none;
   margin-left: auto;
   display: flex;
   align-items: center;

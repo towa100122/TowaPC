@@ -222,9 +222,6 @@
     display: inline;
     color: var(--muted);
   }
-  .product .card-heading > .category {
-    order: -1;
-  }
   #news-results .news-card-copy {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

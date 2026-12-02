@@ -60,10 +60,10 @@ function productDetails(product) {
   return `<button class="product-detail-action" type="button" data-project-id="${escapeHtml(product.id)}" aria-label="${escapeHtml(product.name)}の詳細を表示">詳細 ${icon("right")}</button>`;
 }
 
-function productHeading(product, list = false) {
+function productHeading(product) {
   const title = `<h3>${pinnedMark(product)}${escapeHtml(product.name)}</h3>`;
   const category = `<span class="category">${escapeHtml(product.category)}<span class="card-heading-separator" aria-hidden="true">・</span></span>`;
-  return `<div class="card-heading">${list ? category + title : title + category}</div>`;
+  return `<div class="card-heading">${category}${title}</div>`;
 }
 
 function productGridCard(product) {
@@ -84,7 +84,7 @@ function productListRow(product) {
   return `<article class="product-row floating" data-project-card="${escapeHtml(product.id)}">
     ${productArt(product)}
     <div class="product-copy">
-      ${productHeading(product, true)}
+      ${productHeading(product)}
       <p class="product-description">${plainText(product.description)}</p>
       <div class="product-row-actions">
         ${productDetails(product)}
@@ -169,8 +169,8 @@ function compactNewsRows(items) {
     .map(
       (item) =>
         `<a class="news-row" href="/news/${escapeHtml(item.id)}/">
+          <span class="news-meta">${newsBadge(item)}<time>${escapeHtml(item.date)}</time></span>
           <span class="news-title">${pinnedMark(item)}${escapeHtml(item.title)}</span>
-          <span class="news-meta"><time>${escapeHtml(item.date)}</time>${newsBadge(item)}</span>
           <span class="row-actions">
             ${image(item.image, "", "news-thumb")}
             <span class="arrow">${icon("right")}</span>
