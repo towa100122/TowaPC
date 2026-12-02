@@ -28,6 +28,9 @@ export async function loadSiteDataFromDisk(root) {
     contacts: [],
     legal: {},
     attachmentMeta: {},
+    catalogViews: JSON.parse(
+      await readFile(resolve(root, "data/catalog-views.json"), "utf8"),
+    ),
   };
   const directKeys = new Set(directSiteKeys);
   for (const [name, path] of dataFiles) {

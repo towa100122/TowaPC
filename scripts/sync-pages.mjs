@@ -153,9 +153,14 @@ function embeddedDataFor(page) {
     history,
     legal,
     attachmentMeta,
+    catalogViews,
     ...shared
   } = data;
   const embedded = { ...shared };
+  if (page.route === "products" || (page.route === "news" && !page.id)) {
+    const kind = page.route === "products" ? "product" : "news";
+    embedded.catalogViews = { [kind]: catalogViews[kind] };
+  }
   if (["", "products"].includes(page.route)) embedded.products = products;
   if (["", "news"].includes(page.route)) {
     embedded.news =

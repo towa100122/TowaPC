@@ -1,17 +1,6 @@
 import { parseCsv } from "./csv.js";
 import { dataFiles, directSiteKeys } from "./site-schema.js";
 
-export function catalogViews(kind, id, increment = false) {
-  try {
-    const key = `towapc-views:${kind}:${id}`;
-    const count = Number(localStorage.getItem(key)) || 0;
-    if (increment) localStorage.setItem(key, String(count + 1));
-    return count;
-  } catch {
-    return 0;
-  }
-}
-
 export const site = {
   logo: "/assets/TowaPC.svg",
   hero: "",
@@ -31,6 +20,7 @@ export const site = {
   contacts: [],
   legal: { terms: "", privacy: "" },
   attachmentMeta: {},
+  catalogViews: {},
 };
 
 export const escapeHtml = (value) =>

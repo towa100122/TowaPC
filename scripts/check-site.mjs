@@ -72,6 +72,7 @@ const serverScripts = [
   "editor/server.mjs",
   "scripts/check-editor-security.mjs",
   "scripts/load-site-data.mjs",
+  "scripts/sync-catalog-views.mjs",
   "scripts/site-files.mjs",
   "scripts/sync-pages.mjs",
 ];

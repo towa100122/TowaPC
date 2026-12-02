@@ -12,6 +12,7 @@
   });
 
   window.enableTowaAnalytics = function enableTowaAnalytics() {
+    window.towaAnalyticsAllowed = true;
     window.gtag("consent", "update", { analytics_storage: "granted" });
     if (window.towaAnalyticsLoaded) return;
     window.towaAnalyticsLoaded = true;
@@ -24,6 +25,7 @@
   };
 
   window.disableTowaAnalytics = function disableTowaAnalytics() {
+    window.towaAnalyticsAllowed = false;
     window.gtag("consent", "update", { analytics_storage: "denied" });
     document.cookie
       .split(";")
@@ -33,5 +35,13 @@
         document.cookie = `${name}=;Max-Age=0;path=/;SameSite=Lax`;
         document.cookie = `${name}=;Max-Age=0;path=/;domain=.towapc.com;SameSite=Lax`;
       });
+  };
+
+  window.trackTowaProductView = function trackTowaProductView(id) {
+    if (window.towaAnalyticsAllowed) {
+      window.gtag("event", "view_item", {
+        items: [{ item_id: id, quantity: 1 }],
+      });
+    }
   };
 })();

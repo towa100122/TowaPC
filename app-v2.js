@@ -24,7 +24,7 @@ import {
   handleProjectDialogEscape,
   setupProjectDialogs,
 } from "./project-dialog.js";
-import { catalogViews, loadSiteData, site } from "./site-data.js";
+import { loadSiteData, site } from "./site-data.js";
 import { newsTagLabels, productTypeLabels } from "./site-schema.js";
 
 const headerRoutes = [
@@ -127,10 +127,8 @@ function catalogItems(kind, items, titleKey, filterKey, filter) {
   });
 
   if (order === "views") {
-    const views = new Map(
-      matching.map((item) => [item.id, catalogViews(kind, item.id)]),
-    );
-    matching.sort((a, b) => views.get(b.id) - views.get(a.id));
+    const views = site.catalogViews[kind];
+    if (views) matching.sort((a, b) => (views[b.id] ?? 0) - (views[a.id] ?? 0));
   } else if (["az", "za", "kana", "kana-reverse"].includes(order)) {
     const kana = order === "kana" || order === "kana-reverse";
     const collator = kana ? japaneseTitles : latinTitles;
@@ -275,6 +273,12 @@ function setupPageControls() {
     .querySelector("[data-catalog-search]")
     ?.addEventListener("input", renderCatalog);
   document
+    .querySelector(".catalog-search")
+    ?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      renderCatalog();
+    });
+  document
     .querySelector("[data-catalog-sort]")
     ?.addEventListener("change", renderCatalog);
   setupMemberDialogs();
@@ -296,8 +300,7 @@ function showDataWarning(failures) {
 }
 
 async function start() {
-  const { route, id } = currentLocation();
-  if (route === "news" && id) catalogViews("news", id, true);
+  const { route } = currentLocation();
   renderNavigation(route);
   resetMenu();
   requestAnimationFrame(positionSelection);

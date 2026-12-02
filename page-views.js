@@ -297,10 +297,13 @@ function home() {
 }
 
 function catalogSearch(label) {
-  return `<label class="catalog-search"><span>${label}を検索</span><input type="search" data-catalog-search></label>`;
+  return `<form class="catalog-search" role="search">
+    <input type="search" placeholder="検索" aria-label="${label}を検索" data-catalog-search>
+    <button type="submit">検索</button>
+  </form>`;
 }
 
-function catalogSort() {
+function catalogSort(kind) {
   return `<label class="catalog-sort">並び順
     <select data-catalog-sort>
       <option value="default">標準</option>
@@ -308,7 +311,7 @@ function catalogSort() {
       <option value="za">Z → A</option>
       <option value="kana">五十音順</option>
       <option value="kana-reverse">逆五十音順</option>
-      <option value="views">閲覧数順</option>
+      <option value="views"${site.catalogViews[kind] ? "" : " disabled"}>${site.catalogViews[kind] ? "閲覧数順" : "閲覧数順（集計準備中）"}</option>
     </select>
   </label>`;
 }
@@ -325,7 +328,7 @@ function products() {
     <section class="section wrap products-section">
       <div class="product-toolbar">
         <div class="filters">${filters}</div>
-        ${catalogSort()}
+        ${catalogSort("product")}
         <div class="view-switch" role="group" aria-label="製品の表示形式">
           <button class="view-button ${view === "grid" ? "active" : ""}" data-product-view="grid" aria-pressed="${view === "grid"}">${icon("grid")}グリッド</button>
           <button class="view-button ${view === "list" ? "active" : ""}" data-product-view="list" aria-pressed="${view === "list"}">${icon("list")}リスト</button>
@@ -347,7 +350,7 @@ function news() {
     <section class="section wrap news-section">
       <div class="news-toolbar">
         <div class="filters">${filters}</div>
-        ${catalogSort()}
+        ${catalogSort("news")}
         <div class="view-switch" role="group" aria-label="お知らせの表示形式">
           <button class="view-button ${view === "grid" ? "active" : ""}" data-news-view="grid" aria-pressed="${view === "grid"}">${icon("grid")}グリッド</button>
           <button class="view-button ${view === "list" ? "active" : ""}" data-news-view="list" aria-pressed="${view === "list"}">${icon("list")}リスト</button>

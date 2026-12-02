@@ -1,10 +1,4 @@
-import {
-  catalogViews,
-  escapeHtml,
-  safeHttpUrl,
-  safeImageSource,
-  site,
-} from "./site-data.js";
+import { escapeHtml, safeHttpUrl, safeImageSource, site } from "./site-data.js";
 import { icon, textWithBreaks } from "./ui.js";
 
 let previousFocus;
@@ -74,7 +68,8 @@ function closeDialog() {
 }
 
 function openDialog(project, trigger) {
-  catalogViews("product", project.id, true);
+  if (location.hostname === "towapc.com")
+    window.trackTowaProductView?.(project.id);
   closeDialog();
   previousFocus = trigger;
   const imageSource = safeImageSource(project.image);

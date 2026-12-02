@@ -5,6 +5,7 @@
     "editor": "bun editor/server.mjs",
     "check:editor": "bun scripts/check-editor-security.mjs",
     "sync-pages": "bun scripts/sync-pages.mjs",
+    "sync:views": "bun scripts/sync-catalog-views.mjs",
     "check": "bun scripts/check-site.mjs",
     "format": "prettier --write \"*.js\" \"scripts/*.mjs\" \"editor/*.{js,mjs,css,html}\" \"styles/*.css\" templates/page.html",
     "format:check": "prettier --check \"*.js\" \"scripts/*.mjs\" \"editor/*.{js,mjs,css,html}\" \"styles/*.css\" templates/page.html"
