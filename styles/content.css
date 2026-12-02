@@ -131,7 +131,7 @@
   padding-top: 4px;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px;
+  gap: 6px 18px;
 }
 .product-list {
   display: grid;

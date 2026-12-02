@@ -886,6 +886,21 @@ body.dialog-open {
   margin: 0 auto 24px;
 }
 
+:root .about-summary > p.about-summary-copy {
+  color: #000;
+  font-weight: 700;
+  text-align: center;
+}
+
+:root[data-theme="dark"]:is(
+    [data-surface="material"],
+    [data-surface="monochrome"]
+  )
+  .about-summary
+  > p.about-summary-copy {
+  color: inherit;
+}
+
 :root[data-theme="dark"] .join-logo {
   filter: invert(1);
 }

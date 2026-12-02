@@ -390,8 +390,8 @@ function about() {
             <img class="about-logo" src="${escapeHtml(logo)}" alt="TowaPC">
           </button>
         </div>
-        <p>${escapeHtml(site.description)}</p>
-        ${site.about.statement ? `<p>${escapeHtml(site.about.statement)}</p>` : ""}
+        <p class="about-summary-copy">${escapeHtml(site.description)}</p>
+        ${site.about.statement ? `<p class="about-summary-copy">${escapeHtml(site.about.statement)}</p>` : ""}
         <nav class="about-links about-actions" aria-label="TowaPCについてのリンク">
           <a class="soft-button" href="/members/"><span>TowaPCのメンバー</span>${icon("right")}</a>
           <a class="soft-button" href="/cooperation/"><span>協力関係がある団体・個人</span>${icon("right")}</a>
