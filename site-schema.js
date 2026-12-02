@@ -20,6 +20,7 @@ export const csvSchemas = {
     "image",
     "links",
     "pinned",
+    "reading",
   ],
   "news.csv": [
     "id",
@@ -31,6 +32,7 @@ export const csvSchemas = {
     "links",
     "attachments",
     "pinned",
+    "reading",
   ],
   "partners.csv": ["name", "role", "description", "image", "url"],
   "members.csv": ["name", "role", "description", "image", "url"],

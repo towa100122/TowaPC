@@ -1,4 +1,10 @@
-import { escapeHtml, safeHttpUrl, safeImageSource, site } from "./site-data.js";
+import {
+  catalogViews,
+  escapeHtml,
+  safeHttpUrl,
+  safeImageSource,
+  site,
+} from "./site-data.js";
 import { icon, textWithBreaks } from "./ui.js";
 
 let previousFocus;
@@ -68,6 +74,7 @@ function closeDialog() {
 }
 
 function openDialog(project, trigger) {
+  catalogViews("product", project.id, true);
   closeDialog();
   previousFocus = trigger;
   const imageSource = safeImageSource(project.image);

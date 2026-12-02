@@ -37,12 +37,13 @@ bun run editor
 | `links` | 関連リンク。`名前|https://...`、複数は`;;`区切り |
 | `attachments` | 添付。`表示名|/files/ファイル名`、複数は`;;`区切り |
 | `pinned` | `y`で先頭に固定。空欄で解除 |
+| `reading` | 五十音順に使う見出しの読み仮名。空欄なら見出しを使う |
 
 タグの表示は`NEW`、`Important`、`Release`、`Update`です。
 
 ```csv
-id,date,tag,title,body,image,links,attachments,pinned
-example,2026.09.19,update,更新のお知らせ,"本文です。\n次の行です。",/assets/uploads/example.png,"公式ページ|https://example.com/","資料.pdf|/files/example.pdf",
+id,date,tag,title,body,image,links,attachments,pinned,reading
+example,2026.09.19,update,更新のお知らせ,"本文です。\n次の行です。",/assets/uploads/example.png,"公式ページ|https://example.com/","資料.pdf|/files/example.pdf",,こうしんのおしらせ
 ```
 
 添付ファイルはNews詳細ページで種類とサイズとともに表示されます。公開ファイルは`files`直下だけを使用でき、`../`を含むパスは検査で拒否されます。
@@ -60,6 +61,9 @@ example,2026.09.19,update,更新のお知らせ,"本文です。\n次の行で�
 | `image` | `/assets/`から始まる画像 |
 | `links` | 主操作。先頭の`名前|URL`をカードと詳細で使用 |
 | `pinned` | `y`で先頭に固定。空欄で解除 |
+| `reading` | 五十音順に使う製品名の読み仮名。空欄なら製品名を使う |
+
+閲覧数順は、そのブラウザーで記事や製品の詳細を開いた回数で並べます。
 
 管理GUIでは、各項目の「固定表示」で切り替えて保存します。固定した項目はHomeと各一覧で先に表示されます。複数固定した場合はCSVの行順です。
 

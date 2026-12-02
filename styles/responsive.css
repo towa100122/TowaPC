@@ -203,6 +203,20 @@
     aspect-ratio: auto;
     border-radius: 0;
   }
+  #product-results .product-art,
+  .home-products-section .product-art,
+  .product-row .product-art {
+    position: relative;
+    height: 100%;
+    min-height: 100px;
+  }
+  .product-image {
+    position: absolute;
+    inset: 0;
+  }
+  .catalog-sort {
+    margin-top: 10px;
+  }
   .product-copy,
   .product-row .product-copy,
   .news-card-copy,

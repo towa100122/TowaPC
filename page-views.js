@@ -62,7 +62,11 @@ function productDetails(product) {
 
 function productHeading(product) {
   const title = `<h3>${pinnedMark(product)}${escapeHtml(product.name)}</h3>`;
-  const category = `<span class="category">${escapeHtml(product.category)}<span class="card-heading-separator" aria-hidden="true">・</span></span>`;
+  const typeLabel = productTypeLabels[product.type];
+  const tag = typeLabel
+    ? `<span class="badge" data-tag="${escapeHtml(product.type)}">${escapeHtml(typeLabel)}</span>`
+    : "";
+  const category = `<span class="category product-meta">${tag}${escapeHtml(product.category === typeLabel ? "" : product.category)}<span class="card-heading-separator" aria-hidden="true">・</span></span>`;
   return `<div class="card-heading">${category}${title}</div>`;
 }
 
@@ -128,7 +132,7 @@ export function newsResults(items, view) {
 
 function newsBadge(item) {
   const tag = String(item.tag || "").toLowerCase();
-  return `<span class="badge ${escapeHtml(tag)}">${escapeHtml(newsTagLabels[tag] || item.tag)}</span>`;
+  return `<span class="badge ${escapeHtml(tag)}" data-tag="${escapeHtml(tag)}">${escapeHtml(newsTagLabels[tag] || item.tag)}</span>`;
 }
 
 function parseRelatedLinks(value) {
@@ -226,15 +230,23 @@ export function newsCards(items) {
   return `<div class="news-grid">${cards}</div>`;
 }
 
-export function pageHero(title, subtitle, extraClass = "", parent = null) {
+export function pageHero(
+  title,
+  subtitle,
+  extraClass = "",
+  parent = null,
+  tools = "",
+) {
   const breadcrumbs = parent
     ? `<a href="/">Home</a> / <a href="${escapeHtml(parent.href)}">${escapeHtml(parent.label)}</a> / ${escapeHtml(title)}`
     : `<a href="/">Home</a> / ${escapeHtml(title)}`;
   return `<section class="page-hero ${extraClass}">
     <div class="wrap">
       <div class="breadcrumbs">${breadcrumbs}</div>
+      ${tools ? '<div class="catalog-hero-row"><div>' : ""}
       <h1>${escapeHtml(title)}</h1>
       <p>${escapeHtml(subtitle)}</p>
+      ${tools ? "</div>" + tools + "</div>" : ""}
     </div>
   </section>`;
 }
@@ -284,18 +296,36 @@ function home() {
   </div>`;
 }
 
+function catalogSearch(label) {
+  return `<label class="catalog-search"><span>${label}を検索</span><input type="search" data-catalog-search></label>`;
+}
+
+function catalogSort() {
+  return `<label class="catalog-sort">並び順
+    <select data-catalog-sort>
+      <option value="default">標準</option>
+      <option value="az">A → Z</option>
+      <option value="za">Z → A</option>
+      <option value="kana">五十音順</option>
+      <option value="kana-reverse">逆五十音順</option>
+      <option value="views">閲覧数順</option>
+    </select>
+  </label>`;
+}
+
 function products() {
   const view = productView();
   const filters = [["all", "すべて"], ...Object.entries(productTypeLabels)]
     .map(
       ([value, label]) =>
-        `<button class="filter ${value === "all" ? "active" : ""}" data-filter="${value}" aria-pressed="${value === "all"}">${label}</button>`,
+        `<button class="filter ${value === "all" ? "active" : ""}" ${value === "all" ? "" : `data-tag="${value}"`} data-filter="${value}" aria-pressed="${value === "all"}">${label}</button>`,
     )
     .join("");
-  return `${pageHero("Products", "私たちの製品の紹介")}
+  return `${pageHero("Products", "私たちの製品の紹介", "", null, catalogSearch("製品"))}
     <section class="section wrap products-section">
       <div class="product-toolbar">
         <div class="filters">${filters}</div>
+        ${catalogSort()}
         <div class="view-switch" role="group" aria-label="製品の表示形式">
           <button class="view-button ${view === "grid" ? "active" : ""}" data-product-view="grid" aria-pressed="${view === "grid"}">${icon("grid")}グリッド</button>
           <button class="view-button ${view === "list" ? "active" : ""}" data-product-view="list" aria-pressed="${view === "list"}">${icon("list")}リスト</button>
@@ -310,13 +340,14 @@ function news() {
   const filters = [["all", "すべて"], ...Object.entries(newsTagLabels)]
     .map(
       ([value, label]) =>
-        `<button class="filter ${value === "all" ? "active" : ""}" data-news-filter="${escapeHtml(value)}" aria-pressed="${value === "all"}">${escapeHtml(label)}</button>`,
+        `<button class="filter ${value === "all" ? "active" : ""}" ${value === "all" ? "" : `data-tag="${value}"`} data-news-filter="${escapeHtml(value)}" aria-pressed="${value === "all"}">${escapeHtml(label)}</button>`,
     )
     .join("");
-  return `${pageHero("News", "TowaPCからのお知らせ")}
+  return `${pageHero("News", "TowaPCからのお知らせ", "", null, catalogSearch("お知らせ"))}
     <section class="section wrap news-section">
       <div class="news-toolbar">
         <div class="filters">${filters}</div>
+        ${catalogSort()}
         <div class="view-switch" role="group" aria-label="お知らせの表示形式">
           <button class="view-button ${view === "grid" ? "active" : ""}" data-news-view="grid" aria-pressed="${view === "grid"}">${icon("grid")}グリッド</button>
           <button class="view-button ${view === "list" ? "active" : ""}" data-news-view="list" aria-pressed="${view === "list"}">${icon("list")}リスト</button>

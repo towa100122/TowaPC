@@ -24,7 +24,8 @@ import {
   handleProjectDialogEscape,
   setupProjectDialogs,
 } from "./project-dialog.js";
-import { loadSiteData, site } from "./site-data.js";
+import { catalogViews, loadSiteData, site } from "./site-data.js";
+import { newsTagLabels, productTypeLabels } from "./site-schema.js";
 
 const headerRoutes = [
   ["", "Home"],
@@ -85,76 +86,114 @@ function resetMenu() {
   button.classList.remove("is-open");
 }
 
-function filterProducts(button) {
-  document.querySelectorAll("[data-filter]").forEach((candidate) => {
+const latinTitles = new Intl.Collator("en", {
+  sensitivity: "base",
+  numeric: true,
+});
+const japaneseTitles = new Intl.Collator("ja", {
+  sensitivity: "base",
+  numeric: true,
+});
+
+function searchable(value) {
+  return String(value ?? "")
+    .normalize("NFKC")
+    .toLocaleLowerCase("ja");
+}
+
+function catalogItems(kind, items, titleKey, filterKey, filter) {
+  const query = searchable(
+    document.querySelector("[data-catalog-search]")?.value,
+  );
+  const words = query.split(/\s+/).filter(Boolean);
+  const order = document.querySelector("[data-catalog-sort]")?.value;
+  const matching = items.filter((item) => {
+    if (filter !== "all" && item[filterKey] !== filter) return false;
+    const haystack = searchable(
+      [
+        item[titleKey],
+        item.reading,
+        item.category,
+        item.description,
+        item.date,
+        item.body,
+        newsTagLabels[item.tag],
+        productTypeLabels[item.type],
+      ]
+        .filter(Boolean)
+        .join(" "),
+    );
+    return words.every((word) => haystack.includes(word));
+  });
+
+  if (order === "views") {
+    const views = new Map(
+      matching.map((item) => [item.id, catalogViews(kind, item.id)]),
+    );
+    matching.sort((a, b) => views.get(b.id) - views.get(a.id));
+  } else if (["az", "za", "kana", "kana-reverse"].includes(order)) {
+    const kana = order === "kana" || order === "kana-reverse";
+    const collator = kana ? japaneseTitles : latinTitles;
+    const direction = order === "za" || order === "kana-reverse" ? -1 : 1;
+    const title = (item) =>
+      kana ? item.reading || item[titleKey] : item[titleKey];
+    matching.sort((a, b) => direction * collator.compare(title(a), title(b)));
+  }
+  return matching;
+}
+
+function selectButton(button, selector) {
+  document.querySelectorAll(selector).forEach((candidate) => {
     candidate.classList.toggle("active", candidate === button);
     candidate.setAttribute("aria-pressed", String(candidate === button));
   });
+}
+
+function renderProducts() {
+  const filter =
+    document.querySelector("[data-filter].active")?.dataset.filter || "all";
   const view =
     document.querySelector("[data-product-view].active")?.dataset.productView ||
     productView();
-  const items = site.products.filter(
-    (product) =>
-      button.dataset.filter === "all" || product.type === button.dataset.filter,
-  );
+  const items = catalogItems("product", site.products, "name", "type", filter);
   document.getElementById("product-results").innerHTML = productResults(
     items,
     view,
   );
   setupProjectDialogs();
   reveal();
+}
+
+function filterProducts(button) {
+  selectButton(button, "[data-filter]");
+  renderProducts();
 }
 
 function switchProductView(button) {
-  document.querySelectorAll("[data-product-view]").forEach((candidate) => {
-    candidate.classList.toggle("active", candidate === button);
-    candidate.setAttribute("aria-pressed", String(candidate === button));
-  });
-  const filter =
-    document.querySelector("[data-filter].active")?.dataset.filter || "all";
-  const items = site.products.filter(
-    (product) => filter === "all" || product.type === filter,
-  );
-  document.getElementById("product-results").innerHTML = productResults(
-    items,
-    button.dataset.productView,
-  );
-  setupProjectDialogs();
-  reveal();
+  selectButton(button, "[data-product-view]");
+  renderProducts();
 }
 
-function filteredNews() {
+function renderNewsResults() {
   const filter =
     document.querySelector("[data-news-filter].active")?.dataset.newsFilter ||
     "all";
-  return site.news.filter((item) => filter === "all" || item.tag === filter);
-}
-
-function renderNewsResults(view = newsView()) {
-  document.getElementById("news-results").innerHTML = newsResults(
-    filteredNews(),
-    view,
-  );
+  const view =
+    document.querySelector("[data-news-view].active")?.dataset.newsView ||
+    newsView();
+  const items = catalogItems("news", site.news, "title", "tag", filter);
+  document.getElementById("news-results").innerHTML = newsResults(items, view);
   reveal();
 }
 
 function filterNews(button) {
-  document.querySelectorAll("[data-news-filter]").forEach((candidate) => {
-    candidate.classList.toggle("active", candidate === button);
-    candidate.setAttribute("aria-pressed", String(candidate === button));
-  });
-  const view =
-    document.querySelector("[data-news-view].active")?.dataset.newsView ||
-    newsView();
-  renderNewsResults(view);
+  selectButton(button, "[data-news-filter]");
+  renderNewsResults();
 }
 
 function switchNewsView(button) {
-  document.querySelectorAll("[data-news-view]").forEach((candidate) => {
-    candidate.classList.toggle("active", candidate === button);
-    candidate.setAttribute("aria-pressed", String(candidate === button));
-  });
-  renderNewsResults(button.dataset.newsView);
+  selectButton(button, "[data-news-view]");
+  renderNewsResults();
 }
 
 async function copyText(value) {
@@ -229,6 +268,15 @@ function setupPageControls() {
     button.addEventListener("click", () => filterNews(button));
   });
   setupViewButtons("news", switchNewsView);
+  const renderCatalog = document.querySelector("#product-results")
+    ? renderProducts
+    : renderNewsResults;
+  document
+    .querySelector("[data-catalog-search]")
+    ?.addEventListener("input", renderCatalog);
+  document
+    .querySelector("[data-catalog-sort]")
+    ?.addEventListener("change", renderCatalog);
   setupMemberDialogs();
   if (!restoredProductView) setupProjectDialogs();
   setupContactActions();
@@ -248,7 +296,8 @@ function showDataWarning(failures) {
 }
 
 async function start() {
-  const { route } = currentLocation();
+  const { route, id } = currentLocation();
+  if (route === "news" && id) catalogViews("news", id, true);
   renderNavigation(route);
   resetMenu();
   requestAnimationFrame(positionSelection);

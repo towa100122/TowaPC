@@ -255,6 +255,78 @@ body.dialog-open {
   margin: 0;
 }
 
+.product-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+[data-tag="new"] {
+  --tag-tint: #f5f88c;
+}
+[data-tag="important"] {
+  --tag-tint: #f6b0b1;
+}
+[data-tag="release"],
+[data-tag="web"] {
+  --tag-tint: #b0ddec;
+}
+[data-tag="update"],
+[data-tag="app"] {
+  --tag-tint: #bfe7ca;
+}
+[data-tag="project"] {
+  --tag-tint: #dcd7ff;
+}
+
+:root .filter[data-tag],
+:root .badge[data-tag] {
+  background: var(--tag-tint);
+  color: #242822;
+}
+:root .filter[data-tag][aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.catalog-hero-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.catalog-search {
+  display: grid;
+  gap: 5px;
+  width: min(100%, 260px);
+}
+.catalog-sort {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 8px;
+  font-size: 12px;
+}
+.product-toolbar,
+.news-toolbar {
+  flex-wrap: wrap;
+}
+.catalog-search input,
+.catalog-sort select {
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.catalog-search input {
+  width: 100%;
+}
+
 .product-row .card-heading-separator,
 .news-list-row .card-heading-separator {
   display: inline;
