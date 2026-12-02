@@ -214,9 +214,6 @@
     position: absolute;
     inset: 0;
   }
-  .catalog-sort {
-    margin-top: 10px;
-  }
   .product-copy,
   .product-row .product-copy,
   .news-card-copy,
