@@ -423,11 +423,11 @@ function join() {
   const logo = safeImageSource(site.logo) || "/assets/TowaPC.svg";
   return `${pageHero("Join", "私たちの一員になる")}
     <section class="section wrap join-section">
-      <img class="join-logo" src="${escapeHtml(logo)}" alt="TowaPC" width="485" height="100">
       <div class="join-box floating">
+        <img class="join-logo" src="${escapeHtml(logo)}" alt="TowaPC" width="485" height="100">
         <h2>TowaPC のメンバーになる</h2>
         <p>TowaPCのメンバーになるには、まずは以下のリンクから私たちのDiscordサーバーに参加してください。<br>その後、　サポートカテゴリー＞メンバーになる　チャンネルに進んで、チケットを作成してください。</p>
-        <button class="cta join-pending" type="button" disabled>準備中</button>
+        <button class="cta join-pending" type="button" disabled>現在準備中です</button>
       </div>
     </section>`;
 }

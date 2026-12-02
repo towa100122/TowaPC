@@ -901,10 +901,6 @@ body.dialog-open {
   color: inherit;
 }
 
-:root[data-theme="dark"] .join-logo {
-  filter: invert(1);
-}
-
 :root .section.join-section > .join-box.floating {
   background: #fff;
   color: #171a16;
@@ -919,9 +915,27 @@ body.dialog-open {
 }
 
 :root .section.join-section .join-box .join-pending {
-  background: #e8e9e4;
-  color: #565b52;
+  background: #ededed;
+  color: #555;
+  box-shadow: none;
   cursor: default;
+}
+
+.contact-card#youtube {
+  --contact-tint: rgb(255 0 0 / 5%);
+}
+
+.contact-card#x {
+  --contact-tint: rgb(0 0 0 / 5%);
+}
+
+.contact-card#discord {
+  --contact-tint: rgb(88 101 242 / 7%);
+}
+
+:root:not([data-surface="monochrome"])
+  .contact-card:is(#youtube, #x, #discord) {
+  background-image: linear-gradient(var(--contact-tint), var(--contact-tint));
 }
 
 .member-dialog-backdrop,

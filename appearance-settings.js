@@ -393,15 +393,6 @@ function importSettings() {
 export function renderAppearanceLab() {
   return `${pageHero()}
     <section class="section wrap appearance-lab">
-      <div class="article floating appearance-intro">
-        <div>
-          <h2>見た目で遊ぶ。</h2>
-          <p>サイトの動き、色、形、大きさを好きなように調整できます。変更はこの端末に自動で保存されます。</p>
-        </div>
-        <div class="appearance-orbit" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><i></i>
-        </div>
-      </div>
       <div class="settings-grid">
         ${motionSettings()}
         ${headerSettings()}
