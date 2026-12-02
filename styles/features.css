@@ -290,7 +290,6 @@ body.dialog-open {
   border-color: transparent;
   box-shadow: none;
 }
-:root[data-theme="dark"] .badge[data-tag],
 :root[data-theme="dark"] .filter[data-tag] {
   background: color-mix(in srgb, var(--tag-tint) 12%, #171916);
   color: var(--tag-tint);

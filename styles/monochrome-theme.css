@@ -246,9 +246,9 @@
   color: #ccc;
 }
 
-:root[data-surface="monochrome"]:not([data-theme="dark"]) .badge {
-  background: #111;
-  color: #fff;
+:root[data-surface="monochrome"] .badge[data-tag] {
+  background: #eee;
+  color: #111;
 }
 
 /* ---------- Dark ---------- */
@@ -286,11 +286,6 @@
 :root[data-theme="dark"][data-surface="monochrome"] .news-label,
 :root[data-theme="dark"][data-surface="monochrome"] .news-strip .text-link,
 :root[data-theme="dark"][data-surface="monochrome"] .news-strip .arrow {
-  color: #fff;
-}
-
-:root[data-theme="dark"][data-surface="monochrome"] .badge {
-  background: #1b1b1b;
   color: #fff;
 }
 
