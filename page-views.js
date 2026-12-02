@@ -67,8 +67,10 @@ function productGridCard(product) {
       <h3>${pinnedMark(product)}${escapeHtml(product.name)}</h3>
       <span class="category">${escapeHtml(product.category)}</span>
       <p class="product-description">${plainText(product.description)}</p>
-      ${productDetails(product)}
-      ${productPrimaryAction(product)}
+      <div class="product-row-actions">
+        ${productDetails(product)}
+        ${productPrimaryAction(product)}
+      </div>
     </div>
   </article>`;
 }
