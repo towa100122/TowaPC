@@ -38,6 +38,17 @@ function productArt(product) {
   </div>`;
 }
 
+function pinnedFirst(items) {
+  return [
+    ...items.filter((item) => item.pinned === "y"),
+    ...items.filter((item) => item.pinned !== "y"),
+  ];
+}
+
+function pinnedMark(item) {
+  return item.pinned === "y" ? '<span class="pin-mark">固定</span> ' : "";
+}
+
 function productPrimaryAction(product) {
   const destination = parseRelatedLinks(product.links)[0];
   return destination
@@ -53,7 +64,7 @@ function productGridCard(product) {
   return `<article class="product floating" data-project-card="${escapeHtml(product.id)}">
     ${productArt(product)}
     <div class="product-copy">
-      <h3>${escapeHtml(product.name)}</h3>
+      <h3>${pinnedMark(product)}${escapeHtml(product.name)}</h3>
       <span class="category">${escapeHtml(product.category)}</span>
       <p class="product-description">${plainText(product.description)}</p>
       ${productDetails(product)}
@@ -66,7 +77,7 @@ function productListRow(product) {
   return `<article class="product-row floating" data-project-card="${escapeHtml(product.id)}">
     ${productArt(product)}
     <div class="product-copy">
-      <h3>${escapeHtml(product.name)}</h3>
+      <h3>${pinnedMark(product)}${escapeHtml(product.name)}</h3>
       <span class="category">${escapeHtml(product.category)}</span>
       <p class="product-description">${plainText(product.description)}</p>
       <div class="product-row-actions">
@@ -94,7 +105,8 @@ export function productView() {
 export function productResults(items, view) {
   if (!items.length)
     return '<div class="empty-state">該当する製品はありません。</div>';
-  return view === "list" ? productRows(items) : productCards(items);
+  const ordered = pinnedFirst(items);
+  return view === "list" ? productRows(ordered) : productCards(ordered);
 }
 
 export function newsView() {
@@ -104,7 +116,8 @@ export function newsView() {
 export function newsResults(items, view) {
   if (!items.length)
     return '<div class="empty-state">該当するお知らせはありません。</div>';
-  return view === "list" ? newsRows(items) : newsCards(items);
+  const ordered = pinnedFirst(items);
+  return view === "list" ? newsRows(ordered) : newsCards(ordered);
 }
 
 function newsBadge(item) {
@@ -150,7 +163,7 @@ function compactNewsRows(items) {
     .map(
       (item) =>
         `<a class="news-row" href="/news/${escapeHtml(item.id)}/">
-          <span class="news-title">${escapeHtml(item.title)}</span>
+          <span class="news-title">${pinnedMark(item)}${escapeHtml(item.title)}</span>
           <span class="news-meta"><time>${escapeHtml(item.date)}</time>${newsBadge(item)}</span>
           <span class="row-actions">
             ${image(item.image, "", "news-thumb")}
@@ -174,7 +187,7 @@ export function newsRows(items) {
         `<a class="news-list-row floating" href="/news/${escapeHtml(item.id)}/">
           <div class="news-list-art">${newsArt(item, "news-list-image")}</div>
           <div class="news-list-copy">
-            <h2>${escapeHtml(item.title)}</h2>
+            <h2>${pinnedMark(item)}${escapeHtml(item.title)}</h2>
             <div class="news-meta"><time>${escapeHtml(item.date)}</time>${newsBadge(item)}</div>
             <p>${plainText(item.body)}</p>
             <span class="news-list-more">詳しく見る ${icon("right")}</span>
@@ -192,7 +205,7 @@ export function newsCards(items) {
       ) => `<a class="news-card floating" href="/news/${escapeHtml(item.id)}/">
         <div class="news-card-art">${newsArt(item, "news-card-image")}</div>
         <div class="news-card-copy">
-          <h2>${escapeHtml(item.title)}</h2>
+          <h2>${pinnedMark(item)}${escapeHtml(item.title)}</h2>
           <div class="news-meta"><time>${escapeHtml(item.date)}</time>${newsBadge(item)}</div>
           <p>${plainText(item.body)}</p>
           <span class="news-card-more">詳しく見る ${icon("right")}</span>
@@ -248,7 +261,7 @@ function home() {
         <a class="news-label" href="/news/">${icon("bell")}News</a>
         <a class="news-all text-link" href="/news/">すべて見る ${icon("right")}</a>
       </div>
-      <div class="news-list">${compactNewsRows(site.news.slice(0, 3))}</div>
+      <div class="news-list">${compactNewsRows(pinnedFirst(site.news).slice(0, 3))}</div>
     </section>
     <section class="quick-links">${quickLinks}</section>
     <section class="section home-products-section">
@@ -256,7 +269,7 @@ function home() {
         <h2>Our products</h2>
         <a class="text-link" href="/products/">すべての製品を見る ${icon("right")}</a>
       </div>
-      ${productCards(site.products.slice(0, 3))}
+      ${productCards(pinnedFirst(site.products).slice(0, 3))}
     </section>
   </div>`;
 }

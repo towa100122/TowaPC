@@ -195,6 +195,7 @@ async function readState() {
     type: productTypeLabels,
     color: Object.fromEntries(productColors.map((value) => [value, value])),
     colored: { y: "有効", n: "無効" },
+    pinned: { "": "固定しない", y: "先頭に固定" },
     textColor: { black: "黒", white: "白" },
   };
   return result;

@@ -35,7 +35,7 @@ function fieldControl(row, field, index) {
   const wrapper = document.createElement("div");
   wrapper.className = `field ${["body", "description", "value", "links", "attachments"].includes(field) ? "wide" : ""}`;
   const label = document.createElement("label");
-  label.textContent = field;
+  label.textContent = field === "pinned" ? "固定表示" : field;
   label.htmlFor = `${field}-${index}`;
   wrapper.append(label);
   const options = state.options[field];

@@ -245,6 +245,8 @@ for (const [file, expectedHeaders] of Object.entries(csvSchemas)) {
 for (const file of ["products.csv", "news.csv"]) {
   const ids = new Set();
   for (const [index, row] of (csvData[file] || []).entries()) {
+    if (row.pinned && row.pinned !== "y")
+      problem(`${file} ${index + 2}行目: pinnedはyまたは空欄にしてください。`);
     const rowNumber = index + 2;
     if (row.id && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.id)) {
       problem(

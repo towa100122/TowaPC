@@ -1,2 +1,2 @@
-id,name,category,type,description,color,image,links
-neko-bousai-now,NekoBousaiNow,防災,app,Coming soon...,mint,/assets/uploads/NQN.png,
+id,name,category,type,description,color,image,links,pinned
+neko-bousai-now,NekoBousaiNow,防災,app,Coming soon...,mint,/assets/uploads/NQN.png,,
