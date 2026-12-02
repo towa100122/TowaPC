@@ -879,6 +879,36 @@ body.dialog-open {
   justify-self: end;
 }
 
+.join-logo {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+  margin: 0 auto 24px;
+}
+
+:root[data-theme="dark"] .join-logo {
+  filter: invert(1);
+}
+
+:root .section.join-section > .join-box.floating {
+  background: #fff;
+  color: #171a16;
+}
+
+:root .section.join-section > .join-box.floating h2 {
+  color: inherit;
+}
+
+:root .section.join-section > .join-box.floating p {
+  color: #3e4239;
+}
+
+:root .section.join-section .join-box .join-pending {
+  background: #e8e9e4;
+  color: #565b52;
+  cursor: default;
+}
+
 .member-dialog-backdrop,
 .project-dialog-backdrop {
   animation: dialog-backdrop-in 0.24s ease both;
