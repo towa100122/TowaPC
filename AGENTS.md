@@ -65,7 +65,6 @@
   - `かゆいところに手が届く、派手でもないけれど確実に便利。日常の細やかな部分を良くしていきたい。TowaPCはそう考えます。`
 - Aboutのリンクは「TowaPCのメンバー」「協力関係がある団体・個人」「私たちの一員になる」の順。
 - Aboutは白い紹介カード、History、名前の由来を中心に構成する。MembersとCooperationはURLを維持したままAbout配下として扱い、パンくずと本文下の戻り先をAboutにする。
-- Aboutを開いたときは、紹介カード内のロゴの背後に淡い黄色の光を一度だけ表示する。端末で動きを減らしている場合と外観設定で「静止」を選んだ場合は省く。
 - Homeの「What’s TowaPC?」は白いカード表示を維持する。
 - News、Products、History、Members、Partners、Contacts、規約本文など変化しやすい内容は、それぞれ対応する `data` 内のCSVまたはMarkdownを正とする。
 
