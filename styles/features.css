@@ -73,6 +73,16 @@
   line-height: 1.55;
 }
 
+@media (min-width: 721px) {
+  .history-card time {
+    white-space: nowrap;
+  }
+
+  .history-card time br {
+    display: none;
+  }
+}
+
 .history-card h3 {
   margin-bottom: 8px;
   font:
