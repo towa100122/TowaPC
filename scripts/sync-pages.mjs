@@ -226,6 +226,7 @@ const sitemapRoutes = new Set([
   "join",
   "terms",
   "privacy",
+  "appearance",
 ]);
 const sitemapUrls = pages
   .filter((page) => sitemapRoutes.has(page.route))

@@ -87,6 +87,12 @@
   border: 0;
   background: transparent;
 }
+.footer-settings {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  white-space: nowrap;
+}
 .footer-legal a:hover,
 .footer-legal button:hover {
   opacity: 0.68;

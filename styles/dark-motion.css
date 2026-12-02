@@ -187,11 +187,6 @@
     color: #171a16;
   }
 }
-@keyframes logo-tap {
-  45% {
-    transform: scale(0.94) rotate(-1.5deg);
-  }
-}
 @keyframes egg-status-in {
   from {
     opacity: 0;

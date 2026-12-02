@@ -431,6 +431,7 @@ try {
     "join",
     "terms",
     "privacy",
+    "appearance",
   ]);
   const expectedSitemapUrls = pages
     .filter((page) => publicSitemapRoutes.has(page.route))
@@ -444,12 +445,7 @@ try {
     if (!sitemap.includes(`<loc>${url}</loc>`))
       problem(`sitemap.xml: ${url}がありません。`);
   }
-  for (const excluded of [
-    "/404/",
-    "/appearance/",
-    "/product/",
-    "/information/",
-  ]) {
+  for (const excluded of ["/404/", "/product/", "/information/"]) {
     if (sitemap.includes(`<loc>https://towapc.com${excluded}`))
       problem(`sitemap.xml: 除外URL ${excluded} が含まれています。`);
   }

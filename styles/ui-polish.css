@@ -30,8 +30,8 @@
   .about-heading {
     margin-bottom: 22px;
   }
-  .about-logo-trigger {
-    width: min(270px, 78vw);
+  .about-logo {
+    width: min(238px, 100%, calc(78vw - 32px));
   }
   .not-found-card {
     min-height: 220px;

@@ -3,7 +3,6 @@ import {
   applyAppearance,
   disableAnimationMode,
   setupAppearanceControls,
-  setupAppearanceEgg,
   setupTheme,
 } from "./appearance-settings.js";
 import { setupCookieConsent } from "./cookie-consent.js";
@@ -277,7 +276,6 @@ function setupPageControls() {
   setupMemberDialogs();
   if (!restoredProductView) setupProjectDialogs();
   setupContactActions();
-  setupAppearanceEgg((path) => location.assign(path));
   setupAppearanceControls();
   setupShredEgg();
 }

@@ -87,6 +87,32 @@
   display: grid;
   gap: 22px;
 }
+.appearance-title {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  text-align: inherit;
+}
+.secret-settings[hidden],
+.new-year-countdown[hidden] {
+  display: none;
+}
+.new-year-countdown {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+}
+.countdown-time {
+  font-size: clamp(24px, 6vw, 44px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  margin: 0;
+}
 .settings-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

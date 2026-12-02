@@ -15,6 +15,7 @@ const defaults = {
   density: "comfortable",
   glass: true,
   animationMode: false,
+  newYearCountdown: false,
   duration: 360,
   stagger: 42,
   travel: 42,
@@ -74,7 +75,12 @@ function normalizeSettings(source, base = defaults) {
   Object.entries(choices).forEach(([key, allowedValues]) => {
     if (allowedValues.includes(source[key])) settings[key] = source[key];
   });
-  for (const key of ["glass", "themePinned", "animationMode"]) {
+  for (const key of [
+    "glass",
+    "themePinned",
+    "animationMode",
+    "newYearCountdown",
+  ]) {
     if (typeof source[key] === "boolean") settings[key] = source[key];
   }
   Object.entries(ranges).forEach(([key, [minimum, maximum]]) => {
@@ -191,8 +197,8 @@ function pageHero() {
   return `<section class="page-hero appearance-hero">
     <div class="wrap">
       <div class="breadcrumbs"><a href="/">Home</a> / Appearance Lab</div>
-      <h1>Appearance Lab</h1>
-      <p>見つけた人だけの外観実験室</p>
+      <h1><button class="appearance-title" type="button" data-secret-trigger aria-expanded="false" aria-controls="appearance-secret">Appearance Lab</button></h1>
+      <p>サイトの見た目や動きを調整する</p>
     </div>
   </section>`;
 }
@@ -333,11 +339,16 @@ function shapeSettings() {
 }
 
 function secretSettings() {
-  return `<section class="settings-card floating secret-settings">
+  return `<section class="settings-card floating secret-settings" id="appearance-secret" hidden>
     <div class="settings-heading">
       <div><h2>Secret</h2><p>ここへ移動した謎の機能</p></div>
     </div>
     ${settingToggle("animationMode", "謎のアニメーションモード", "光と浮遊がサイト全体を動き回ります")}
+    ${settingToggle("newYearCountdown", "新年カウントダウンモード", "日本時間の元日までの残り時間を表示する")}
+    <div class="new-year-countdown" data-new-year-countdown hidden>
+      <p data-countdown-target></p>
+      <p class="countdown-time" data-countdown-time></p>
+    </div>
   </section>`;
 }
 
@@ -435,7 +446,70 @@ function currentAccentPreviewColor() {
   }
 }
 
+let countdownTimer;
+
+function syncCountdown() {
+  const countdown = document.querySelector("[data-new-year-countdown]");
+  if (!countdown) return;
+  const enabled =
+    appearanceSettings.newYearCountdown &&
+    !countdown.closest(".secret-settings").hidden;
+  countdown.hidden = !enabled;
+  if (!enabled) {
+    clearInterval(countdownTimer);
+    countdownTimer = undefined;
+    return;
+  }
+  if (countdownTimer !== undefined) return;
+
+  const target = countdown.querySelector("[data-countdown-target]");
+  const time = countdown.querySelector("[data-countdown-time]");
+  const update = () => {
+    const now = Date.now();
+    const offset = 9 * 60 * 60 * 1000;
+    const nextYear = new Date(now + offset).getUTCFullYear() + 1;
+    const seconds = Math.ceil((Date.UTC(nextYear, 0, 1) - offset - now) / 1000);
+    const days = Math.floor(seconds / 86400);
+    const clock = [
+      Math.floor(seconds / 3600) % 24,
+      Math.floor(seconds / 60) % 60,
+      seconds % 60,
+    ]
+      .map((value) => String(value).padStart(2, "0"))
+      .join(":");
+    target.textContent = `${nextYear}年1月1日 0:00（日本時間）まで`;
+    time.textContent = `${days}日 ${clock}`;
+  };
+  update();
+  countdownTimer = setInterval(update, 1000);
+}
+
+function setupSecretSettings() {
+  const trigger = document.querySelector("[data-secret-trigger]");
+  const panel = document.getElementById("appearance-secret");
+  let taps = 0;
+  let firstTap = 0;
+
+  trigger.addEventListener("click", () => {
+    if (!panel.hidden) {
+      panel.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    const now = performance.now();
+    if (!taps || now - firstTap > 1800) {
+      firstTap = now;
+      taps = 0;
+    }
+    if (++taps < 5) return;
+    panel.hidden = false;
+    trigger.setAttribute("aria-expanded", "true");
+    syncCountdown();
+    panel.querySelector("button")?.focus();
+  });
+}
+
 function syncControls() {
+  syncCountdown();
   document.querySelectorAll("[data-setting]").forEach((button) => {
     button.setAttribute(
       "aria-pressed",
@@ -526,6 +600,7 @@ async function importTheme(file) {
 
 export function setupAppearanceControls() {
   if (!document.querySelector(".appearance-lab")) return;
+  setupSecretSettings();
 
   document.querySelectorAll("[data-setting]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -613,25 +688,6 @@ export function setupAppearanceControls() {
       showStatus("APPEARANCE // RESET");
     });
   syncControls();
-}
-
-export function setupAppearanceEgg(navigate) {
-  const trigger = document.querySelector("[data-animation-trigger]");
-  if (!trigger) return;
-  let clicks = 0;
-  let resetTimer;
-  trigger.addEventListener("click", () => {
-    clicks += 1;
-    trigger.classList.remove("logo-tap");
-    void trigger.offsetWidth;
-    trigger.classList.add("logo-tap");
-    clearTimeout(resetTimer);
-    resetTimer = setTimeout(() => (clicks = 0), 1800);
-    if (clicks < 5) return;
-    clicks = 0;
-    clearTimeout(resetTimer);
-    navigate("/appearance/");
-  });
 }
 
 export function setupTheme() {

@@ -461,27 +461,9 @@
 .about-heading h2 {
   margin: 0;
 }
-.about-logo-trigger {
-  display: block;
-  width: min(330px, 72vw);
-  padding: 10px 16px;
-  border: 0;
-  border-radius: 18px;
-  background: transparent;
-  transition:
-    transform 0.28s cubic-bezier(0.22, 0.8, 0.24, 1),
-    filter 0.28s ease;
-}
-.about-logo-trigger:hover {
-  transform: scale(1.025);
-  filter: drop-shadow(0 9px 12px rgba(0, 0, 0, 0.14));
-}
-.about-logo-trigger.logo-tap {
-  animation: logo-tap 0.28s ease;
-}
 .about-logo {
   display: block;
-  width: 100%;
+  width: min(298px, 100%, calc(72vw - 32px));
   height: auto;
 }
 .about-links {

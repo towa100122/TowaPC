@@ -47,7 +47,7 @@
 - 公開前に必ず `bun run format`、`bun run format:check`、`bun run sync-pages`、`bun run check`、`bun run check:editor`、`git diff --check` を実行する。
 - GitHub Actionsの `.github/workflows/check-site.yml` は固定済み依存関係を導入し、整形とサイト構造を検査する。リポジトリ取得はNode.js 24対応の `actions/checkout@v7` を使う。
 - `sync-pages`はCSSとJavaScriptの内容由来の資産バージョンをURLとImport Mapへ自動付与する。手作業でキャッシュ番号を変更しない。
-- `sync-pages`は公開ページから`sitemap.xml`と`robots.txt`も生成する。404、Appearance Lab、Editor、旧redirect URLはsitemapへ含めない。OGPは`assets/ogp.png`を使う。
+- `sync-pages`は公開ページから`sitemap.xml`と`robots.txt`も生成する。404、Editor、旧redirect URLはsitemapへ含めない。OGPは`assets/ogp.png`を使う。
 - `.gitignore` は依存関係、キャッシュ、出力、ログ、環境変数、OS・エディター固有ファイル、ZIPを除外する。`bun run check` は除外対象が誤ってGit追跡されていないかも検査する。
 - `.gitattributes` でテキストの改行をLFへ統一し、WindowsとGitHub間で内容と無関係な差分を作らない。画像はバイナリとして扱う。
 - 旧 `app.js`、`content.js`、`style.css` は未使用のため削除済み。Git履歴から復元できる。
@@ -63,7 +63,7 @@
 - About固有の文章:
   - `かゆいところに手が届く、派手でもないけれど確実に便利。日常の細やかな部分を良くしていきたい。TowaPCはそう考えます。`
 - Aboutのリンクは「TowaPCのメンバー」「協力関係がある団体・個人」「私たちの一員になる」の順。
-- Aboutは白い紹介カード、History、名前の由来を中心に構成する。MembersとCooperationはURLを維持したままAbout配下として扱い、パンくずと本文下の戻り先をAboutにする。紹介カード内のTowaPCロゴを1.8秒以内に5回押すと、隠し外観設定 `/appearance/` を開く。
+- Aboutは白い紹介カード、History、名前の由来を中心に構成する。MembersとCooperationはURLを維持したままAbout配下として扱い、パンくずと本文下の戻り先をAboutにする。
 - Homeの「What’s TowaPC?」は白いカード表示を維持する。
 - News、Products、History、Members、Partners、Contacts、規約本文など変化しやすい内容は、それぞれ対応する `data` 内のCSVまたはMarkdownを正とする。
 
@@ -111,14 +111,14 @@
 - フッター下部に「利用規約」「プライバシーポリシー」「Cookie設定」を表示する。規約は `/terms/`、プライバシーポリシーは `/privacy/`。
 - Google Analytics（`G-6FF3KH40W6`）は初期状態で読み込まず、Cookie同意後だけ読み込む。拒否してもサイトの主要機能は利用でき、フッターの「Cookie設定」から選択を変更できる。
 - 通常カードとセクション見出しの標準登場は、下42px・0.965倍・8pxぼかし・透明から定位置・等倍・ぼかしなしへ0.36秒でフェードアップする。減速カーブは `cubic-bezier(0.16, 1, 0.3, 1)`、カード間の遅延は42ms。
-- `/appearance/` は通常のヘッダー・フッターリンクへ載せない隠し外観設定ページ。設定は `towapc-appearance-v1` として端末のlocalStorageへ保存する。設定区画の見出しにはカテゴリーアイコンを付けない。
+- `/appearance/` はフッターの「Cookie設定」の右にある「外観設定」から開く。設定は `towapc-appearance-v1` として端末のlocalStorageへ保存する。設定区画の見出しにはカテゴリーアイコンを付けない。
 - 外観設定では、登場アニメーションのプリセットに加えて、速度200〜1200ms、カード間隔、移動量、ぼかし、開始時の大きさをスライダーで個別調整できる。標準は0.36秒、ゆったりは0.68秒、ほかにシンプル（移動・ぼかし・拡縮なしのフェード）・静止を用意する。
 - 外観設定では、端末設定へ追従する明るさ、任意固定時のLight・Dark、差し色（標準・藤・若葉・夕焼け・自由色カラーパレット）、デザインテーマ（標準・Material 3・Liquid Glass・Paper・Monochrome）、カードの角、余白、UIの大きさも変更できる。Material 3は専用のsurface container、outline、primary container、filled button、低いelevationを全ページに適用する。
 - デザインテーマには、線とモノクロで構成しドロップシャドウを使わないMonochromeも含める。Appearance Labでは安全なJSON形式の外部テーマを読み込めるようにし、同ページへ作成ガイドラインと例を載せる。外部テーマからHTML、CSS、JavaScript、外部URLを実行しない。
 - ヘッダーは標準で透明度42%・背景ブラー14px。外観設定では透明度、ブラー、ガラス効果だけを変更できる。ヘッダー本体の出現アニメーションは常時静止とし、選択・時間・再生項目を復活させない。
 - PCヘッダーの選択ピルは通常ページ遷移を維持したまま移動元から移動先へ滑らかに動かす。Home起点とロゴからHomeへの移動も対象にし、非選択ページからHomeへ戻る場合はHome位置で出現させる。ピル移動中に次の操作が入った場合は次のアニメーションを省略する。reduced-motionとmotion:noneでも動かさない。
-- 旧Aboutロゴ5回押しの謎のアニメーションモードは、外観設定内の保存可能なスイッチへ移す。Escキーでも解除できる。
-- 隠し外観設定へ移動するときはスナックバーや花火を出さない。謎のアニメーションモードを有効化したときは、画面下から上へ抜ける白いオーバーレイを1回だけ表示する。`EASTER EGG 01` の文字は表示しない。
+- Appearance Labの見出しを1.8秒以内に5回押すとSecretを表示する。謎のアニメーションモードと日本時間の元日までのカウントダウンを切り替えられる。謎のアニメーションはEscキーでも解除できる。
+- 外観設定を開くときはスナックバーや花火を出さない。謎のアニメーションモードを有効化したときは、画面下から上へ抜ける白いオーバーレイを1回だけ表示する。`EASTER EGG 01` の文字は表示しない。
 - 404ページは上部ヒーローを表示せず、白またはダーク配色のカード中央に `404`、`Not found`、`お探しのページは迷子かもしれません。` の順で表示する。
 - 404の数字を1.8秒以内に4回押すと、404ページ全体をシュレッダーへ吸い込み、24本の紙片へ裁断するイースターエッグを発動する。完了後は `404は細断されました。`、`ページの残り容量：0 byte`、復元ボタンを表示する。
 - 過去の「えにい」ゲーム、発光点、334警報、ゲーム用ダイアログはJavaScript・CSSを含めて削除済みで、シュレッダー機能とは無関係。

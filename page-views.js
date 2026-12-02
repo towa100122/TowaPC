@@ -386,9 +386,7 @@ function about() {
     <section class="section wrap about-page">
       <div class="article floating about-summary">
         <div class="about-heading">
-          <button class="about-logo-trigger" type="button" aria-label="TowaPCロゴ" data-animation-trigger>
-            <img class="about-logo" src="${escapeHtml(logo)}" alt="TowaPC">
-          </button>
+          <img class="about-logo" src="${escapeHtml(logo)}" alt="TowaPC">
         </div>
         <p class="about-summary-copy">${escapeHtml(site.description)}</p>
         ${site.about.statement ? `<p class="about-summary-copy">${escapeHtml(site.about.statement)}</p>` : ""}

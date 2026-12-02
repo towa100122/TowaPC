@@ -912,6 +912,7 @@ body.dialog-open {
 
 :root .section.join-section > .join-box.floating p {
   color: #3e4239;
+  max-width: 760px;
 }
 
 :root .section.join-section .join-box .join-pending {
@@ -922,15 +923,15 @@ body.dialog-open {
 }
 
 .contact-card#youtube {
-  --contact-tint: rgb(255 0 0 / 5%);
+  --contact-tint: rgb(255 0 0 / 8%);
 }
 
 .contact-card#x {
-  --contact-tint: rgb(0 0 0 / 5%);
+  --contact-tint: rgb(0 0 0 / 8%);
 }
 
 .contact-card#discord {
-  --contact-tint: rgb(88 101 242 / 7%);
+  --contact-tint: rgb(88 101 242 / 10%);
 }
 
 :root:not([data-surface="monochrome"])
