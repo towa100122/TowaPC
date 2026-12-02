@@ -138,7 +138,7 @@
 
 - DialogはMember、Partner、Productで共通して、開いた直後に閉じるボタンへfocusし、Tabを内部へ閉じ込め、背景を`inert`にする。Escまたは×で閉じ、元のtriggerへfocusを戻す。
 - モバイルメニューはタップ、外側クリック、Escで閉じる。Escでは`aria-expanded`、open class、bodyのmenu lockを解除し、メニューボタンへfocusを戻す。
-- 主要UIアイコンはoutlineを基準とし、SNSロゴだけはブランド形状を維持する。Footerは24pxのクリック領域を保ち、Email図形を21px、YouTube・X・Discord図形を18pxにする。
+- 公開サイトのUIアイコンにはMaterial Symbols OutlinedのインラインSVGを使い、SNSロゴはブランド形状を維持する。Footerは24pxのクリック領域を保ち、Email図形を21px、YouTube・X・Discord図形を18pxにする。
 - ProductsとNews一覧はPCでHeroからtoolbarまで36px、toolbarからカードまで30pxを基準にする。720px以下は既存responsiveの44pxと18pxを優先する。
 - TermsとPrivacyはh1を1個だけ持ち、404は`Not found`のh1と`noindex`を持つ。
 - 初期テーマscriptはCloudflareで遅延させない。初回表示ではテーマ用transitionを有効化せず、描画完了後だけ通常のテーマ切替transitionを許可する。

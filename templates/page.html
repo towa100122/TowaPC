@@ -102,7 +102,8 @@
         aria-expanded="false"
         aria-controls="main-navigation"
       >
-        <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="menu-glyph">{{MENU_ICON}}</span>
+        <span class="menu-close-glyph">{{MENU_CLOSE_ICON}}</span>
       </button>
       <nav id="main-navigation" aria-label="メインナビゲーション">
         {{HEADER_NAV}}
@@ -158,9 +159,7 @@
     </footer>
 
     <button class="back-top" aria-label="ページの先頭へ">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="m12 5-7 7 1.4 1.4 4.6-4.6V20h2V8.8l4.6 4.6L19 12z" />
-      </svg>
+      {{BACK_TOP_ICON}}
     </button>
     <script id="site-data" type="application/json">
       {{SITE_DATA}}

@@ -292,6 +292,16 @@ body.dialog-open {
   background: color-mix(in srgb, var(--tag-tint) 80%, #242822);
   box-shadow: inset 0 0 8px #0002;
 }
+:root[data-theme="dark"] .badge[data-tag],
+:root[data-theme="dark"] .filter[data-tag] {
+  background: color-mix(in srgb, var(--tag-tint) 12%, #171916);
+  color: var(--tag-tint);
+}
+:root[data-theme="dark"] .filter[data-tag][aria-pressed="true"] {
+  background: color-mix(in srgb, var(--tag-tint) 26%, #171916);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--tag-tint) 55%, transparent);
+}
 :root .filter[data-filter="all"][aria-pressed="true"],
 :root .filter[data-news-filter="all"][aria-pressed="true"] {
   background: var(--ink);

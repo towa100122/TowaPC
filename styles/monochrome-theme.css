@@ -290,11 +290,10 @@
   color: #fff;
 }
 
-/* Badges must actually be monochrome, shocking concept */
 :root[data-theme="dark"][data-surface="monochrome"] .badge {
-  border: 1px solid #fff;
-  background: #fff;
-  color: #111;
+  border: 1px solid #666;
+  background: #1b1b1b;
+  color: #fff;
 }
 
 /* Appearance motion preview */

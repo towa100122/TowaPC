@@ -221,26 +221,12 @@ p {
   justify-content: center;
 }
 .menu-glyph {
-  position: relative;
   display: grid;
-  width: 24px;
-  gap: 5px;
 }
-.menu-glyph i {
-  display: block;
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
-  transition:
-    transform 0.25s ease,
-    opacity 0.2s ease;
+.menu-close-glyph,
+.menu-button.is-open .menu-glyph {
+  display: none;
 }
-.menu-button.is-open .menu-glyph i:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-.menu-button.is-open .menu-glyph i:nth-child(2) {
-  opacity: 0;
-}
-.menu-button.is-open .menu-glyph i:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+.menu-button.is-open .menu-close-glyph {
+  display: grid;
 }
