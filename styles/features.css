@@ -262,6 +262,13 @@ body.dialog-open {
   gap: 4px;
 }
 
+:root [data-project-card="neko-bousai-now"] .product-art {
+  background: var(--product-image-matte);
+}
+:root[data-surface="monochrome"] [data-project-card="neko-bousai-now"] {
+  --product-image-matte: #151515;
+}
+
 [data-tag="new"] {
   --tag-tint: #f5f88c;
 }

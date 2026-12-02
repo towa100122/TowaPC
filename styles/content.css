@@ -46,6 +46,10 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  background: var(--product-image-matte, transparent);
+}
+[data-project-card="neko-bousai-now"] {
+  --product-image-matte: linear-gradient(to right, #000d7f, #000b6f);
 }
 .product-copy {
   padding: 16px 18px;
