@@ -154,6 +154,14 @@ body.dialog-open {
   object-fit: cover;
 }
 
+.member-dialog-copy {
+  text-align: center;
+}
+
+.member-dialog-copy .directory-heading {
+  justify-content: center;
+}
+
 .member-dialog-copy h2 {
   margin: 6px 0 16px;
   font:
