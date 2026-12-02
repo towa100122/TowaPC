@@ -453,8 +453,27 @@ body.dialog-open {
 }
 
 .detail-category {
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 18px;
+}
+.detail-category time {
+  border-inline-end: 1px solid var(--line);
+  padding-inline-end: 10px;
+}
+.news-article-body h3 {
+  margin: 26px 0 10px;
+}
+.news-article-body ul {
+  padding-inline-start: 1.5em;
+}
+.news-article-body li + li {
+  margin-top: 8px;
+}
+:root[data-theme="dark"] .news-article .detail-copy .news-article-body,
+:root[data-theme="dark"] .news-article .detail-copy .news-article-body p {
+  color: #fff;
 }
 
 /* Footer contact icons */

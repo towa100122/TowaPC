@@ -32,7 +32,7 @@ bun run editor
 | `date` | `YYYY.MM.DD`形式の公開日 |
 | `tag` | `new`、`important`、`release`、`update` |
 | `title` | 見出し |
-| `body` | 本文。`\n`またはセル内改行に対応 |
+| `body` | 本文。`\n`またはセル内改行に対応。空行で区切った `### 見出し` と `- 箇条書き` を使える |
 | `image` | `/assets/`から始まる画像。不要なら空欄 |
 | `links` | 関連リンク。`名前|https://...`、複数は`;;`区切り |
 | `attachments` | 添付。`表示名|/files/ファイル名`、複数は`;;`区切り |

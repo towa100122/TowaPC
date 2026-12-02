@@ -519,6 +519,22 @@ function contact() {
     </section>`;
 }
 
+function newsBody(body) {
+  return body
+    .replace(/\\n/g, "\n")
+    .split(/\r?\n\s*\r?\n/)
+    .map((block) => {
+      if (
+        /^###\s+[^\r\n]+$/.test(block) ||
+        block.split(/\r?\n/).every((line) => /^-\s+\S/.test(line))
+      ) {
+        return renderLegalMarkdown(block);
+      }
+      return `<p>${textWithBreaks(block)}</p>`;
+    })
+    .join("");
+}
+
 function detail(kind, id) {
   if (kind !== "news") return missing();
   const item = site.news.find((entry) => entry.id === id);
@@ -534,12 +550,10 @@ function detail(kind, id) {
         .join("")}</div>`
     : "";
   const title = item.title;
-  const body = item.body;
-  const meta = `${escapeHtml(item.date)} · ${newsBadge(item)}`;
   const copy = `<div class="detail-copy">
     <h2>${escapeHtml(title)}</h2>
-    <span class="category detail-category">${meta}</span>
-    <p>${textWithBreaks(body)}</p>
+    <div class="category detail-category"><time datetime="${escapeHtml(item.date.replaceAll(".", "-"))}">${escapeHtml(item.date)}</time>${newsBadge(item)}</div>
+    <div class="news-article-body">${newsBody(item.body)}</div>
     ${
       attachments.length
         ? `<section class="news-attachments" aria-label="添付ファイル"><h3>Attachments</h3>${attachments
