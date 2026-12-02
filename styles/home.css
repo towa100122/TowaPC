@@ -149,19 +149,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.row-actions {
+.news-row > .arrow {
   flex: none;
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-.news-thumb {
-  width: 44px;
-  height: 30px;
-  object-fit: cover;
-  border-radius: 7px;
-  box-shadow: inset 0 0 10px #0003;
 }
 .badge {
   font:

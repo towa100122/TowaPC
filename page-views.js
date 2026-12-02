@@ -174,10 +174,7 @@ function compactNewsRows(items) {
         `<a class="news-row" href="/news/${escapeHtml(item.id)}/">
           <span class="news-meta">${newsBadge(item)}<time>${escapeHtml(item.date)}</time></span>
           <span class="news-title">${pinnedMark(item)}${escapeHtml(item.title)}</span>
-          <span class="row-actions">
-            ${image(item.image, "", "news-thumb")}
-            <span class="arrow">${icon("right")}</span>
-          </span>
+          <span class="arrow">${icon("right")}</span>
         </a>`,
     )
     .join("");

@@ -116,9 +116,6 @@
     gap: 8px;
     font-size: 12px;
   }
-  .news-strip .news-thumb {
-    display: none;
-  }
   .badge {
     font-size: 11px;
     min-width: 55px;
