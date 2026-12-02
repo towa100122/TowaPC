@@ -222,8 +222,7 @@
     display: inline;
     color: var(--muted);
   }
-  .product .card-heading > .category,
-  .news-card .card-heading > .news-meta {
+  .product .card-heading > .category {
     order: -1;
   }
   #news-results .news-card-copy {

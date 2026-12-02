@@ -272,7 +272,6 @@
   line-height: 1.5;
 }
 .news-list-copy time {
-  margin-right: 9px;
   color: var(--muted);
   font:
     11px "Google Sans",
@@ -350,7 +349,6 @@
   flex-shrink: 0;
 }
 .news-card-copy time {
-  margin-right: 9px;
   color: var(--muted);
   font:
     11px "Google Sans",

@@ -186,10 +186,10 @@ function newsArt(item, imageClass) {
     : `<span>${icon("bell")}</span>`;
 }
 
-function newsCardHeading(item, list = false) {
+function newsCardHeading(item) {
   const title = `<h2>${pinnedMark(item)}${escapeHtml(item.title)}</h2>`;
-  const meta = `<div class="news-meta"><time>${escapeHtml(item.date)}</time>${newsBadge(item)}<span class="card-heading-separator" aria-hidden="true">・</span></div>`;
-  return `<div class="card-heading">${list ? meta + title : title + meta}</div>`;
+  const meta = `<div class="news-meta">${newsBadge(item)}<time>${escapeHtml(item.date)}</time><span class="card-heading-separator" aria-hidden="true">・</span></div>`;
+  return `<div class="card-heading">${meta}${title}</div>`;
 }
 
 export function newsRows(items) {
@@ -199,7 +199,7 @@ export function newsRows(items) {
         `<a class="news-list-row floating" href="/news/${escapeHtml(item.id)}/">
           <div class="news-list-art">${newsArt(item, "news-list-image")}</div>
           <div class="news-list-copy">
-            ${newsCardHeading(item, true)}
+            ${newsCardHeading(item)}
             <p>${plainText(item.body)}</p>
             <span class="news-list-more">詳しく見る ${icon("right")}</span>
           </div>
