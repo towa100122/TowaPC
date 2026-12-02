@@ -11,6 +11,7 @@
   --m3-on-surface-variant: #5d6057;
   --m3-outline: #777a70;
   --m3-outline-variant: #c7c9be;
+  --m3-elevation-low: 0 1px 2px #0002, 0 2px 6px #0001;
   --ink: var(--m3-on-surface);
   --muted: var(--m3-on-surface-variant);
   --paper: var(--m3-surface);
@@ -150,9 +151,7 @@
   border: 1px solid var(--m3-outline-variant);
   background: var(--m3-surface-container);
   color: var(--m3-on-surface);
-  box-shadow:
-    0 1px 2px color-mix(in srgb, var(--m3-on-surface) 12%, transparent),
-    0 2px 6px color-mix(in srgb, var(--m3-on-surface) 8%, transparent);
+  box-shadow: var(--m3-elevation-low);
 }
 :root[data-surface="material"] main .floating p,
 :root[data-surface="material"] main .floating small,
@@ -248,7 +247,6 @@
 :root[data-theme="dark"][data-surface="material"] .product-row p {
   color: var(--m3-on-surface-variant);
 }
-:root[data-theme="dark"][data-surface="material"] .about-summary .soft-button,
 :root[data-theme="dark"][data-surface="material"] .join-box .status {
   border-color: var(--m3-outline-variant);
   background: var(--m3-surface-container-high);
@@ -306,4 +304,75 @@
 
 :root[data-surface="material"] .setting-toggle[aria-checked="true"] i::after {
   background: var(--m3-on-primary);
+}
+
+/* Tonal surfaces for shared controls outside the page content. */
+:root[data-surface="material"]
+  :is(.cookie-consent, .theme-switch, .motion-preview) {
+  background: var(--m3-surface-container-high);
+  color: var(--m3-on-surface);
+  box-shadow: none;
+}
+:root[data-surface="material"] .cookie-consent {
+  border-top: 1px solid var(--m3-outline-variant);
+}
+:root[data-surface="material"] :is(.cookie-consent p, .motion-preview small) {
+  color: var(--m3-on-surface-variant);
+}
+:root[data-surface="material"] .cookie-consent p a {
+  color: var(--m3-primary);
+}
+:root[data-surface="material"]
+  :is(.cookie-actions button, .preview-button, .back-top) {
+  min-height: 48px;
+  background: var(--m3-primary-container);
+  color: var(--m3-on-primary-container);
+  box-shadow: none;
+}
+:root[data-surface="material"] .cookie-actions [data-cookie-accept] {
+  background: var(--m3-primary);
+  color: var(--m3-on-primary);
+}
+:root[data-surface="material"] .back-top {
+  min-width: 48px;
+  border-radius: 16px;
+}
+:root[data-surface="material"] .theme-switch {
+  border-radius: 28px;
+}
+:root[data-surface="material"] .theme-selection {
+  border-radius: 24px;
+  background: var(--m3-primary-container);
+}
+:root[data-surface="material"] .theme-switch button[aria-pressed="true"] {
+  color: var(--m3-on-primary-container);
+}
+:root[data-surface="material"] .theme-switch button[aria-pressed="false"] {
+  color: var(--m3-on-surface-variant);
+}
+:root[data-surface="material"] .setting-range output {
+  color: var(--m3-primary);
+}
+:root[data-surface="material"] .setting-range input {
+  accent-color: var(--m3-primary);
+}
+:root[data-surface="material"] .motion-preview span {
+  background: var(--m3-primary);
+}
+:root[data-surface="material"] .about-summary .soft-button {
+  border-radius: 24px;
+  background: var(--m3-primary-container);
+  color: var(--m3-on-primary-container);
+}
+:root[data-surface="material"] a.project-move {
+  min-height: 48px;
+  border-radius: 24px;
+  background: var(--m3-primary);
+  color: var(--m3-on-primary);
+}
+:root[data-surface="material"] .project-move.is-disabled {
+  border-radius: 24px;
+  background: var(--m3-surface-container-high);
+  color: var(--m3-on-surface-variant);
+  opacity: 1;
 }

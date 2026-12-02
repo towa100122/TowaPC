@@ -64,7 +64,7 @@
 :root[data-surface="fluent"] .header nav > a.active {
   color: var(--fluent-link);
 }
-:root[data-surface="fluent"] main .floating:not(.join-box),
+:root[data-surface="fluent"] main .floating:not(.join-box, .about-summary),
 :root[data-surface="fluent"]
   :is(.article-sidebar, .product-row, .member-dialog, .project-dialog) {
   background-color: var(--fluent-card);
@@ -85,6 +85,19 @@
 }
 :root[data-surface="fluent"] main .contact-card p {
   color: var(--muted);
+}
+:root[data-surface="fluent"] main .about-summary {
+  --fluent-focus: #242424;
+  box-shadow: var(--fluent-shadow);
+}
+:root[data-surface="fluent"] .about-summary .soft-button {
+  border: 1px solid #d1d1d1;
+  background: #fff;
+  color: #242424;
+  box-shadow: none;
+}
+:root[data-surface="fluent"] .about-summary .soft-button:hover {
+  background: #f0f0f0;
 }
 :root[data-surface="fluent"][data-corners="soft"] main .floating,
 :root[data-surface="fluent"]
@@ -144,4 +157,76 @@
     border-radius: 8px;
     box-shadow: var(--fluent-dialog-shadow);
   }
+}
+
+/* Shared controls and overlays use the same neutral and brand roles. */
+:root[data-surface="fluent"]
+  :is(.cookie-consent, .theme-switch, .file-attachment) {
+  background: var(--fluent-card);
+  color: var(--ink);
+  box-shadow: var(--fluent-shadow);
+}
+:root[data-surface="fluent"] .cookie-consent {
+  border-top: 1px solid var(--fluent-stroke);
+}
+:root[data-surface="fluent"] :is(.cookie-consent p, .file-attachment small) {
+  color: var(--muted);
+}
+:root[data-surface="fluent"] .cookie-consent p a {
+  color: var(--fluent-link);
+}
+:root[data-surface="fluent"] .project-move.is-disabled {
+  background: var(--fluent-subtle);
+  color: var(--muted);
+  opacity: 1;
+}
+:root[data-surface="fluent"]
+  :is(
+    .cookie-actions button,
+    .preview-button,
+    .back-top,
+    .file-attachment,
+    .theme-switch
+  ) {
+  border: 1px solid var(--fluent-stroke);
+  border-radius: 4px;
+}
+:root[data-surface="fluent"] :is(.cookie-actions button, .preview-button) {
+  background: var(--fluent-card);
+  color: var(--ink);
+  box-shadow: none;
+}
+:root[data-surface="fluent"]
+  :is(.cookie-actions [data-cookie-accept], .back-top) {
+  background: var(--fluent-brand);
+  color: var(--fluent-on-brand);
+  box-shadow: var(--fluent-shadow);
+}
+:root[data-surface="fluent"] .theme-selection {
+  border-radius: 4px;
+  background: var(--fluent-hover);
+}
+:root[data-surface="fluent"] .theme-switch button[aria-pressed="true"] {
+  color: var(--fluent-link);
+}
+:root[data-surface="fluent"] .theme-switch button[aria-pressed="false"] {
+  color: var(--ink);
+}
+:root[data-surface="fluent"] :is(.setting-range output, .text-link) {
+  color: var(--fluent-link);
+}
+:root[data-surface="fluent"] .setting-range input {
+  accent-color: var(--fluent-brand);
+}
+:root[data-surface="fluent"] .motion-preview {
+  border-radius: 8px;
+  background: var(--fluent-subtle);
+  color: var(--ink);
+}
+:root[data-surface="fluent"] .motion-preview span {
+  background: var(--fluent-brand);
+  border-radius: 8px;
+}
+:root[data-surface="fluent"] .motion-preview small {
+  color: var(--muted);
 }
