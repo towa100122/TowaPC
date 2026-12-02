@@ -297,10 +297,12 @@ function home() {
 }
 
 function catalogSearch(label) {
-  return `<form class="catalog-search" role="search">
-    <input type="search" placeholder="検索" aria-label="${label}を検索" data-catalog-search>
-    <button type="submit">${icon("search")}検索</button>
-  </form>`;
+  return `<div role="search">
+    <label class="catalog-search">
+      ${icon("search")}
+      <input type="search" placeholder="検索" aria-label="${label}を検索" data-catalog-search>
+    </label>
+  </div>`;
 }
 
 function catalogSort(kind) {

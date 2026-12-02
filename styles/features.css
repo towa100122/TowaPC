@@ -310,12 +310,15 @@ body.dialog-open {
   flex-wrap: wrap;
   gap: 16px;
 }
+.catalog-hero-row > [role="search"] {
+  width: min(100%, 292px);
+}
 .catalog-search {
   display: flex;
   align-items: center;
   gap: 4px;
-  width: min(100%, 292px);
-  padding: 4px;
+  min-height: 44px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: var(--paper);
   box-shadow: var(--inner);
@@ -348,7 +351,7 @@ body.dialog-open {
   flex: 1;
   min-width: 0;
   border: 0;
-  padding: 6px 10px;
+  padding: 6px 2px;
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -361,23 +364,14 @@ body.dialog-open {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
-.catalog-search button {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex: none;
-  min-height: 36px;
-  border: 0;
-  border-radius: 999px;
-  padding: 4px 14px;
-  background: var(--ink);
-  color: var(--paper);
-  font: inherit;
-}
-.catalog-search button .icon,
+.catalog-search > .icon,
 .catalog-sort > .icon {
   width: 18px;
   height: 18px;
+}
+.catalog-search > .icon,
+.catalog-search input::placeholder {
+  color: var(--muted);
 }
 
 .product-row .card-heading-separator,

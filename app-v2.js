@@ -273,12 +273,6 @@ function setupPageControls() {
     .querySelector("[data-catalog-search]")
     ?.addEventListener("input", renderCatalog);
   document
-    .querySelector(".catalog-search")
-    ?.addEventListener("submit", (event) => {
-      event.preventDefault();
-      renderCatalog();
-    });
-  document
     .querySelector("[data-catalog-sort]")
     ?.addEventListener("change", renderCatalog);
   setupMemberDialogs();
