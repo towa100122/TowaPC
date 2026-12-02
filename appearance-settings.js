@@ -34,7 +34,7 @@ const choices = {
   surface: [
     "standard",
     "material",
-    "liquid",
+    "fluent",
     "paper",
     "shadowless",
     "monochrome",
@@ -75,6 +75,7 @@ function normalizeSettings(source, base = defaults) {
   Object.entries(choices).forEach(([key, allowedValues]) => {
     if (allowedValues.includes(source[key])) settings[key] = source[key];
   });
+  if (source.surface === "liquid") settings.surface = "fluent";
   for (const key of [
     "glass",
     "themePinned",
@@ -295,10 +296,10 @@ function themeSettings() {
   ];
   const surfaces = [
     ["standard", "標準", "TowaPCの基本"],
-    ["material", "Material 3", "明快な面と輪郭"],
-    ["liquid", "Liquid Glass", "透明感と光"],
+    ["material", "Material 3 Expressive", "色の階層と、選択に応じて変わる形"],
+    ["fluent", "Fluent Design", "青いアクセントと控えめな影"],
     ["paper", "Paper", "影を抑えた紙面"],
-    ["shadowless", "Shadowless", "標準から影だけをなくす"],
+    ["shadowless", "Shadowless", "影と飾り枠なし"],
     ["monochrome", "Monochrome", "線と白黒、影なし"],
   ];
   const accents = [
@@ -385,7 +386,7 @@ function importSettings() {
         <p><code>version</code>は1、設定値は<code>settings</code>の中へ書きます。記載しない項目は現在の設定を維持します。</p>
         <ul>
           <li><code>theme</code>: light / dark</li>
-          <li><code>surface</code>: standard / material / liquid / paper / shadowless / monochrome</li>
+          <li><code>surface</code>: standard / material / fluent / paper / shadowless / monochrome</li>
           <li><code>accent</code>: standard / lavender / mint / peach / custom</li>
           <li><code>customColor</code>: #から始まる6桁のカラーコード</li>
           <li><code>corners</code>: soft / round / precise</li>

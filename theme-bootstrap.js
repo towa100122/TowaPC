@@ -29,7 +29,8 @@
       );
     root.dataset.themePinned = settings.themePinned === true ? "on" : "off";
     root.dataset.accent = settings.accent || "standard";
-    root.dataset.surface = settings.surface || "standard";
+    root.dataset.surface =
+      settings.surface === "liquid" ? "fluent" : settings.surface || "standard";
     root.dataset.corners = settings.corners || "soft";
     root.dataset.density = settings.density || "comfortable";
     root.dataset.glass = settings.glass === false ? "off" : "on";

@@ -1,0 +1,147 @@
+/* Fluent 2 semantic colors, corner radii, and elevation. */
+:root[data-surface="fluent"] {
+  --fluent-canvas: #f5f5f5;
+  --fluent-card: #fff;
+  --fluent-subtle: #f0f0f0;
+  --fluent-hover: #e8e8e8;
+  --fluent-stroke: #d1d1d1;
+  --fluent-brand: #0f6cbd;
+  --fluent-on-brand: #fff;
+  --fluent-link: #115ea3;
+  --fluent-focus: #242424;
+  --fluent-shadow: 0 2px 4px #00000024, 0 0 2px #0000001f;
+  --fluent-dialog-shadow: 0 16px 48px #0004, 0 4px 8px #0002;
+  --ink: #242424;
+  --muted: #616161;
+  --paper: var(--fluent-canvas);
+  --line: var(--fluent-stroke);
+  --inner: none;
+}
+:root[data-surface="fluent"][data-theme="dark"] {
+  --fluent-canvas: #202020;
+  --fluent-card: #292929;
+  --fluent-subtle: #333;
+  --fluent-hover: #444;
+  --fluent-stroke: #666;
+  --fluent-brand: #479ef5;
+  --fluent-on-brand: #151515;
+  --fluent-link: #77b7f7;
+  --fluent-focus: #fff;
+  --fluent-shadow: 0 2px 4px #0005, 0 0 2px #0004;
+  --fluent-dialog-shadow: 0 16px 48px #0009, 0 4px 8px #0004;
+  --ink: #fff;
+  --muted: #d6d6d6;
+}
+:root[data-surface="fluent"] body {
+  background: var(--fluent-canvas);
+  color: var(--ink);
+  font-family: "Segoe UI", "Noto Sans JP", sans-serif;
+}
+:root[data-surface="fluent"] :is(h1, h2, h3, .header nav a) {
+  font-family: "Segoe UI", "Noto Sans JP", sans-serif;
+}
+:root[data-surface="fluent"] :is(.header, .page-hero, footer) {
+  background: var(--fluent-subtle);
+  color: var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+}
+:root[data-surface="fluent"] .header {
+  border-bottom: 1px solid var(--fluent-stroke);
+}
+:root[data-surface="fluent"][data-glass="on"] .header {
+  background: color-mix(in srgb, var(--fluent-subtle) 90%, transparent);
+}
+:root[data-surface="fluent"] .header nav {
+  background: transparent;
+  box-shadow: none;
+}
+:root[data-surface="fluent"] .nav-selection {
+  border-radius: 4px;
+  background: var(--fluent-hover);
+  box-shadow: none;
+}
+:root[data-surface="fluent"] .header nav > a.active {
+  color: var(--fluent-link);
+}
+:root[data-surface="fluent"] main .floating:not(.join-box),
+:root[data-surface="fluent"]
+  :is(.article-sidebar, .product-row, .member-dialog, .project-dialog) {
+  background-color: var(--fluent-card);
+  color: var(--ink);
+  box-shadow: var(--fluent-shadow);
+}
+:root[data-surface="fluent"] main .contact-card,
+:root[data-surface="fluent"] main .about-summary {
+  --ink: #242424;
+  --muted: #616161;
+  background-color: #fff;
+  color: var(--ink);
+}
+:root[data-surface="fluent"][data-theme="dark"] main .contact-card {
+  --ink: #fff;
+  --muted: #d6d6d6;
+  background-color: var(--fluent-card);
+}
+:root[data-surface="fluent"] main .contact-card p {
+  color: var(--muted);
+}
+:root[data-surface="fluent"][data-corners="soft"] main .floating,
+:root[data-surface="fluent"]
+  :is(.article-sidebar, .member-dialog, .project-dialog) {
+  border-radius: 8px;
+}
+:root[data-surface="fluent"] :is(.member-dialog, .project-dialog) {
+  box-shadow: var(--fluent-dialog-shadow);
+}
+:root[data-surface="fluent"]
+  :is(
+    .filter,
+    .view-button,
+    .soft-button,
+    .setting-choices button,
+    .catalog-sort,
+    .catalog-search,
+    .theme-switch button,
+    .cta,
+    .project-move,
+    .settings-reset button
+  ) {
+  border-radius: 4px;
+  box-shadow: none;
+}
+:root[data-surface="fluent"]
+  :is(.catalog-sort, .catalog-search, .view-button, .setting-choices button) {
+  border: 1px solid var(--fluent-stroke);
+  background: var(--fluent-card);
+  color: var(--ink);
+}
+:root[data-surface="fluent"] .catalog-search {
+  border-bottom-color: var(--fluent-focus);
+}
+:root[data-surface="fluent"]
+  :is(.view-button, .setting-choices button)[aria-pressed="true"] {
+  background: var(--fluent-hover);
+  color: var(--fluent-link);
+}
+:root[data-surface="fluent"] :is(.cta:not(:disabled), a.project-move) {
+  background: var(--fluent-brand);
+  color: var(--fluent-on-brand);
+}
+:root[data-surface="fluent"]
+  :is(.catalog-sort, .view-button, .setting-choices button):hover {
+  background: var(--fluent-hover);
+}
+:root[data-surface="fluent"]
+  :is(button, a, input, select, summary):focus-visible,
+:root[data-surface="fluent"] :is(.catalog-search, .catalog-sort):focus-within {
+  outline: 2px solid var(--fluent-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 720px) {
+  :root[data-surface="fluent"] .header nav {
+    background: var(--fluent-card);
+    border-radius: 8px;
+    box-shadow: var(--fluent-dialog-shadow);
+  }
+}

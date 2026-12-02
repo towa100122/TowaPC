@@ -282,6 +282,10 @@
     margin-bottom: 45px;
     padding: 24px 4%;
   }
+  .contact-card {
+    padding-inline: 16px;
+    gap: 12px;
+  }
   .join-box {
     padding: 34px 16px;
   }

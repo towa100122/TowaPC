@@ -499,49 +499,6 @@
   background: #393d35;
   color: #f4f5ef;
 }
-:root[data-surface="material"] main .floating {
-  border: 1px solid color-mix(in srgb, var(--accent-strong) 18%, #d9dbd4);
-  box-shadow:
-    0 1px 2px #1f241b14,
-    0 3px 8px #1f241b0c;
-}
-:root[data-surface="material"] .setting-choices button,
-:root[data-surface="material"] .color-picker {
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--accent) 7%, #f8f8f5);
-}
-:root[data-surface="liquid"]
-  main
-  .floating:not(.about-summary):not(.contact-card):not(.join-box) {
-  border: 1px solid #ffffff99;
-  background-color: #ffffff9e;
-  backdrop-filter: blur(20px) saturate(128%);
-  -webkit-backdrop-filter: blur(20px) saturate(128%);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 18px 42px #2c332526;
-}
-:root[data-theme="dark"][data-surface="liquid"]
-  main
-  .floating:not(.about-summary):not(.contact-card):not(.join-box) {
-  border-color: #ffffff2e;
-  background-color: #30342dc2;
-  box-shadow:
-    inset 0 1px 0 #ffffff22,
-    0 18px 42px #0005;
-}
-:root[data-surface="liquid"] .setting-choices button,
-:root[data-surface="liquid"] .color-picker {
-  border-color: #ffffffa8;
-  background-color: #ffffff78;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-:root[data-theme="dark"][data-surface="liquid"] .setting-choices button,
-:root[data-theme="dark"][data-surface="liquid"] .color-picker {
-  border-color: #ffffff2e;
-  background-color: #ffffff0e;
-}
 :root[data-surface="paper"] main .floating {
   border: 1px solid #d8dad2;
   box-shadow: none;
@@ -565,32 +522,6 @@
   }
 }
 
-/* Liquid Glass selected state */
-:root[data-surface="liquid"] .setting-choices button[aria-pressed="true"],
-:root[data-surface="liquid"] .color-picker.active {
-  border-color: color-mix(in srgb, var(--accent-strong) 58%, #ffffff80);
-  background-color: color-mix(in srgb, var(--accent) 24%, #ffffff72);
-}
-
-:root[data-theme="dark"][data-surface="liquid"]
-  .setting-choices
-  button[aria-pressed="true"],
-:root[data-theme="dark"][data-surface="liquid"] .color-picker.active {
-  border-color: color-mix(in srgb, var(--accent) 65%, #ffffff55);
-  background-color: color-mix(in srgb, var(--accent) 24%, #ffffff12);
-}
-
-/* Liquid Glass - Home dark fixes */
-:root[data-theme="dark"][data-surface="liquid"] .news-strip,
-:root[data-theme="dark"][data-surface="liquid"] .quick-link {
-  color: var(--ink);
-}
-
-:root[data-theme="dark"][data-surface="liquid"] .news-strip .news-row time,
-:root[data-theme="dark"][data-surface="liquid"] .quick-link small {
-  color: var(--muted);
-}
-
 /* Dark toggle contrast */
 :root[data-theme="dark"] .setting-toggle i {
   border: 1px solid #6a7065;
@@ -603,51 +534,4 @@
 
 :root[data-theme="dark"] .setting-toggle i::after {
   background: #f4f5ef;
-}
-
-/* Liquid Glass - Contact */
-:root[data-surface="liquid"] .contact-card {
-  border: 1px solid #ffffff99;
-  background-color: #ffffff9e;
-  backdrop-filter: blur(20px) saturate(128%);
-  -webkit-backdrop-filter: blur(20px) saturate(128%);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 18px 42px #2c332526;
-}
-
-:root[data-theme="dark"][data-surface="liquid"] .contact-card {
-  border-color: #ffffff2e;
-  background-color: #30342dc2;
-  color: var(--ink);
-  box-shadow:
-    inset 0 1px 0 #ffffff22,
-    0 18px 42px #0005;
-}
-
-:root[data-theme="dark"][data-surface="liquid"] .contact-card p {
-  color: var(--muted);
-}
-
-/* Liquid Glass - Contact dark */
-:root[data-theme="dark"][data-surface="liquid"] .contact-card {
-  border: 1px solid #ffffff2e;
-  background-color: #30342dc2;
-  color: #f2f5ee;
-  backdrop-filter: blur(20px) saturate(128%);
-  -webkit-backdrop-filter: blur(20px) saturate(128%);
-  box-shadow:
-    inset 0 1px 0 #ffffff22,
-    0 18px 42px #0005;
-}
-
-:root[data-theme="dark"][data-surface="liquid"] .contact-card p,
-:root[data-theme="dark"][data-surface="liquid"] .contact-card small {
-  color: #b8beb2;
-}
-
-:root[data-theme="dark"][data-surface="liquid"] .contact-card .icon,
-:root[data-theme="dark"][data-surface="liquid"] .contact-copy,
-:root[data-theme="dark"][data-surface="liquid"] .contact-arrow {
-  color: #f2f5ee;
 }

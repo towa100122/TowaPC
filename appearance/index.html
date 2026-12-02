@@ -36,7 +36,8 @@
       );
     root.dataset.themePinned = settings.themePinned === true ? "on" : "off";
     root.dataset.accent = settings.accent || "standard";
-    root.dataset.surface = settings.surface || "standard";
+    root.dataset.surface =
+      settings.surface === "liquid" ? "fluent" : settings.surface || "standard";
     root.dataset.corners = settings.corners || "soft";
     root.dataset.density = settings.density || "comfortable";
     root.dataset.glass = settings.glass === false ? "off" : "on";
@@ -94,35 +95,39 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Google+Sans&amp;family=Noto+Sans+JP:wght@400;500;600;700&amp;display=swap"
     />
-    <link rel="stylesheet" href="/styles/foundation.css?v=6db646e905f3" />
-    <link rel="stylesheet" href="/styles/home.css?v=6db646e905f3" />
-    <link rel="stylesheet" href="/styles/content.css?v=6db646e905f3" />
-    <link rel="stylesheet" href="/styles/footer.css?v=6db646e905f3" />
-    <link rel="stylesheet" href="/styles/responsive.css?v=6db646e905f3" />
-    <link rel="stylesheet" href="/styles/dark-motion.css?v=6db646e905f3" />
+    <link rel="stylesheet" href="/styles/foundation.css?v=35df87a43f46" />
+    <link rel="stylesheet" href="/styles/home.css?v=35df87a43f46" />
+    <link rel="stylesheet" href="/styles/content.css?v=35df87a43f46" />
+    <link rel="stylesheet" href="/styles/footer.css?v=35df87a43f46" />
+    <link rel="stylesheet" href="/styles/responsive.css?v=35df87a43f46" />
+    <link rel="stylesheet" href="/styles/dark-motion.css?v=35df87a43f46" />
     <link
       rel="stylesheet"
-      href="/styles/legal-cookie.css?v=6db646e905f3"
+      href="/styles/legal-cookie.css?v=35df87a43f46"
     />
     <link
       rel="stylesheet"
-      href="/styles/appearance-lab.css?v=6db646e905f3"
+      href="/styles/appearance-lab.css?v=35df87a43f46"
     />
-    <link rel="stylesheet" href="/styles/ui-polish.css?v=6db646e905f3" />
+    <link rel="stylesheet" href="/styles/ui-polish.css?v=35df87a43f46" />
+    <link rel="stylesheet" href="/styles/features.css?v=35df87a43f46" />
     <link
       rel="stylesheet"
-      href="/styles/material-theme.css?v=6db646e905f3"
-    />
-    <link rel="stylesheet" href="/styles/features.css?v=6db646e905f3" />
-    <link
-      rel="stylesheet"
-      href="/styles/shadowless-theme.css?v=6db646e905f3"
+      href="/styles/material-theme.css?v=35df87a43f46"
     />
     <link
       rel="stylesheet"
-      href="/styles/monochrome-theme.css?v=6db646e905f3"
+      href="/styles/fluent-theme.css?v=35df87a43f46"
     />
-    <link rel="stylesheet" href="/styles/easter-eggs.css?v=6db646e905f3" />
+    <link
+      rel="stylesheet"
+      href="/styles/shadowless-theme.css?v=35df87a43f46"
+    />
+    <link
+      rel="stylesheet"
+      href="/styles/monochrome-theme.css?v=35df87a43f46"
+    />
+    <link rel="stylesheet" href="/styles/easter-eggs.css?v=35df87a43f46" />
 
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=3" />
     <link
@@ -270,17 +275,17 @@
           <strong>標準</strong>
           <small>TowaPCの基本</small>
         </button><button type="button" data-setting="surface" data-value="material" aria-pressed="false">
-          <strong>Material 3</strong>
-          <small>明快な面と輪郭</small>
-        </button><button type="button" data-setting="surface" data-value="liquid" aria-pressed="false">
-          <strong>Liquid Glass</strong>
-          <small>透明感と光</small>
+          <strong>Material 3 Expressive</strong>
+          <small>色の階層と、選択に応じて変わる形</small>
+        </button><button type="button" data-setting="surface" data-value="fluent" aria-pressed="false">
+          <strong>Fluent Design</strong>
+          <small>青いアクセントと控えめな影</small>
         </button><button type="button" data-setting="surface" data-value="paper" aria-pressed="false">
           <strong>Paper</strong>
           <small>影を抑えた紙面</small>
         </button><button type="button" data-setting="surface" data-value="shadowless" aria-pressed="false">
           <strong>Shadowless</strong>
-          <small>標準から影だけをなくす</small>
+          <small>影と飾り枠なし</small>
         </button><button type="button" data-setting="surface" data-value="monochrome" aria-pressed="false">
           <strong>Monochrome</strong>
           <small>線と白黒、影なし</small>
@@ -369,7 +374,7 @@
         <p><code>version</code>は1、設定値は<code>settings</code>の中へ書きます。記載しない項目は現在の設定を維持します。</p>
         <ul>
           <li><code>theme</code>: light / dark</li>
-          <li><code>surface</code>: standard / material / liquid / paper / shadowless / monochrome</li>
+          <li><code>surface</code>: standard / material / fluent / paper / shadowless / monochrome</li>
           <li><code>accent</code>: standard / lavender / mint / peach / custom</li>
           <li><code>customColor</code>: #から始まる6桁のカラーコード</li>
           <li><code>corners</code>: soft / round / precise</li>
@@ -458,21 +463,21 @@
     <script type="importmap">
       {
         "imports": {
-          "/analytics.js": "/analytics.js?v=6db646e905f3",
-          "/appearance-settings.js": "/appearance-settings.js?v=6db646e905f3",
-          "/cookie-consent.js": "/cookie-consent.js?v=6db646e905f3",
-          "/csv.js": "/csv.js?v=6db646e905f3",
-          "/easter-eggs.js": "/easter-eggs.js?v=6db646e905f3",
-          "/legal-markdown.js": "/legal-markdown.js?v=6db646e905f3",
-          "/member-dialog.js": "/member-dialog.js?v=6db646e905f3",
-          "/page-views.js": "/page-views.js?v=6db646e905f3",
-          "/project-dialog.js": "/project-dialog.js?v=6db646e905f3",
-          "/site-data.js": "/site-data.js?v=6db646e905f3",
-          "/site-schema.js": "/site-schema.js?v=6db646e905f3",
-          "/ui.js": "/ui.js?v=6db646e905f3"
+          "/analytics.js": "/analytics.js?v=35df87a43f46",
+          "/appearance-settings.js": "/appearance-settings.js?v=35df87a43f46",
+          "/cookie-consent.js": "/cookie-consent.js?v=35df87a43f46",
+          "/csv.js": "/csv.js?v=35df87a43f46",
+          "/easter-eggs.js": "/easter-eggs.js?v=35df87a43f46",
+          "/legal-markdown.js": "/legal-markdown.js?v=35df87a43f46",
+          "/member-dialog.js": "/member-dialog.js?v=35df87a43f46",
+          "/page-views.js": "/page-views.js?v=35df87a43f46",
+          "/project-dialog.js": "/project-dialog.js?v=35df87a43f46",
+          "/site-data.js": "/site-data.js?v=35df87a43f46",
+          "/site-schema.js": "/site-schema.js?v=35df87a43f46",
+          "/ui.js": "/ui.js?v=35df87a43f46"
         }
       }
     </script>
-    <script type="module" src="/app-v2.js?v=6db646e905f3"></script>
+    <script type="module" src="/app-v2.js?v=35df87a43f46"></script>
   </body>
 </html>

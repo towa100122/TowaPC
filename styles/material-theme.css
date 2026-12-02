@@ -1,7 +1,6 @@
-/* Material 3 theme */
-/* Material 3 surface theme */
+/* Material 3 Expressive color roles and component shapes. */
 :root[data-surface="material"] {
-  --m3-primary: color-mix(in srgb, var(--accent-strong) 82%, #3d4000);
+  --m3-primary: color-mix(in srgb, var(--accent-strong) 42%, #272309);
   --m3-on-primary: #fff;
   --m3-primary-container: color-mix(in srgb, var(--accent) 62%, #fff);
   --m3-on-primary-container: #252700;
@@ -12,7 +11,110 @@
   --m3-on-surface-variant: #5d6057;
   --m3-outline: #777a70;
   --m3-outline-variant: #c7c9be;
+  --ink: var(--m3-on-surface);
+  --muted: var(--m3-on-surface-variant);
+  --paper: var(--m3-surface);
+  --line: var(--m3-outline-variant);
+  --inner: none;
   color-scheme: light;
+}
+
+:root[data-surface="material"] .header {
+  background: var(--m3-surface-container);
+  box-shadow: none;
+}
+:root[data-surface="material"] .header nav {
+  background: transparent;
+  box-shadow: none;
+}
+:root[data-surface="material"] .nav-selection {
+  border-radius: 999px;
+  background: var(--m3-primary-container);
+  box-shadow: none;
+}
+:root[data-surface="material"] .header nav > a.active {
+  color: var(--m3-on-primary-container);
+}
+:root[data-surface="material"] .page-hero h1 {
+  font-size: clamp(36px, 6vw, 57px);
+  font-weight: 600;
+  line-height: 1.12;
+}
+:root[data-surface="material"][data-corners="soft"] main .floating {
+  border-radius: 20px;
+}
+:root[data-surface="material"]
+  :is(
+    .filter,
+    .view-button,
+    .cta,
+    .catalog-sort,
+    .theme-switch button,
+    .soft-button
+  ) {
+  min-height: 48px;
+}
+:root[data-surface="material"] .catalog-sort {
+  min-width: 48px;
+  border-radius: 16px;
+  background: var(--m3-primary-container);
+  color: var(--m3-on-primary-container);
+}
+:root[data-surface="material"] .catalog-search {
+  min-height: 48px;
+  border-radius: 24px;
+  background: var(--m3-surface-container-high);
+}
+:root[data-surface="material"] .view-switch {
+  gap: 2px;
+}
+:root[data-surface="material"] .view-switch .view-button {
+  border-color: transparent;
+  border-radius: 6px;
+}
+:root[data-surface="material"] .view-switch .view-button:first-child {
+  border-start-start-radius: 24px;
+  border-end-start-radius: 24px;
+}
+:root[data-surface="material"] .view-switch .view-button:last-child {
+  border-start-end-radius: 24px;
+  border-end-end-radius: 24px;
+}
+:root[data-surface="material"] .view-switch .view-button[aria-pressed="true"] {
+  border-radius: 24px;
+  background: var(--m3-primary-container);
+  color: var(--m3-on-primary-container);
+}
+:root[data-surface="material"] .filter {
+  border-radius: 8px;
+}
+:root[data-surface="material"] .filter[aria-pressed="true"],
+:root[data-surface="material"] .cta:not(:disabled) {
+  border-radius: 24px;
+}
+:root[data-surface="material"] :is(.filter, .view-button, .cta):enabled:hover,
+:root[data-surface="material"] a.cta:hover {
+  background-image: linear-gradient(#80808018, #80808018);
+}
+:root[data-surface="material"]
+  :is(button, a, input, select, summary):focus-visible {
+  outline: 3px solid var(--m3-primary);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-surface="material"]:not([data-motion="none"])
+    .view-switch
+    .view-button {
+    transition:
+      border-radius 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 0.18s,
+      color 0.18s;
+  }
+}
+@media (max-width: 720px) {
+  :root[data-surface="material"] .header nav {
+    background: var(--m3-surface-container-high);
+  }
 }
 :root[data-theme="dark"][data-surface="material"] {
   --m3-primary: color-mix(in srgb, var(--accent) 76%, #fff);

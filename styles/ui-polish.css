@@ -368,7 +368,7 @@
 
 /* Dark contact cards that actually use dark backgrounds */
 :root[data-theme="dark"][data-surface="material"] .contact-card .brand-x,
-:root[data-theme="dark"][data-surface="liquid"] .contact-card .brand-x,
+:root[data-theme="dark"][data-surface="fluent"] .contact-card .brand-x,
 :root[data-theme="dark"][data-surface="monochrome"] .contact-card .brand-x {
   filter: invert(1);
 }

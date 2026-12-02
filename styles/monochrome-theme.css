@@ -1,5 +1,6 @@
 /* Line-based monochrome theme */
 :root[data-surface="monochrome"] {
+  filter: grayscale(1);
   --accent: #fff;
   --accent-soft: #f4f4f4;
   --accent-strong: #111;

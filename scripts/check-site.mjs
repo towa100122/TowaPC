@@ -89,6 +89,7 @@ const stylesheets = [
   "styles/features.css",
   "styles/shadowless-theme.css",
   "styles/material-theme.css",
+  "styles/fluent-theme.css",
   "styles/monochrome-theme.css",
   "styles/easter-eggs.css",
 ];

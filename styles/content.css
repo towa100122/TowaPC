@@ -807,6 +807,7 @@ body.animation-mode .nav-selection {
 }
 .contact-card > div {
   flex: 1;
+  min-width: 0;
 }
 .contact-card h2 {
   font:
@@ -816,6 +817,7 @@ body.animation-mode .nav-selection {
 .contact-card p {
   color: var(--muted);
   font-size: 12px;
+  overflow-wrap: anywhere;
 }
 .contact-card > .icon:first-child {
   width: 31px;

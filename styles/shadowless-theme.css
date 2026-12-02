@@ -1,4 +1,4 @@
-/* Standard colors and shapes with every decorative shadow removed */
+/* Keep focus indicators and content separators while removing card edges. */
 :root[data-surface="shadowless"] main *,
 :root[data-surface="shadowless"] .header,
 :root[data-surface="shadowless"] footer,
@@ -7,4 +7,31 @@
 :root[data-surface="shadowless"] .back-top {
   box-shadow: none !important;
   text-shadow: none !important;
+}
+
+:root[data-surface="shadowless"]
+  :is(
+    .floating,
+    .filter,
+    .view-button,
+    .cta,
+    .file-attachment,
+    .article-sidebar,
+    .settings-reset,
+    .setting-choices button,
+    .setting-toggle,
+    .color-picker,
+    .theme-guide,
+    .theme-import-button,
+    .directory-role,
+    .pin-mark,
+    .new-year-countdown,
+    .member-dialog,
+    .project-dialog,
+    .cookie-consent,
+    .footer-legal,
+    .theme-switch,
+    .header nav
+  ) {
+  border-color: transparent !important;
 }

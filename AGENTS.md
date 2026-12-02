@@ -32,7 +32,7 @@
 - `cookie-consent.js` がCookie設定の保存、同意バー、アクセス解析の許可・拒否操作を担当する。
 - `app-v2.js` は画面遷移、ナビゲーション、各機能の起動だけを担当する。
 - `page-views.js` が各ページ本文、`legal-markdown.js` が規約Markdownの安全な表示、`appearance-settings.js` が外観設定、`member-dialog.js` と `project-dialog.js` が詳細表示、`easter-eggs.js` が404シュレッダー、`ui.js` が表示用共通部品を担当する。責務を `app-v2.js` へ戻さない。
-- CSSは `styles` 内で基礎、ページ、レスポンシブ、ダーク、Cookie、Appearance Lab、Material 3、Monochrome、特殊演出に分ける。巨大なCSSへ再結合しない。
+- CSSは `styles` 内で基礎、ページ、レスポンシブ、ダーク、Cookie、Appearance Lab、Material 3 Expressive、Fluent Design、Monochrome、特殊演出に分ける。巨大なCSSへ再結合しない。
 - HTML内へ長いJavaScriptやCSSを書かない。初期テーマは `theme-bootstrap.js`、アクセス解析は `analytics.js` を使う。
 - `theme-bootstrap.js`は`sync-pages`がテンプレートの`/*__THEME_BOOTSTRAP__*/`へインライン展開し、外部ファイル待ちより前にテーマを確定する。Cloudflare Rocket Loaderによる遅延を防ぐため、このscriptの`data-cfasync="false"`を外さない。
 - 全ページ共通のHTMLは `templates/page.html` だけを直接編集する。
@@ -77,7 +77,7 @@
 - 規約本文カードに `TOWAPC.COM` のような飾り用の英字ラベルを追加しない。Homeと同じ内側シャドウを使い、リンク色を選択中のカラーテーマへ追従させる。
 - 添付された利用規約・プライバシーポリシーの本文は原文を維持する。明示された変更、実リンクへの置換、実装に必要な追記以外では、要約・言い換え・段落結合をしない。
 - 利用規約は `data/terms.md`、プライバシーポリシーは `data/privacy.md` を正本とし、本文変更のためにJavaScriptや生成HTMLを編集しない。
-- 利用規約・プライバシーポリシーは共通のAppearance設定に追従させる。ライト／ダーク、カラーパレット、標準／Material／Liquid Glass／紙、角丸、密度を維持する。Markdown側の日本語タイトルだけをh1にする。
+- 利用規約・プライバシーポリシーは共通のAppearance設定に追従させる。ライト／ダーク、カラーパレット、標準／Material 3 Expressive／Fluent Design／紙、角丸、密度を維持する。Markdown側の日本語タイトルだけをh1にする。
 - フッターのLight／Darkは同一タブ内だけの一時選択で、端末テーマ変更時に追従へ戻す。Appearance Labで選択・固定した場合だけ端末設定より優先する。初回Dark表示でLightを挟まないことを公開環境でも確認する。
 
 - ヘッダー: `Home / Products / News / About / Contact`
@@ -117,8 +117,8 @@
 - 通常カードとセクション見出しの標準登場は、下42px・0.965倍・8pxぼかし・透明から定位置・等倍・ぼかしなしへ0.36秒でフェードアップする。減速カーブは `cubic-bezier(0.16, 1, 0.3, 1)`、カード間の遅延は42ms。
 - `/appearance/` はフッターの「Cookie設定」の右にある「外観設定」から開く。設定は `towapc-appearance-v1` として端末のlocalStorageへ保存する。設定区画の見出しにはカテゴリーアイコンを付けない。
 - 外観設定では、登場アニメーションのプリセットに加えて、速度200〜1200ms、カード間隔、移動量、ぼかし、開始時の大きさをスライダーで個別調整できる。標準は0.36秒、ゆったりは0.68秒、ほかにシンプル（移動・ぼかし・拡縮なしのフェード）・静止を用意する。
-- 外観設定では、端末設定へ追従する明るさ、任意固定時のLight・Dark、差し色（標準・藤・若葉・夕焼け・自由色カラーパレット）、デザインテーマ（標準・Material 3・Liquid Glass・Paper・Monochrome）、カードの角、余白、UIの大きさも変更できる。Material 3は専用のsurface container、outline、primary container、filled button、低いelevationを全ページに適用する。
-- デザインテーマには、線とモノクロで構成しドロップシャドウを使わないMonochromeも含める。Appearance Labでは安全なJSON形式の外部テーマを読み込めるようにし、同ページへ作成ガイドラインと例を載せる。外部テーマからHTML、CSS、JavaScript、外部URLを実行しない。
+- 外観設定では、端末設定へ追従する明るさ、任意固定時のLight・Dark、差し色（標準・藤・若葉・夕焼け・自由色カラーパレット）、デザインテーマ（標準・Material 3 Expressive・Fluent Design・Paper・Shadowless・Monochrome）、カードの角、余白、UIの大きさも変更できる。Material 3 Expressiveは公式ガイドを基準に、色の役割、面の階層、大きめの操作領域、選択状態に応じた形を使う。
+- Fluent DesignはFluent 2の中性色、青いアクセント、小さめの角丸、控えめな影を使う。保存済みの旧Liquid GlassはFluent Designとして開く。Shadowlessは装飾の影とフチ線を省き、キーボードフォーカスと本文の仕切りは維持する。Monochromeはタグ・写真・SNSロゴなども含めて、サイト全体をグレースケールで表示する。Appearance Labでは安全なJSON形式の外部テーマを読み込めるようにし、同ページへ作成ガイドラインと例を載せる。外部テーマからHTML、CSS、JavaScript、外部URLを実行しない。
 - ヘッダーは標準で透明度42%・背景ブラー14px。外観設定では透明度、ブラー、ガラス効果だけを変更できる。ヘッダー本体の出現アニメーションは常時静止とし、選択・時間・再生項目を復活させない。
 - PCヘッダーの選択ピルは通常ページ遷移を維持したまま移動元から移動先へ滑らかに動かす。Home起点とロゴからHomeへの移動も対象にし、非選択ページからHomeへ戻る場合はHome位置で出現させる。ピル移動中に次の操作が入った場合は次のアニメーションを省略する。reduced-motionとmotion:noneでも動かさない。
 - Appearance Labの見出しを1.8秒以内に5回押すとSecretを表示する。謎のアニメーションモードと日本時間の元日までのカウントダウンを切り替えられる。カウントダウンはヒーローのある共通テンプレートの全ページに表示し、日本時間の元日は「あけましておめでとうございます」に切り替える。1月2日から次の元日へのカウントダウンを再開する。謎のアニメーションはEscキーでも解除できる。
