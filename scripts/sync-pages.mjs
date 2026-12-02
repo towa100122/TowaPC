@@ -80,12 +80,12 @@ function headerNavigation() {
     .join("")}`;
 }
 
+function pathFor(file) {
+  return `/${file.replace(/index\.html$/, "")}`;
+}
+
 function canonicalFor(page) {
-  const canonicalPath =
-    page.file === "index.html"
-      ? "/"
-      : `/${page.file.replace(/index\.html$/, "")}`;
-  return new URL(canonicalPath, location.origin).href;
+  return new URL(pathFor(page.file), location.origin).href;
 }
 
 function renderDocument(page) {
@@ -102,6 +102,7 @@ function renderDocument(page) {
     terms: "TowaPC.comの利用規約です。",
     privacy: "TowaPC.comのプライバシーポリシーです。",
     appearance: "TowaPC.comの外観をこの端末向けに調整できます。",
+    sitetree: "TowaPC.comのページ一覧です。",
     404: "お探しのページは見つかりませんでした。",
   };
   const description = (
@@ -110,11 +111,30 @@ function renderDocument(page) {
     data.description
   ).slice(0, 160);
   const canonical = canonicalFor(page);
-  const body = views.renderPage(
-    page.route,
-    page.id,
-    appearance.renderAppearanceLab,
-  );
+  const body =
+    page.route === "sitetree"
+      ? views.siteTree([
+          {
+            label: "ページ",
+            links: pages
+              .filter((entry) => !entry.id)
+              .map(({ file, title }) => ({ path: pathFor(file), title })),
+          },
+          {
+            label: "お知らせの記事",
+            links: pages
+              .filter((entry) => entry.route === "news" && entry.id)
+              .map(({ file, title }) => ({ path: pathFor(file), title })),
+          },
+          {
+            label: "旧URL",
+            links: redirects.map(({ file, target }) => ({
+              path: pathFor(file),
+              title: `${target} へ移動`,
+            })),
+          },
+        ])
+      : views.renderPage(page.route, page.id, appearance.renderAppearanceLab);
   const aboutChild = ["members", "cooperation"].includes(page.route);
   const homeLink = page.route
     ? `<div class="page-home-link wrap"><a class="text-link" href="${aboutChild ? "/about/" : "/"}">${ui.icon("left")} ${aboutChild ? "Aboutに戻る" : "ホームに戻る"}</a></div>`
@@ -122,8 +142,9 @@ function renderDocument(page) {
   const replacements = {
     "{{TITLE}}": escapeAttribute(title),
     "{{DESCRIPTION}}": escapeAttribute(description),
-    "{{ROBOTS_META}}":
-      page.route === "404" ? '<meta name="robots" content="noindex" />' : "",
+    "{{ROBOTS_META}}": ["404", "sitetree"].includes(page.route)
+      ? '<meta name="robots" content="noindex" />'
+      : "",
     "{{CANONICAL}}": escapeAttribute(canonical),
     "{{HEADER_NAV}}": headerNavigation(),
     "{{MENU_ICON}}": ui.icon("menu"),

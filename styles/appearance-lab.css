@@ -95,23 +95,51 @@
   padding: 0;
   text-align: inherit;
 }
-.secret-settings[hidden],
-.new-year-countdown[hidden] {
+.secret-settings[hidden] {
   display: none;
 }
 .new-year-countdown {
-  margin-top: 16px;
-  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 3vw, 18px);
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 20px;
+  padding: 8px clamp(10px, 3vw, 22px);
+  border: 1px solid #cfab60;
   border-radius: 18px;
-  background: var(--paper);
-  color: var(--ink);
+  background: #fff5df;
+  color: #4d3216;
   text-align: center;
 }
-.countdown-time {
-  font-size: clamp(24px, 6vw, 44px);
+.new-year-countdown p {
+  margin: 0;
+  color: inherit;
+  font-size: 12px;
+}
+.new-year-countdown .countdown-time {
+  font-size: clamp(21px, 5vw, 32px);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
-  margin: 0;
+  line-height: 1.2;
+}
+.countdown-star {
+  color: #976314;
+  font-size: 22px;
+}
+:root[data-theme="dark"] .new-year-countdown {
+  background: #302518;
+  color: #ffebbf;
+}
+:root[data-theme="dark"] .countdown-star {
+  color: #efc773;
+}
+.hero:has(.new-year-countdown) {
+  grid-template-rows: 1fr auto;
+}
+.hero .new-year-countdown {
+  margin: 0 12px 20px;
 }
 .settings-grid {
   display: grid;

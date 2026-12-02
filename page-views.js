@@ -611,6 +611,20 @@ export function missing() {
   </section>`;
 }
 
+export function siteTree(groups) {
+  return `${pageHero("サイト一覧", "TowaPC.comのページへのリンク")}
+    <section class="section wrap site-tree">
+      ${groups
+        .map(
+          ({ label, links }) => `<div class="article floating">
+        <h2>${escapeHtml(label)}</h2>
+        <ul>${links.map(({ path, title }) => `<li><a href="${escapeHtml(path)}">${escapeHtml(title)} <code>${escapeHtml(path)}</code></a></li>`).join("")}</ul>
+      </div>`,
+        )
+        .join("")}
+    </section>`;
+}
+
 export function renderPage(route, id, appearanceView) {
   if (id) return detail(route, id);
   const pages = {

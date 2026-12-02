@@ -934,6 +934,18 @@ body.dialog-open {
   --contact-tint: rgb(88 101 242 / 10%);
 }
 
+:root[data-theme="dark"] .contact-card#youtube {
+  --contact-tint: rgb(255 0 0 / 16%);
+}
+
+:root[data-theme="dark"] .contact-card#x {
+  --contact-tint: rgb(0 0 0 / 15%);
+}
+
+:root[data-theme="dark"] .contact-card#discord {
+  --contact-tint: rgb(88 101 242 / 20%);
+}
+
 :root:not([data-surface="monochrome"])
   .contact-card:is(#youtube, #x, #discord) {
   background-image: linear-gradient(var(--contact-tint), var(--contact-tint));

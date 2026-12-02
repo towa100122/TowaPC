@@ -173,6 +173,7 @@ export function applyAppearance() {
     "animation-mode",
     appearanceSettings.animationMode,
   );
+  syncCountdown();
 }
 
 function showStatus(message) {
@@ -344,11 +345,7 @@ function secretSettings() {
       <div><h2>Secret</h2><p>ここへ移動した謎の機能</p></div>
     </div>
     ${settingToggle("animationMode", "謎のアニメーションモード", "光と浮遊がサイト全体を動き回ります")}
-    ${settingToggle("newYearCountdown", "新年カウントダウンモード", "日本時間の元日までの残り時間を表示する")}
-    <div class="new-year-countdown" data-new-year-countdown hidden>
-      <p data-countdown-target></p>
-      <p class="countdown-time" data-countdown-time></p>
-    </div>
+    ${settingToggle("newYearCountdown", "新年カウントダウンモード", "日本時間の元日までの残り時間を各ページの上部に表示する")}
   </section>`;
 }
 
@@ -449,18 +446,29 @@ function currentAccentPreviewColor() {
 let countdownTimer;
 
 function syncCountdown() {
-  const countdown = document.querySelector("[data-new-year-countdown]");
-  if (!countdown) return;
-  const enabled =
-    appearanceSettings.newYearCountdown &&
-    !countdown.closest(".secret-settings").hidden;
-  countdown.hidden = !enabled;
-  if (!enabled) {
+  const current = document.querySelector("[data-new-year-countdown]");
+  if (!appearanceSettings.newYearCountdown) {
+    current?.remove();
     clearInterval(countdownTimer);
     countdownTimer = undefined;
     return;
   }
   if (countdownTimer !== undefined) return;
+
+  const hero = document.querySelector("main .hero, main .page-hero > .wrap");
+  if (!hero) return;
+  const countdown = document.createElement("aside");
+  countdown.className = "new-year-countdown";
+  countdown.dataset.newYearCountdown = "";
+  countdown.setAttribute("aria-label", "新年カウントダウン");
+  countdown.innerHTML = `
+    <span class="countdown-star" aria-hidden="true">✦</span>
+    <div>
+      <p data-countdown-target></p>
+      <p class="countdown-time" data-countdown-time></p>
+    </div>
+    <span class="countdown-star" aria-hidden="true">✧</span>`;
+  hero.append(countdown);
 
   const target = countdown.querySelector("[data-countdown-target]");
   const time = countdown.querySelector("[data-countdown-time]");
@@ -503,13 +511,11 @@ function setupSecretSettings() {
     if (++taps < 5) return;
     panel.hidden = false;
     trigger.setAttribute("aria-expanded", "true");
-    syncCountdown();
     panel.querySelector("button")?.focus();
   });
 }
 
 function syncControls() {
-  syncCountdown();
   document.querySelectorAll("[data-setting]").forEach((button) => {
     button.setAttribute(
       "aria-pressed",

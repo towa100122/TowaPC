@@ -396,8 +396,22 @@ try {
     ) {
       problem(`${page.file}: CSSとJavaScriptの資産バージョンが不一致です。`);
     }
-    if (/href="\/(?:product|information)(?:\/|\")/.test(html))
+    if (
+      page.route !== "sitetree" &&
+      /href="\/(?:product|information)(?:\/|\")/.test(html)
+    )
       problem(`${page.file}: 旧URLへの内部リンクが残っています。`);
+    if (page.route === "sitetree") {
+      if (!html.includes('<meta name="robots" content="noindex" />'))
+        problem(`${page.file}: noindexがありません。`);
+      for (const { file } of [...pages, ...redirects]) {
+        const path = `/${file.replace(/index\.html$/, "")}`;
+        if (!html.includes(`href="${path}"`))
+          problem(`${page.file}: ${path} のリンクがありません。`);
+      }
+    } else if (html.includes('href="/sitetree/"')) {
+      problem(`${page.file}: サイト一覧へのリンクを置かないでください。`);
+    }
     if (["terms", "privacy"].includes(page.route)) {
       if ((html.match(/<h1(?:\s|>)/g) || []).length !== 1)
         problem(`${page.file}: h1はMarkdown本文の1個だけにしてください。`);
@@ -445,7 +459,12 @@ try {
     if (!sitemap.includes(`<loc>${url}</loc>`))
       problem(`sitemap.xml: ${url}がありません。`);
   }
-  for (const excluded of ["/404/", "/product/", "/information/"]) {
+  for (const excluded of [
+    "/404/",
+    "/product/",
+    "/information/",
+    "/sitetree/",
+  ]) {
     if (sitemap.includes(`<loc>https://towapc.com${excluded}`))
       problem(`sitemap.xml: 除外URL ${excluded} が含まれています。`);
   }

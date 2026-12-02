@@ -15,6 +15,7 @@ const basePages = [
   ["news/index.html", "news", "", "News"],
   ["privacy/index.html", "privacy", "", "Privacy Policy"],
   ["terms/index.html", "terms", "", "Terms of Service"],
+  ["sitetree/index.html", "sitetree", "", "サイト一覧"],
 ];
 
 export async function getPageDescriptors(root) {

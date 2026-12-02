@@ -2,6 +2,25 @@
 .section {
   padding: 72px 0 86px;
 }
+
+.site-tree {
+  display: grid;
+  gap: 16px;
+}
+
+.site-tree li + li {
+  margin-top: 6px;
+}
+
+.site-tree a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.site-tree code {
+  color: var(--muted);
+}
 .products-section,
 .news-section {
   padding-top: 36px;
@@ -452,11 +471,36 @@
   max-width: none;
 }
 .about-heading {
+  position: relative;
+  isolation: isolate;
   display: grid;
   justify-items: center;
   gap: 12px;
   margin-bottom: 28px;
   text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="none"]) .about-heading::before {
+    position: absolute;
+    z-index: -1;
+    inset: -20px 0;
+    width: min(100%, 370px);
+    margin-inline: auto;
+    background: radial-gradient(ellipse, #ffe47c80, transparent 72%);
+    pointer-events: none;
+    content: "";
+    animation: about-logo-glow 3.8s ease-out both;
+  }
+}
+@keyframes about-logo-glow {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  45% {
+    opacity: 1;
+  }
 }
 .about-heading h2 {
   margin: 0;

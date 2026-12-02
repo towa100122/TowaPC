@@ -203,6 +203,16 @@ body.cookie-consent-visible {
   body:has(.legal-document) .page-hero {
     display: none;
   }
+  body:has(.legal-document) .page-hero:has(.new-year-countdown) {
+    display: block;
+    padding: 16px 0;
+  }
+  body:has(.legal-document) .page-hero > .wrap > :not(.new-year-countdown) {
+    display: none;
+  }
+  body:has(.legal-document) .page-hero .new-year-countdown {
+    margin-top: 0;
+  }
   body:has(.legal-document) .section {
     padding-top: 16px;
   }

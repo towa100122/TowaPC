@@ -89,6 +89,7 @@ const previewRootDirectories = new Set([
   "privacy",
   "product",
   "products",
+  "sitetree",
   "styles",
   "terms",
 ]);
