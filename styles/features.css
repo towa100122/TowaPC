@@ -458,9 +458,8 @@ body.dialog-open {
   gap: 10px;
   margin-bottom: 18px;
 }
-.detail-category time {
-  border-inline-end: 1px solid var(--line);
-  padding-inline-end: 10px;
+.news-article-body {
+  border-top: 1px solid var(--line);
 }
 .news-article-body h3 {
   margin: 26px 0 10px;
