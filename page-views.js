@@ -330,11 +330,11 @@ function products() {
       <div class="product-toolbar">
         <div class="filters">${filters}</div>
         <div class="catalog-toolbar-actions">
-          ${catalogSort("product")}
           <div class="view-switch" role="group" aria-label="製品の表示形式">
           <button class="view-button ${view === "grid" ? "active" : ""}" data-product-view="grid" aria-pressed="${view === "grid"}">${icon("grid")}グリッド</button>
           <button class="view-button ${view === "list" ? "active" : ""}" data-product-view="list" aria-pressed="${view === "list"}">${icon("list")}リスト</button>
           </div>
+          ${catalogSort("product")}
         </div>
       </div>
       <div id="product-results">${productResults(site.products, view)}</div>
@@ -354,11 +354,11 @@ function news() {
       <div class="news-toolbar">
         <div class="filters">${filters}</div>
         <div class="catalog-toolbar-actions">
-          ${catalogSort("news")}
           <div class="view-switch" role="group" aria-label="お知らせの表示形式">
           <button class="view-button ${view === "grid" ? "active" : ""}" data-news-view="grid" aria-pressed="${view === "grid"}">${icon("grid")}グリッド</button>
           <button class="view-button ${view === "list" ? "active" : ""}" data-news-view="list" aria-pressed="${view === "list"}">${icon("list")}リスト</button>
           </div>
+          ${catalogSort("news")}
         </div>
       </div>
       <div id="news-results">${newsResults(site.news, view)}</div>
