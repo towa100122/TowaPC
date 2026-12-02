@@ -222,6 +222,24 @@
     display: inline;
     color: var(--muted);
   }
+  .product .card-heading > .category,
+  .news-card .card-heading > .news-meta {
+    order: -1;
+  }
+  #news-results .news-card-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    column-gap: 8px;
+  }
+  #news-results .news-card-more {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+  }
   .product-description,
   .news-card .news-card-copy p {
     -webkit-line-clamp: 1;
