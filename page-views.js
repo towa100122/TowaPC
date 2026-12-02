@@ -304,8 +304,8 @@ function catalogSearch(label) {
 }
 
 function catalogSort(kind) {
-  return `<label class="catalog-sort">${icon("sort")}並び順
-    <select data-catalog-sort>
+  return `<label class="catalog-sort" title="並び順">${icon("sort")}
+    <select data-catalog-sort aria-label="並び順">
       <option value="default">標準</option>
       <option value="az">A → Z</option>
       <option value="za">Z → A</option>

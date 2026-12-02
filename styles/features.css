@@ -321,25 +321,28 @@ body.dialog-open {
   box-shadow: var(--inner);
 }
 .catalog-sort {
-  display: flex;
-  align-items: center;
-  flex: 0 0 auto;
-  gap: 8px;
-  font-size: 12px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--inner);
 }
 .product-toolbar,
 .news-toolbar {
   flex-wrap: wrap;
 }
 .catalog-sort select {
-  min-height: 38px;
-  border: 0;
-  border-radius: 999px;
-  padding: 6px 14px;
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-  box-shadow: var(--inner);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
 .catalog-search input {
   flex: 1;
@@ -354,7 +357,7 @@ body.dialog-open {
   outline: none;
 }
 .catalog-search:focus-within,
-.catalog-sort select:focus-visible {
+.catalog-sort:has(select:focus-visible) {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
