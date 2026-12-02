@@ -246,7 +246,9 @@
   color: #ccc;
 }
 
-:root[data-surface="monochrome"] .badge[data-tag] {
+:root[data-surface="monochrome"] .badge[data-tag],
+:root[data-surface="monochrome"][data-theme="dark"]
+  .filter[data-tag][aria-pressed="true"] {
   background: #eee;
   color: #111;
 }
