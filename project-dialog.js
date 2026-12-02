@@ -81,7 +81,6 @@ function openDialog(project, trigger) {
     ${imageSource ? `<img src="${escapeHtml(imageSource)}" alt="${escapeHtml(project.name)}" class="project-dialog-image">` : ""}
     <div class="project-dialog-copy">
       <h2 id="project-dialog-title">${escapeHtml(project.name)}</h2>
-      <span class="category">${escapeHtml(project.category || "")}</span>
       <p>${textWithBreaks(project.description || "")}</p>
       ${action ? `<a class="project-dialog-move" href="${escapeHtml(action.url)}" target="_blank" rel="noopener">${escapeHtml(action.label)} ${icon("external")}</a>` : '<span class="project-dialog-move is-disabled">リンク準備中</span>'}
     </div>

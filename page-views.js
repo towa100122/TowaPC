@@ -64,10 +64,9 @@ function productHeading(product) {
   const title = `<h3>${pinnedMark(product)}${escapeHtml(product.name)}</h3>`;
   const typeLabel = productTypeLabels[product.type];
   const tag = typeLabel
-    ? `<span class="badge" data-tag="${escapeHtml(product.type)}">${escapeHtml(typeLabel)}</span>`
+    ? `<span class="product-meta"><span class="badge" data-tag="${escapeHtml(product.type)}">${escapeHtml(typeLabel)}</span><span class="card-heading-separator" aria-hidden="true">・</span></span>`
     : "";
-  const category = `<span class="category product-meta">${tag}${escapeHtml(product.category === typeLabel ? "" : product.category)}<span class="card-heading-separator" aria-hidden="true">・</span></span>`;
-  return `<div class="card-heading">${category}${title}</div>`;
+  return `<div class="card-heading">${tag}${title}</div>`;
 }
 
 function productGridCard(product) {

@@ -113,7 +113,6 @@ function catalogItems(kind, items, titleKey, filterKey, filter) {
       [
         item[titleKey],
         item.reading,
-        item.category,
         item.description,
         item.date,
         item.body,
