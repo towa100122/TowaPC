@@ -459,7 +459,7 @@ body.dialog-open {
   margin-bottom: 18px;
 }
 .news-article-body {
-  border-top: 1px solid var(--line);
+  border-block: 1px solid var(--line);
 }
 .news-article-body h3 {
   margin: 26px 0 10px;
