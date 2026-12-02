@@ -99,13 +99,12 @@
   min-height: 36px;
   padding: 4px 2px;
   align-items: center;
-  gap: 5px;
   border: 0;
   background: transparent;
   font-size: 12px;
   font-weight: 600;
 }
-.product-detail-action .icon {
+.project-move .icon {
   width: 16px;
   height: 16px;
 }

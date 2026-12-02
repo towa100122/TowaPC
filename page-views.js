@@ -52,12 +52,12 @@ function pinnedMark(item) {
 function productPrimaryAction(product) {
   const destination = parseRelatedLinks(product.links)[0];
   return destination
-    ? `<a class="project-move" href="${escapeHtml(destination.url)}" target="_blank" rel="noopener">${escapeHtml(destination.label)} ${icon("external")}</a>`
-    : `<span class="project-move is-disabled">リンク準備中</span>`;
+    ? `<a class="project-move" href="${escapeHtml(destination.url)}" target="_blank" rel="noopener">${escapeHtml(destination.label)} ${icon("right")}</a>`
+    : `<span class="project-move is-disabled">リンク準備中 ${icon("right")}</span>`;
 }
 
 function productDetails(product) {
-  return `<button class="product-detail-action" type="button" data-project-id="${escapeHtml(product.id)}" aria-label="${escapeHtml(product.name)}の詳細を表示">詳細 ${icon("right")}</button>`;
+  return `<button class="product-detail-action" type="button" data-project-id="${escapeHtml(product.id)}" aria-label="${escapeHtml(product.name)}の詳細を表示">詳細</button>`;
 }
 
 function productHeading(product) {
