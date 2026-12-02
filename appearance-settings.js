@@ -15,7 +15,7 @@ const defaults = {
   density: "comfortable",
   glass: true,
   animationMode: false,
-  duration: 520,
+  duration: 360,
   stagger: 42,
   travel: 42,
   blur: 8,
@@ -55,14 +55,14 @@ const ranges = {
 
 const motionPresets = {
   standard: {
-    duration: 520,
+    duration: 360,
     stagger: 42,
     travel: 42,
     blur: 8,
     startScale: 965,
   },
   smooth: { duration: 680, stagger: 48, travel: 42, blur: 8, startScale: 965 },
-  snappy: { duration: 360, stagger: 28, travel: 24, blur: 4, startScale: 980 },
+  snappy: { duration: 360, stagger: 0, travel: 0, blur: 0, startScale: 1000 },
   none: { duration: 200, stagger: 0, travel: 0, blur: 0, startScale: 1000 },
 };
 
@@ -86,6 +86,8 @@ function normalizeSettings(source, base = defaults) {
   if (/^#[0-9a-f]{6}$/i.test(source.customColor || "")) {
     settings.customColor = source.customColor;
   }
+  if (["standard", "snappy"].includes(settings.motion))
+    Object.assign(settings, motionPresets[settings.motion]);
   return settings;
 }
 
@@ -244,7 +246,7 @@ function motionSettings() {
   const options = [
     ["standard", "標準", "軽く、素早く"],
     ["smooth", "ゆったり", "今回の新しい動き"],
-    ["snappy", "きびきび", "短く小さく"],
+    ["snappy", "シンプル", "フェードだけの動き"],
     ["none", "静止", "動かさない"],
   ];
   return `<section class="settings-card floating settings-motion">
