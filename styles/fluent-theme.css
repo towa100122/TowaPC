@@ -92,32 +92,35 @@
   width: 24px;
   height: 24px;
   place-items: center;
-  border-radius: 6px;
-  background: color-mix(
-    in srgb,
-    var(--fluent-nav-icon) 14%,
-    var(--fluent-card)
-  );
-  color: color-mix(in srgb, var(--fluent-nav-icon) 74%, var(--ink));
+  flex: 0 0 24px;
 }
 :root[data-surface="fluent"] .header nav > a > .icon svg {
   width: 17px;
   height: 17px;
 }
-:root[data-surface="fluent"] .header nav > [data-route=""] {
-  --fluent-nav-icon: #bd4d09;
-}
-:root[data-surface="fluent"] .header nav > [data-route="products"] {
-  --fluent-nav-icon: #1870c5;
-}
-:root[data-surface="fluent"] .header nav > [data-route="news"] {
-  --fluent-nav-icon: #a33d80;
-}
-:root[data-surface="fluent"] .header nav > [data-route="about"] {
-  --fluent-nav-icon: #087863;
-}
-:root[data-surface="fluent"] .header nav > [data-route="contact"] {
-  --fluent-nav-icon: #6651c0;
+/* Microsoft Fluent System Color Icons. See assets/fluent-nav/LICENSE.txt. */
+@media (forced-colors: none) {
+  :root[data-surface="fluent"] .header nav > a[data-route] > .icon {
+    background: var(--fluent-nav-icon) center / contain no-repeat;
+  }
+  :root[data-surface="fluent"] .header nav > a[data-route] > .icon svg {
+    display: none;
+  }
+  :root[data-surface="fluent"] .header nav > [data-route=""] {
+    --fluent-nav-icon: url("/assets/fluent-nav/home.svg");
+  }
+  :root[data-surface="fluent"] .header nav > [data-route="products"] {
+    --fluent-nav-icon: url("/assets/fluent-nav/products.svg");
+  }
+  :root[data-surface="fluent"] .header nav > [data-route="news"] {
+    --fluent-nav-icon: url("/assets/fluent-nav/news.svg");
+  }
+  :root[data-surface="fluent"] .header nav > [data-route="about"] {
+    --fluent-nav-icon: url("/assets/fluent-nav/about.svg");
+  }
+  :root[data-surface="fluent"] .header nav > [data-route="contact"] {
+    --fluent-nav-icon: url("/assets/fluent-nav/contact.svg");
+  }
 }
 :root[data-surface="fluent"] .header nav > a:hover {
   background: color-mix(in srgb, var(--fluent-hover) 65%, transparent);
