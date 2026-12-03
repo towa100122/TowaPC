@@ -36,7 +36,7 @@
 }
 
 .page-shredder[data-feeding-page]
-  :is(.shred-paper, .shred-strips span, .shred-controls p) {
+  :is(.shred-paper, .shred-strip, .shred-controls p) {
   visibility: hidden;
   animation: none;
 }
@@ -48,11 +48,11 @@
 
 .shred-stage {
   --machine-width: min(100%, 72vw, 760px);
-  --paper-width: min(57vw, 365px, 46dvh);
+  --paper-width: var(--sheet-width, min(57vw, 365px, 46dvh));
+  --paper-height: var(--sheet-height, calc(var(--feed-height) - 8px));
   --feed-height: clamp(70px, 27dvh, 270px);
   --bin-height: clamp(82px, 30dvh, 295px);
-  --strip-length: calc(var(--bin-height) * 0.55);
-  --strip-drop: calc(var(--bin-height) * 0.49);
+  --strip-drop: max(4px, calc(var(--bin-height) - var(--paper-height) + 3px));
   --feed-time: 980ms;
   --feed-wait: 35ms;
   --cut-start: 720ms;
@@ -76,28 +76,33 @@
 }
 
 .shred-paper {
-  display: flex;
-  height: calc(var(--feed-height) - 8px);
-  padding: clamp(10px, 3dvh, 30px) clamp(10px, 4vw, 32px) 0;
-  flex-direction: column;
-  border: 1px solid #ddd9ce;
-  border-radius: 2px 2px 0 0;
-  background: #fffdf5;
-  color: #282724;
-  text-align: left;
+  position: relative;
+  height: var(--paper-height);
+  margin-top: calc(var(--feed-height) - var(--paper-height));
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 20%);
   animation: shred-feed var(--feed-time) cubic-bezier(0.34, 0.08, 0.62, 0.97)
     var(--feed-wait) both;
 }
 
-.shred-paper strong {
-  font-size: clamp(28px, 9vw, 88px);
-  line-height: 1.05;
-  font-variant-numeric: tabular-nums;
+.shred-page-snapshot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  transform: scale(var(--sheet-scale));
+  transform-origin: 0 0;
 }
 
-.shred-paper span {
-  margin-top: 7px;
-  font-size: clamp(13px, 2vw, 22px);
+.shred-page-snapshot * {
+  animation: none !important;
+  transition: none !important;
+}
+
+.shred-page-snapshot .reveal {
+  opacity: 1;
+  filter: none;
+  transform: none;
 }
 
 .shred-machine {
@@ -172,22 +177,20 @@
 }
 
 .shred-strips {
+  position: relative;
   display: grid;
   width: var(--paper-width);
   grid-template-columns: repeat(16, minmax(0, 1fr));
   gap: clamp(1px, 0.25vw, 3px);
 }
 
-.shred-strips span {
-  height: var(--strip-length);
-  background: #ece9dd;
+.shred-strip {
+  position: relative;
+  height: var(--paper-height);
+  overflow: hidden;
   transform-origin: top;
   animation: shred-cut 730ms ease-in calc(var(--cut-start) + var(--strip-delay))
     both;
-}
-
-.shred-strips span:nth-child(3n + 1) {
-  background: #faf8ed;
 }
 
 .shred-controls {
@@ -216,16 +219,17 @@
 
 @keyframes shred-feed {
   to {
-    transform: translateY(calc(var(--feed-height) + 2px));
+    transform: translateY(calc(var(--paper-height) + 2px));
   }
 }
 
 @keyframes shred-cut {
   from {
-    transform: scaleY(0);
+    clip-path: inset(0 0 100%);
   }
   61% {
-    transform: scaleY(1);
+    clip-path: inset(0);
+    transform: none;
   }
   84% {
     transform: translate(var(--strip-drift), calc(var(--strip-drop) * 0.8))
@@ -245,7 +249,7 @@
   height: 12px;
 }
 
-.page-shredder[data-static] .shred-strips span {
+.page-shredder[data-static] .shred-strip {
   animation: none;
   transform: translate(var(--strip-drift), var(--strip-drop))
     rotate(var(--strip-angle));
