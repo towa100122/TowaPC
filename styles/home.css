@@ -47,14 +47,30 @@
 }
 .english-beta-notice {
   margin: 32px 0 0;
-  padding: 10px 14px;
-  border-inline-start: 2px solid var(--accent-strong);
-  color: var(--muted);
+  color: var(--ink);
   font-size: 14px;
+  line-height: 1.75;
+  text-align: center;
 }
 
-.english-beta-notice strong {
-  color: var(--ink);
+.english-beta-notice mark {
+  padding-inline: 0.16em;
+  background: linear-gradient(
+    transparent 46%,
+    rgb(255 147 63 / 46%) 46% 95%,
+    transparent 95%
+  );
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+:root[data-theme="dark"] .english-beta-notice mark {
+  background: linear-gradient(
+    transparent 46%,
+    rgb(255 147 63 / 32%) 46% 95%,
+    transparent 95%
+  );
 }
 
 .english-beta-notice + .intro {
