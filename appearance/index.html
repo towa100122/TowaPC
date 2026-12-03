@@ -101,46 +101,46 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Google+Sans&amp;family=Noto+Sans+JP:wght@400;500;600;700&amp;display=swap"
     />
-    <link rel="stylesheet" href="/styles/foundation.css?v=75632069a946" />
-    <link rel="stylesheet" href="/styles/home.css?v=75632069a946" />
-    <link rel="stylesheet" href="/styles/content.css?v=75632069a946" />
-    <link rel="stylesheet" href="/styles/footer.css?v=75632069a946" />
-    <link rel="stylesheet" href="/styles/responsive.css?v=75632069a946" />
-    <link rel="stylesheet" href="/styles/dark-motion.css?v=75632069a946" />
+    <link rel="stylesheet" href="/styles/foundation.css?v=77f85fe82117" />
+    <link rel="stylesheet" href="/styles/home.css?v=77f85fe82117" />
+    <link rel="stylesheet" href="/styles/content.css?v=77f85fe82117" />
+    <link rel="stylesheet" href="/styles/footer.css?v=77f85fe82117" />
+    <link rel="stylesheet" href="/styles/responsive.css?v=77f85fe82117" />
+    <link rel="stylesheet" href="/styles/dark-motion.css?v=77f85fe82117" />
     <link
       rel="stylesheet"
-      href="/styles/legal-cookie.css?v=75632069a946"
+      href="/styles/legal-cookie.css?v=77f85fe82117"
     />
     <link
       rel="stylesheet"
-      href="/styles/appearance-lab.css?v=75632069a946"
+      href="/styles/appearance-lab.css?v=77f85fe82117"
     />
-    <link rel="stylesheet" href="/styles/ui-polish.css?v=75632069a946" />
-    <link rel="stylesheet" href="/styles/features.css?v=75632069a946" />
+    <link rel="stylesheet" href="/styles/ui-polish.css?v=77f85fe82117" />
+    <link rel="stylesheet" href="/styles/features.css?v=77f85fe82117" />
     <link
       rel="stylesheet"
-      href="/styles/material-theme.css?v=75632069a946"
-    />
-    <link
-      rel="stylesheet"
-      href="/styles/fluent-theme.css?v=75632069a946"
+      href="/styles/material-theme.css?v=77f85fe82117"
     />
     <link
       rel="stylesheet"
-      href="/assets/theme-palettes.css?v=75632069a946"
+      href="/styles/fluent-theme.css?v=77f85fe82117"
     />
     <link
       rel="stylesheet"
-      href="/styles/shadowless-theme.css?v=75632069a946"
+      href="/assets/theme-palettes.css?v=77f85fe82117"
     />
     <link
       rel="stylesheet"
-      href="/styles/monochrome-theme.css?v=75632069a946"
+      href="/styles/shadowless-theme.css?v=77f85fe82117"
     />
-    <link rel="stylesheet" href="/styles/easter-eggs.css?v=75632069a946" />
     <link
       rel="stylesheet"
-      href="/styles/accessibility.css?v=75632069a946"
+      href="/styles/monochrome-theme.css?v=77f85fe82117"
+    />
+    <link rel="stylesheet" href="/styles/easter-eggs.css?v=77f85fe82117" />
+    <link
+      rel="stylesheet"
+      href="/styles/accessibility.css?v=77f85fe82117"
     />
 
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=3" />
@@ -195,23 +195,27 @@
         <section class="settings-card floating settings-motion">
     <div class="settings-heading">
       <div><h2>Motion</h2><p>カードが現れる動きを調整</p></div>
+      <button class="preview-button" type="button" data-play-preview><span class="icon" aria-hidden="true"><svg viewBox="0 -960 960 960"><path d="M320-200v-560l440 280-440 280Zm80-280Zm0 134 210-134-210-134v268Z"></path></svg></span>再生</button>
     </div>
     <div class="setting-field">
     <span class="setting-label">プリセット</span>
     <div class="setting-choices" role="group" aria-label="プリセット"><button type="button" data-setting="motion" data-value="standard" aria-pressed="true">
-          <span class="setting-theme-preview" aria-hidden="true"></span>
+
           <strong>デフォルト</strong>
         </button><button type="button" data-setting="motion" data-value="smooth" aria-pressed="false">
-          <span class="setting-theme-preview" aria-hidden="true"></span>
+
           <strong>ゆったり</strong>
         </button><button type="button" data-setting="motion" data-value="snappy" aria-pressed="false">
-          <span class="setting-theme-preview" aria-hidden="true"></span>
+
           <strong>シンプル</strong>
         </button><button type="button" data-setting="motion" data-value="none" aria-pressed="false">
-          <span class="setting-theme-preview" aria-hidden="true"></span>
+
           <strong>静止</strong>
         </button></div>
   </div>
+    <div class="motion-preview" data-motion-preview>
+      <span></span><strong>Preview card</strong><small>設定した動きをここで確認</small>
+    </div>
     <div class="range-grid">
       <label class="setting-range">
     <span><strong>アニメーション速度</strong><output data-setting-output="duration">360ms</output></span>
@@ -503,24 +507,24 @@
     <script type="importmap">
       {
         "imports": {
-          "/accessibility-menu.js": "/accessibility-menu.js?v=75632069a946",
-          "/analytics.js": "/analytics.js?v=75632069a946",
-          "/appearance-settings.js": "/appearance-settings.js?v=75632069a946",
-          "/assets/theme-palettes.js": "/assets/theme-palettes.js?v=75632069a946",
-          "/cookie-consent.js": "/cookie-consent.js?v=75632069a946",
-          "/csv.js": "/csv.js?v=75632069a946",
-          "/easter-eggs.js": "/easter-eggs.js?v=75632069a946",
-          "/legal-markdown.js": "/legal-markdown.js?v=75632069a946",
-          "/locale.js": "/locale.js?v=75632069a946",
-          "/member-dialog.js": "/member-dialog.js?v=75632069a946",
-          "/page-views.js": "/page-views.js?v=75632069a946",
-          "/project-dialog.js": "/project-dialog.js?v=75632069a946",
-          "/site-data.js": "/site-data.js?v=75632069a946",
-          "/site-schema.js": "/site-schema.js?v=75632069a946",
-          "/ui.js": "/ui.js?v=75632069a946"
+          "/accessibility-menu.js": "/accessibility-menu.js?v=77f85fe82117",
+          "/analytics.js": "/analytics.js?v=77f85fe82117",
+          "/appearance-settings.js": "/appearance-settings.js?v=77f85fe82117",
+          "/assets/theme-palettes.js": "/assets/theme-palettes.js?v=77f85fe82117",
+          "/cookie-consent.js": "/cookie-consent.js?v=77f85fe82117",
+          "/csv.js": "/csv.js?v=77f85fe82117",
+          "/easter-eggs.js": "/easter-eggs.js?v=77f85fe82117",
+          "/legal-markdown.js": "/legal-markdown.js?v=77f85fe82117",
+          "/locale.js": "/locale.js?v=77f85fe82117",
+          "/member-dialog.js": "/member-dialog.js?v=77f85fe82117",
+          "/page-views.js": "/page-views.js?v=77f85fe82117",
+          "/project-dialog.js": "/project-dialog.js?v=77f85fe82117",
+          "/site-data.js": "/site-data.js?v=77f85fe82117",
+          "/site-schema.js": "/site-schema.js?v=77f85fe82117",
+          "/ui.js": "/ui.js?v=77f85fe82117"
         }
       }
     </script>
-    <script type="module" src="/app-v2.js?v=75632069a946"></script>
+    <script type="module" src="/app-v2.js?v=77f85fe82117"></script>
   </body>
 </html>

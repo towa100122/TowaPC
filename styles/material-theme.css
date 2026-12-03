@@ -521,7 +521,8 @@
 }
 
 /* Tonal surfaces for shared controls outside the page content. */
-:root[data-surface="material"] :is(.cookie-consent, .theme-switch) {
+:root[data-surface="material"]
+  :is(.cookie-consent, .theme-switch, .motion-preview) {
   background: var(--m3-surface-container-high);
   color: var(--m3-on-surface);
   box-shadow: none;
@@ -529,16 +530,20 @@
 :root[data-surface="material"] .cookie-consent {
   border-top: 1px solid var(--m3-outline-variant);
 }
-:root[data-surface="material"] :is(.cookie-consent p) {
+:root[data-surface="material"] :is(.cookie-consent p, .motion-preview small) {
   color: var(--m3-on-surface-variant);
 }
 :root[data-surface="material"] .cookie-consent p a {
   color: var(--m3-primary);
 }
-:root[data-surface="material"] :is(.cookie-actions button, .back-top) {
+:root[data-surface="material"]
+  :is(.cookie-actions button, .preview-button, .back-top) {
   min-height: 48px;
   background: var(--m3-primary-container);
   color: var(--m3-on-primary-container);
+}
+:root[data-surface="material"] .preview-button {
+  box-shadow: none;
 }
 :root[data-surface="material"] .cookie-actions [data-cookie-accept] {
   background: var(--m3-primary);
@@ -568,6 +573,9 @@
 }
 :root[data-surface="material"] .setting-range input {
   accent-color: var(--m3-primary);
+}
+:root[data-surface="material"] .motion-preview span {
+  background: var(--m3-primary);
 }
 :root[data-surface="material"] .about-summary .soft-button {
   border-radius: 24px;

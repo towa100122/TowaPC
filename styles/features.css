@@ -724,6 +724,7 @@ body.dialog-open {
 .project-dialog-move,
 .dialog-link,
 .cta,
+.preview-button,
 .settings-reset button,
 .theme-import-button {
   min-height: 44px;
@@ -1086,6 +1087,7 @@ body.dialog-open {
 :root[data-theme="dark"] .project-dialog-move,
 :root[data-theme="dark"] .dialog-link,
 :root[data-theme="dark"] .cta,
+:root[data-theme="dark"] .preview-button,
 :root[data-theme="dark"] .settings-reset button,
 :root[data-theme="dark"] .theme-import-button {
   background: #eef1e8;
