@@ -24,7 +24,6 @@
   --header-opacity: 58%;
   --header-blur: 14px;
   --header-duration: 480ms;
-  --control-drop-shadow: 0 2px 8px rgb(0 0 0 / 23%);
   --popup-inset-shadow: inset 0 1px 5px rgb(0 0 0 / 30%);
 }
 

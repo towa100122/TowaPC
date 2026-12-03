@@ -570,7 +570,7 @@
     :where(.popup-close, .shred-page-snapshot *)
   ) {
   border-radius: clamp(4px, calc(var(--popup-radius, 12px) / 2), 12px);
-  box-shadow: var(--control-drop-shadow);
+  box-shadow: var(--popup-inset-shadow);
 }
 
 :root :is(dialog[open], [role="dialog"][aria-modal]) .popup-close {

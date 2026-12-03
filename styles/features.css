@@ -916,23 +916,9 @@ body.dialog-open {
   color: inherit;
 }
 
-:root .section.join-section > .join-box.floating {
-  background: #fff;
-  color: #171a16;
-}
-
-:root .section.join-section > .join-box.floating h2 {
-  color: inherit;
-}
-
-:root .section.join-section > .join-box.floating p {
-  color: #3e4239;
-  max-width: 760px;
-}
-
 :root .section.join-section .join-box .join-pending {
-  background: #ededed;
-  color: #555;
+  background: color-mix(in srgb, var(--paper) 88%, var(--ink));
+  color: var(--ink);
   border-radius: 10px;
   box-shadow: inset 0 1px 4px rgb(0 0 0 / 16%);
   cursor: default;

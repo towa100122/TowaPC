@@ -156,7 +156,7 @@
     background: var(--fluent-subtle);
   }
 }
-:root[data-surface="fluent"] main .floating:not(.join-box, .about-summary),
+:root[data-surface="fluent"] main .floating:not(.about-summary),
 :root[data-surface="fluent"]
   :is(.article-sidebar, .product-row, .member-dialog, .project-dialog) {
   background-color: var(--fluent-card);
@@ -196,12 +196,7 @@
   border-radius: 8px;
 }
 :root[data-surface="fluent"]
-  :is(
-    main .floating:not(.join-box),
-    .article-sidebar,
-    .member-dialog,
-    .project-dialog
-  ) {
+  :is(main .floating, .article-sidebar, .member-dialog, .project-dialog) {
   border: 1px solid var(--fluent-card-stroke);
 }
 :root[data-surface="fluent"] main .about-summary {

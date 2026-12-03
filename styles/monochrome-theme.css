@@ -263,8 +263,9 @@
   --line: #fff;
 }
 
-/* About logo */
-:root[data-theme="dark"][data-surface="monochrome"] .about-logo {
+/* About and Join logos */
+:root[data-theme="dark"][data-surface="monochrome"]
+  :is(.about-logo, .join-logo) {
   filter: invert(1) grayscale(1) contrast(1.05);
 }
 

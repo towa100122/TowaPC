@@ -27,7 +27,6 @@ import {
 import { loadSiteData, site } from "./site-data.js";
 import { newsTagLabels, productTypeLabels } from "./site-schema.js";
 import { localizeHref, localizeMarkup, translate } from "./locale.js";
-import { icon } from "./ui.js";
 
 const headerRoutes = [
   ["", "Home"],
@@ -324,41 +323,8 @@ async function start() {
 
 let menuScrollY = 0;
 let menuClosing;
-let fullMenu;
 const menuButton = document.querySelector(".menu-button");
 const compactMenu = matchMedia("(max-width: 720px)");
-
-function usesFullMenu() {
-  return !["material", "fluent"].includes(
-    document.documentElement.dataset.surface,
-  );
-}
-
-function openFullMenu(nav) {
-  if (!fullMenu) {
-    fullMenu = document.createElement("dialog");
-    fullMenu.className = "mobile-page-menu";
-    fullMenu.id = "mobile-page-menu";
-    fullMenu.setAttribute("aria-label", translate("メインナビゲーション"));
-    fullMenu.innerHTML = `<div class="mobile-page-menu-inner">
-      <div class="mobile-page-menu-top"><strong>TowaPC</strong><button class="popup-close" type="button" autofocus aria-label="${translate("メニューを閉じる")}">${icon("close")}</button></div>
-      <nav></nav>
-    </div>`;
-    fullMenu
-      .querySelector("button")
-      .addEventListener("click", () => setMenuState(false));
-    fullMenu.addEventListener("cancel", (event) => {
-      event.preventDefault();
-      setMenuState(false);
-    });
-    document.body.append(fullMenu);
-  }
-  const links = [...nav.querySelectorAll("[data-route]")].map((link) =>
-    link.cloneNode(true),
-  );
-  fullMenu.querySelector("nav").replaceChildren(...links);
-  if (!fullMenu.open) fullMenu.showModal();
-}
 
 function setMenuLock(open) {
   if (open) {
@@ -380,21 +346,11 @@ function setMenuState(open) {
     if (!document.body.classList.contains("menu-open")) setMenuLock(true);
     document.body.classList.remove("menu-closing");
     nav.classList.remove("menu-closing");
-    if (usesFullMenu()) {
-      openFullMenu(nav);
-      fullMenu.removeAttribute("data-closing");
-      button.setAttribute("aria-controls", fullMenu.id);
-    } else {
-      nav.classList.add("open");
-      button.setAttribute("aria-controls", "main-navigation");
-    }
+    nav.classList.add("open");
   } else if (document.body.classList.contains("menu-open")) {
     document.body.classList.add("menu-closing");
-    const active = fullMenu?.open ? fullMenu : nav;
-    if (active === fullMenu) active.dataset.closing = "";
-    else active.classList.add("menu-closing");
+    nav.classList.add("menu-closing");
     const finish = () => {
-      if (fullMenu?.open) fullMenu.close();
       nav.classList.remove("open", "menu-closing");
       document.body.classList.remove("menu-closing");
       setMenuLock(false);
@@ -425,12 +381,7 @@ function setupCompactNavigation() {
   const search = hero?.querySelector('[role="search"]');
 
   function updateLayout() {
-    if (
-      document.body.classList.contains("menu-open") &&
-      (!compact.matches ||
-        (fullMenu?.open && !usesFullMenu()) ||
-        (header.querySelector("nav.open") && usesFullMenu()))
-    ) {
+    if (document.body.classList.contains("menu-open") && !compact.matches) {
       setMenuState(false);
     }
     if (!search) return;
@@ -658,7 +609,6 @@ document.addEventListener("keydown", (event) => {
     languagePicker.querySelector("summary").focus();
     return;
   }
-  if (event.key === "Escape" && fullMenu?.open) return;
   if (handleMemberDialogEscape(event)) return;
   if (handleProjectDialogEscape(event)) return;
   if (

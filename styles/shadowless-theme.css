@@ -1,6 +1,5 @@
 /* Keep focus indicators and content separators while removing card edges. */
 :root[data-surface="shadowless"] {
-  --control-drop-shadow: none;
   --popup-inset-shadow: none;
 }
 
