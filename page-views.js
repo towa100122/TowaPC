@@ -263,7 +263,7 @@ export function pageHero(
   </section>`;
 }
 
-function home() {
+function home(language) {
   const quickLinks = [
     ["products", "Products", "私たちの製品の紹介", "lavender", "grid"],
     ["about", "About", "TowaPCについて", "mint", "about"],
@@ -285,6 +285,7 @@ function home() {
     <h1>${escapeHtml(site.headline)}</h1>
   </section>
   <div class="wrap">
+    ${language === "en" ? '<p class="english-beta-notice"><strong>English beta.</strong> Translations may be inaccurate, and some features may not work as expected.</p>' : ""}
     <section class="intro floating">
       <h2>What’s TowaPC?</h2>
       <p>${escapeHtml(site.description)}</p>
@@ -655,10 +656,10 @@ export function siteTree(groups) {
     </section>`;
 }
 
-export function renderPage(route, id, appearanceView) {
+export function renderPage(route, id, appearanceView, language = "ja") {
   if (id) return detail(route, id);
   const pages = {
-    "": home,
+    "": () => home(language),
     products,
     news,
     about,

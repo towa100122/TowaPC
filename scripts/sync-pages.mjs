@@ -180,7 +180,12 @@ function renderDocument(page) {
             })),
           },
         ])
-      : views.renderPage(page.route, page.id, appearance.renderAppearanceLab);
+      : views.renderPage(
+          page.route,
+          page.id,
+          appearance.renderAppearanceLab,
+          page.language,
+        );
   const aboutChild = ["members", "cooperation"].includes(page.route);
   const homeLink = page.route
     ? `<div class="page-home-link wrap"><a class="text-link" href="${aboutChild ? "/about/" : "/"}">${ui.icon("left")} ${aboutChild ? "Aboutに戻る" : "ホームに戻る"}</a></div>`

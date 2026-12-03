@@ -45,6 +45,22 @@
 .floating {
   box-shadow: var(--inner);
 }
+.english-beta-notice {
+  margin: 32px 0 0;
+  padding: 10px 14px;
+  border-inline-start: 2px solid var(--accent-strong);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.english-beta-notice strong {
+  color: var(--ink);
+}
+
+.english-beta-notice + .intro {
+  margin-top: 16px;
+}
+
 .intro {
   margin-top: 46px;
   background: #fff;
