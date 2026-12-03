@@ -658,10 +658,7 @@
   border: 0;
   background: transparent;
   color: inherit;
-  cursor: default;
-}
-.not-found-number.shred-tap {
-  animation: shred-number-tap 0.24s ease;
+  cursor: pointer;
 }
 .not-found-card p {
   color: var(--muted);

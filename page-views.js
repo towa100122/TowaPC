@@ -636,7 +636,7 @@ export function missing() {
     <div class="not-found-card floating">
       <button class="not-found-number" type="button" aria-label="404" data-shred-trigger>404</button>
       <h1 class="not-found-label">Not found</h1>
-      <p class="not-found-copy">お探しのページは迷子かもしれません。</p>
+      <p class="not-found-copy">ページが見つかりませんでした。</p>
     </div>
   </section>`;
 }
