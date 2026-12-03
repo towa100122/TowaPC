@@ -360,8 +360,8 @@ function headerSettings() {
 
 function themeSettings() {
   const themes = [
-    ["light", "Light", "明るい表示"],
-    ["dark", "Dark", "暗い表示"],
+    ["light", "Light"],
+    ["dark", "Dark"],
   ];
   const surfaces = [
     ["standard", "標準"],
