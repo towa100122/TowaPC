@@ -48,9 +48,9 @@
     "Arielogic": { "role": "Partner organization", "description": "TowaPC works with Arielogic." }
   },
   "history": {
-    "小学校\n3年生": { "date": "Third grade", "title": "The first version of TowaPC", "description": "At the time, it was still make-believe." },
-    "小学校\n4年生": { "date": "Fourth grade", "title": "A group on Scratch", "description": "The name TowaPC came from this period." },
-    "2024年\n7月16日": { "date": "July 16, 2024", "title": "NECOPC formed on Scratch", "description": "The group was later renamed TowaPC." },
+    "小学校3年生": { "date": "Third grade", "title": "The first version of TowaPC", "description": "At the time, it was still make-believe." },
+    "小学校4年生": { "date": "Fourth grade", "title": "A group on Scratch", "description": "The name TowaPC came from this period." },
+    "2024年7月16日": { "date": "July 16, 2024", "title": "NECOPC formed on Scratch", "description": "The group was later renamed TowaPC." },
     "製作中": { "date": "In progress", "title": "Coming soon...", "description": "We are working on this." }
   },
   "contacts": {}

@@ -916,6 +916,38 @@ body.dialog-open {
   color: inherit;
 }
 
+:root .section.join-section > .join-box.floating {
+  background: #fff;
+  color: #171a16;
+}
+
+:root .section.join-section > .join-box.floating :is(h2, p) {
+  color: inherit;
+}
+
+:root .section.join-section .join-box .join-logo {
+  filter: var(--join-logo-filter, none);
+}
+
+:root[data-surface="monochrome"] .join-box {
+  --join-logo-filter: grayscale(1);
+}
+
+:root:is(
+    [data-a11y-contrast="dark"],
+    [data-a11y-contrast="smart"][data-theme="dark"]
+  )
+  .join-box {
+  --join-logo-filter: invert(1);
+}
+
+:root .section.join-section .join-box > a.cta {
+  min-height: 56px;
+  padding: 14px clamp(22px, 5vw, 38px);
+  border-radius: 12px;
+  font-size: 16px;
+}
+
 :root .section.join-section .join-box .join-pending {
   background: color-mix(in srgb, var(--paper) 88%, var(--ink));
   color: var(--ink);

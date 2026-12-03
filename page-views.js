@@ -379,6 +379,13 @@ function news() {
     </section>`;
 }
 
+function historyDate(date) {
+  const parts = date.match(/^(小学校|\d{4}年)(?=\d)(.+)$/);
+  return parts
+    ? `${escapeHtml(parts[1])}<br>${escapeHtml(parts[2])}`
+    : textWithBreaks(date);
+}
+
 function historyCards() {
   return site.history
     .map((event) => {
@@ -389,7 +396,7 @@ function historyCards() {
         ? ` style="--history-background:${escapeHtml(event.color)};--history-text:${textColor}"`
         : "";
       return `<article class="history-card floating${colored ? " is-colored" : ""}"${style}>
-        <time>${textWithBreaks(event.date)}</time>
+        <time>${historyDate(event.date)}</time>
         <div><h3>${escapeHtml(event.title)}</h3><p>${textWithBreaks(event.description)}</p></div>
       </article>`;
     })

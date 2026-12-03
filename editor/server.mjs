@@ -29,12 +29,15 @@ const datasets = {
   news: "news.csv",
   products: "products.csv",
   site: "site.csv",
+  officialContacts: "site.csv",
   history: "history.csv",
   members: "members.csv",
   partners: "partners.csv",
   contacts: "contacts.csv",
 };
 const documents = { terms: "terms.md", privacy: "privacy.md" };
+const isOfficialContact = ({ key }) =>
+  key === "contactUrl" || /^(?:socials|labels)\./.test(key);
 const uploadRules = {
   image: {
     directory: "assets/uploads",
@@ -181,12 +184,18 @@ async function readState() {
     datasets: {},
     documents: {},
     schemas: csvSchemas,
+    files: { ...datasets, ...documents },
     csrfToken,
   };
   for (const [name, file] of Object.entries(datasets)) {
-    result.datasets[name] = parseCsv(
+    if (name === "officialContacts") continue;
+    const rows = parseCsv(
       await readFile(resolve(root, "data", file), "utf8"),
     ).rows;
+    result.datasets[name] =
+      name === "site" ? rows.filter((row) => !isOfficialContact(row)) : rows;
+    if (name === "site")
+      result.datasets.officialContacts = rows.filter(isOfficialContact);
   }
   for (const [name, file] of Object.entries(documents)) {
     result.documents[name] = await readFile(
@@ -208,26 +217,63 @@ async function readState() {
 async function save(request) {
   const body = await request.json();
   if (body.kind === "document") {
-    const file = documents[body.name];
+    const file = Object.hasOwn(documents, body.name)
+      ? documents[body.name]
+      : undefined;
     if (!file || typeof body.content !== "string")
       return json({ error: "保存対象が不正です。" }, 400);
     await atomicWrite(
       resolve(root, "data", file),
       body.content.replace(/\r\n/g, "\n"),
     );
-    return json({ ok: true, file: `data/${file}` });
+    return finishSave(file, body.check === true);
   }
-  const file = datasets[body.name];
+  const file = Object.hasOwn(datasets, body.name)
+    ? datasets[body.name]
+    : undefined;
   const headers = file ? csvSchemas[file] : null;
   if (!headers || !Array.isArray(body.rows))
     return json({ error: "保存対象が不正です。" }, 400);
-  const rows = body.rows.map((row) =>
+  let rows = body.rows.map((row) =>
     Object.fromEntries(
       headers.map((header) => [header, String(row[header] ?? "")]),
     ),
   );
+  if (file === "site.csv") {
+    const existing = parseCsv(
+      await readFile(resolve(root, "data", file), "utf8"),
+    ).rows;
+    const editingContacts = body.name === "officialContacts";
+    if (rows.some((row) => isOfficialContact(row) !== editingContacts))
+      return json(
+        {
+          error:
+            "公式連絡先とサイト基本情報は、それぞれの編集画面で保存してください。",
+        },
+        400,
+      );
+    if (editingContacts) {
+      const expected = existing
+        .filter(isOfficialContact)
+        .map((row) => row.key)
+        .sort();
+      const actual = rows.map((row) => row.key).sort();
+      if (JSON.stringify(expected) !== JSON.stringify(actual))
+        return json(
+          { error: "公式連絡先の項目名や件数は変更できません。" },
+          400,
+        );
+    }
+    const edited = rows.slice();
+    rows = existing
+      .map((row) =>
+        isOfficialContact(row) === editingContacts ? edited.shift() : row,
+      )
+      .filter(Boolean)
+      .concat(edited);
+  }
   await atomicWrite(resolve(root, "data", file), stringifyCsv(headers, rows));
-  return json({ ok: true, file: `data/${file}` });
+  return finishSave(file, body.check === true);
 }
 
 async function upload(request) {
@@ -257,8 +303,7 @@ async function upload(request) {
   });
 }
 
-async function runChecks() {
-  const commands = ["format", "sync-pages", "check"];
+async function runCommands(commands) {
   const outputs = [];
   for (const command of commands) {
     const process = Bun.spawn(["bun", "run", command], {
@@ -272,10 +317,28 @@ async function runChecks() {
       process.exited,
     ]);
     outputs.push(`$ bun run ${command}\n${stdout}${stderr}`);
-    if (exitCode !== 0)
-      return json({ ok: false, output: outputs.join("\n") }, 400);
+    if (exitCode !== 0) return { ok: false, output: outputs.join("\n") };
   }
-  return json({ ok: true, output: outputs.join("\n") });
+  return { ok: true, output: outputs.join("\n") };
+}
+
+const checkCommands = ["format", "sync-pages", "check"];
+
+async function finishSave(file, check) {
+  const preview = await runCommands(check ? checkCommands : ["sync-pages"]);
+  return json({ ok: true, file: `data/${file}`, preview });
+}
+
+async function runChecks() {
+  const result = await runCommands(checkCommands);
+  return json(result, result.ok ? 200 : 400);
+}
+
+let pendingWrite = Promise.resolve();
+function queueSiteUpdate(task) {
+  const result = pendingWrite.then(task);
+  pendingWrite = result.catch(() => {});
+  return result;
 }
 
 const staticFiles = {
@@ -369,11 +432,11 @@ Bun.serve({
       if (request.method === "POST" && !allowWrite(request))
         return json({ error: "OriginまたはCSRF tokenが不正です。" }, 403);
       if (request.method === "POST" && url.pathname === "/api/save")
-        return await save(request);
+        return await queueSiteUpdate(() => save(request));
       if (request.method === "POST" && url.pathname === "/api/upload")
         return await upload(request);
       if (request.method === "POST" && url.pathname === "/api/check")
-        return await runChecks();
+        return await queueSiteUpdate(runChecks);
       return new Response("Not found", { status: 404 });
     } catch (error) {
       return json({ error: error.message }, 500);

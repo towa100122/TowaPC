@@ -5,7 +5,8 @@ const labels = {
   history: "沿革",
   members: "メンバー",
   partners: "協力団体",
-  contacts: "連絡先",
+  officialContacts: "公式連絡先（メール・SNS）",
+  contacts: "追加の連絡先",
   terms: "利用規約",
   privacy: "プライバシーポリシー",
 };
@@ -13,6 +14,7 @@ let state;
 let current = "news";
 let selected = 0;
 let busy = false;
+let previewReady = true;
 const saved = new Map();
 const dataset = document.querySelector("#dataset");
 const editor = document.querySelector("#editor");
@@ -24,6 +26,17 @@ const saveButton = document.querySelector("#save");
 const saveCheckButton = document.querySelector("#save-check");
 const checkButton = document.querySelector("#check");
 const addButton = document.querySelector("#add");
+const previewLink = document.querySelector("#preview");
+const contactLabels = {
+  contactUrl: "お問い合わせ先（メール・URL）",
+  "socials.youtube": "YouTubeのURL",
+  "socials.x": "XのURL",
+  "socials.discord": "DiscordのURL",
+  "labels.youtube": "YouTubeの表示名",
+  "labels.x": "Xの表示名",
+  "labels.discord": "Discordの表示名",
+  "labels.contact": "お問い合わせ先の表示名",
+};
 
 const fields = {
   id: "識別子",
@@ -73,8 +86,14 @@ function syncButtons() {
   document.querySelector("#save-state").textContent = dirty
     ? "未保存"
     : state
-      ? "保存済み"
+      ? previewReady
+        ? "保存済み"
+        : "保存済み・プレビュー未更新"
       : "";
+  previewLink.setAttribute(
+    "aria-disabled",
+    String(!state || busy || dirty || !previewReady),
+  );
   saveButton.disabled = !dirty || busy;
   saveCheckButton.disabled = !state || busy;
   checkButton.disabled = !state || busy;
@@ -89,6 +108,7 @@ function setStatus(message) {
 
 function rowTitle(row, index) {
   return (
+    (Object.hasOwn(contactLabels, row.key) ? contactLabels[row.key] : "") ||
     row.title ||
     row.name ||
     row.label ||
@@ -143,7 +163,10 @@ function fieldControl(row, field, index) {
   const wrapper = document.createElement("div");
   wrapper.className = `field ${["body", "description", "value", "links", "attachments"].includes(field) ? "wide" : ""}`;
   const label = document.createElement("label");
-  label.textContent = fields[field] || field;
+  label.textContent =
+    current === "history" && field === "date"
+      ? "日時・学年"
+      : fields[field] || field;
   label.htmlFor = `${field}-${index}`;
   wrapper.append(label);
   const options = state.options[field];
@@ -161,7 +184,14 @@ function fieldControl(row, field, index) {
     control.type = "text";
   }
   control.id = `${field}-${index}`;
-  control.value = row[field] || "";
+  const value = row[field] || "";
+  control.value = ["body", "description", "links", "attachments"].includes(
+    field,
+  )
+    ? value.replace(/\\n/g, "\n")
+    : value;
+  if (current === "officialContacts" && field === "key")
+    control.readOnly = true;
   control.addEventListener("input", () => {
     row[field] = control.value;
     syncButtons();
@@ -229,6 +259,7 @@ function updatePreview() {
     members: "members/",
     partners: "cooperation/",
     contacts: "contact/",
+    officialContacts: "contact/",
     terms: "terms/",
     privacy: "privacy/",
   };
@@ -236,14 +267,17 @@ function updatePreview() {
   const path =
     current === "news" && /^[a-z0-9-]+$/.test(row?.id || "")
       ? `news/${row.id}/`
-      : targets[current] || "";
-  document.querySelector("#preview").href = `http://127.0.0.1:4174/${path}`;
+      : current === "site" && row?.key === "joinUrl"
+        ? "join/"
+        : current === "site" && row?.key?.startsWith("about.")
+          ? "about/"
+          : targets[current] || "";
+  previewLink.href = `http://127.0.0.1:4174/${path}`;
 }
 
 function render() {
   document.querySelector("#title").textContent = labels[current];
-  document.querySelector("#file").textContent =
-    current in state.documents ? `data/${current}.md` : `data/${current}.csv`;
+  document.querySelector("#file").textContent = `data/${state.files[current]}`;
   editor.replaceChildren();
   updatePreview();
   syncButtons();
@@ -261,6 +295,7 @@ function render() {
     return;
   }
   rowBrowser.hidden = false;
+  addButton.hidden = current === "officialContacts";
   renderRowList();
   const row = state.datasets[current][selected];
   if (!row) {
@@ -275,7 +310,7 @@ function render() {
   title.tabIndex = -1;
   title.textContent = rowTitle(row, selected);
   card.append(title);
-  state.schemas[`${current}.csv`].forEach((field) =>
+  state.schemas[state.files[current]].forEach((field) =>
     card.append(fieldControl(row, field, selected)),
   );
   const actions = document.createElement("div");
@@ -295,19 +330,27 @@ function render() {
     render();
     (editor.querySelector("h2") || addButton).focus();
   });
-  actions.append(remove);
-  card.append(actions);
+  if (current !== "officialContacts") {
+    actions.append(remove);
+    card.append(actions);
+  }
   editor.append(card);
 }
 async function load() {
   state = await request("/api/state");
+  const contactGroup = document.createElement("optgroup");
+  contactGroup.label = "連絡先";
   for (const name of [
     ...Object.keys(state.datasets),
     ...Object.keys(state.documents),
   ]) {
-    dataset.add(new Option(labels[name], name));
+    const item = new Option(labels[name], name);
+    if (name === "officialContacts" || name === "contacts")
+      contactGroup.append(item);
+    else dataset.add(item);
     saved.set(name, snapshot(name));
   }
+  dataset.append(contactGroup);
   dataset.value = current;
   render();
 }
@@ -320,7 +363,7 @@ dataset.addEventListener("change", () => {
 });
 rowSearch.addEventListener("input", renderRowList);
 addButton.addEventListener("click", () => {
-  const file = `${current}.csv`;
+  const file = state.files[current];
   state.datasets[current].push(
     Object.fromEntries(state.schemas[file].map((field) => [field, ""])),
   );
@@ -329,8 +372,11 @@ addButton.addEventListener("click", () => {
   render();
   editor.querySelector("input, textarea, select")?.focus();
 });
-async function saveCurrent() {
-  if (!isDirty()) return;
+async function saveCurrent(check = false) {
+  if (!isDirty()) {
+    if (check) await checkSaved();
+    return;
+  }
   setStatus("保存中…");
   const body =
     current in state.documents
@@ -339,10 +385,16 @@ async function saveCurrent() {
   const result = await request("/api/save", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify(body),
+    body: JSON.stringify({ ...body, check }),
   });
   saved.set(current, snapshot(current));
-  setStatus(`${result.file}を保存しました。`);
+  previewReady = result.preview.ok;
+  if (check || !previewReady) showLog(result.preview.output, !previewReady);
+  setStatus(
+    previewReady
+      ? `${result.file}を保存しました。${check ? "検査に通りました。" : ""} プレビューに反映済みです。`
+      : `${result.file}は保存しました。プレビューを更新できませんでした。検査ログを確認してください。`,
+  );
 }
 
 async function runAction(action) {
@@ -359,31 +411,43 @@ async function runAction(action) {
   }
 }
 
-async function checkSaved() {
+function showLog(text, open) {
   const log = document.querySelector("#check-log");
-  const output = document.querySelector("#check-output");
-  log.hidden = true;
+  document.querySelector("#check-output").textContent = text;
+  log.open = open;
+  log.hidden = false;
+}
+
+async function checkSaved() {
+  document.querySelector("#check-log").hidden = true;
   setStatus("整形・ページ生成・検査を実行中…");
   try {
     const result = await request("/api/check", { method: "POST" });
-    output.textContent = result.output;
+    previewReady = true;
+    showLog(result.output, false);
     setStatus("検査に通りました。ローカルプレビューで確認できます。");
   } catch (error) {
-    output.textContent = error.message;
-    log.open = true;
+    previewReady = false;
+    showLog(error.message, true);
     setStatus("検査で問題が見つかりました。検査ログを確認してください。");
   }
-  log.hidden = false;
 }
 
 saveButton.addEventListener("click", () => runAction(saveCurrent));
 saveCheckButton.addEventListener("click", () =>
-  runAction(async () => {
-    await saveCurrent();
-    await checkSaved();
-  }),
+  runAction(() => saveCurrent(true)),
 );
 checkButton.addEventListener("click", () => runAction(checkSaved));
+previewLink.addEventListener("click", (event) => {
+  if (previewLink.getAttribute("aria-disabled") !== "true") return;
+  event.preventDefault();
+  if (state && !busy)
+    setStatus(
+      isDirty()
+        ? "保存するとプレビューに反映されます。"
+        : "検査からプレビューを更新してください。",
+    );
+});
 window.addEventListener("beforeunload", (event) => {
   if (![...saved.keys()].some((name) => isDirty(name))) return;
   event.preventDefault();

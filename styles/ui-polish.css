@@ -276,9 +276,6 @@
   background: #3b4338;
   color: #f7f8f4;
 }
-:root[data-theme="dark"] .join-logo {
-  filter: invert(1);
-}
 :root[data-theme="dark"] .contact-card,
 :root[data-theme="dark"] .contact-card.pending {
   --ink: #171a16;

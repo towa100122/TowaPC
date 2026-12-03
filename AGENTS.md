@@ -37,7 +37,7 @@
 - 全ページ共通のHTMLは `templates/page.html` だけを直接編集する。
 - 正式URLは`/products/`、`/news/`、`/news/{id}/`。旧`/product/`、`/information/`、`/information/{id}/`は静的移動ページとしてのみ維持する。
 - `bun run editor`は127.0.0.1専用の管理GUIを起動する。POST APIはEditor自身のOriginと起動ごとのCSRF tokenを両方検証し、CSV・規約Markdown・画像・News添付をOS非依存のパス検証で許可先だけへatomic writeする。画像uploadはPNG、JPEG、WebP、GIFだけを許可し、SVGは追加できない。Git操作は行わない。
-- ローカルエディタでは対象ページと一覧から1件ずつ編集する。未保存の状態を示し、「保存して検査」で現在の編集を保存してからページを生成・検査できる。
+- ローカルエディタでは対象ページと一覧から1件ずつ編集する。メール・SNSなど `site.csv` の公式連絡先は「連絡先」に分類する。保存後にプレビュー用ページを生成し、「保存して検査」では追加で検査を行う。
 - Preview Serverは127.0.0.1:4174とlocalhost:4174だけを許可し、公開サイト用allowlist外の`.git`、`.github`、`editor`、`scripts`、`data`、`node_modules`、環境変数ファイルを403にする。
 - News添付は`news.csv`の`attachments`へ`表示名|/files/ファイル名`で保存し、複数は`;;`で区切る。公開ファイルは`files`直下に限定する。
 - HTML更新後やNewsのID変更後は `bun run sync-pages` を実行する。
@@ -95,7 +95,7 @@
 - フッターのContact欄にはYouTube、X、Discord、Emailを置く。
 - フッターのContact欄ではYouTube、X、Discord、Emailをモノクロアイコン付きで表示し、`data/contacts.csv` の追加リンクは従来どおり文字リンクで表示する。
 - フッターのLinksではJoinを最後尾に置く。著作権表示は `© 2024〜2026 TowaPC. All rights reserved.` とする。
-- Joinは選択中のテーマとライト・ダークに合わせたカードにロゴを置き、Discordへの参加とチケット作成を案内する。`joinUrl` が有効なら「参加はこちらから」で開き、空欄などの場合は「現在準備中です」と表示する。
+- Joinは白いカードにロゴを置き、Discordへの参加とチケット作成を案内する。`joinUrl` が有効なら大きめの「参加はこちらから」で開き、空欄などの場合は「現在準備中です」と表示する。
 - Aboutの3つの関連ボタンは紹介文の白いカード内へ置き、カード内カードに見えない静かな背景と影なしの形にする。
 - Discordリンク: `https://towapc.com/discord`
 - News一覧はPCでタグ絞り込みとグリッド／リスト切替を備え、表示形式の選択をページごとにブラウザーに保存する。スマートフォンは切替を出さず、横幅を使ったリスト表示に固定する。詳細は広い画面で本文の右にほかの記事を表示し、関連リンクと添付の下へ一覧に戻る操作を置く。
