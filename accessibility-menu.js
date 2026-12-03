@@ -1,4 +1,5 @@
 import { icon } from "./ui.js";
+import { currentLanguage, localizeMarkup, translate } from "./locale.js";
 
 const storageKey = "towapc-accessibility-v1";
 const choices = {
@@ -116,14 +117,14 @@ export function setupAccessibilityMenu() {
   launcher.type = "button";
   launcher.className = "accessibility-launcher";
   launcher.innerHTML = icon("accessibility");
-  launcher.setAttribute("aria-label", "アクセシビリティメニュー");
+  launcher.setAttribute("aria-label", translate("アクセシビリティメニュー"));
   launcher.setAttribute("aria-haspopup", "dialog");
   launcher.setAttribute("aria-controls", "accessibility-panel");
   const dialog = document.createElement("dialog");
   dialog.id = "accessibility-panel";
   dialog.className = "accessibility-panel";
   dialog.setAttribute("aria-labelledby", "accessibility-title");
-  dialog.innerHTML = `
+  dialog.innerHTML = localizeMarkup(`
     <div class="accessibility-heading">
       <h2 id="accessibility-title">アクセシビリティ</h2>
       <form method="dialog"><button aria-label="閉じる" autofocus>${icon("close")}</button></form>
@@ -166,7 +167,7 @@ export function setupAccessibilityMenu() {
     </fieldset>
     <p class="accessibility-status" role="status"></p>
     <section class="accessibility-output" aria-label="結果" hidden></section>
-    </div>`;
+    </div>`);
   const status = dialog.querySelector(".accessibility-status");
   const output = dialog.querySelector(".accessibility-output");
   const tooltip = document.createElement("div");
@@ -175,7 +176,7 @@ export function setupAccessibilityMenu() {
   tooltip.setAttribute("aria-hidden", "true");
   const keyboard = document.createElement("section");
   keyboard.className = "accessibility-keyboard";
-  keyboard.setAttribute("aria-label", "仮想キーボード");
+  keyboard.setAttribute("aria-label", translate("仮想キーボード"));
   keyboard.hidden = true;
   document.body.append(launcher, dialog, keyboard, tooltip);
 
@@ -241,7 +242,7 @@ export function setupAccessibilityMenu() {
   }
 
   function announce(message) {
-    status.textContent = message;
+    status.textContent = translate(message);
   }
 
   function open() {
@@ -272,7 +273,7 @@ export function setupAccessibilityMenu() {
     }
     speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "ja-JP";
+    utterance.lang = currentLanguage() === "en" ? "en" : "ja-JP";
     utterance.onerror = (event) => {
       if (!["canceled", "interrupted"].includes(event.error)) {
         open();
@@ -326,7 +327,7 @@ export function setupAccessibilityMenu() {
     else launcher.focus();
   }
 
-  function showKeyboard(alphabet = false) {
+  function showKeyboard(alphabet = currentLanguage() === "en") {
     if (!input?.isConnected)
       input = document.querySelector("[data-catalog-search]");
     if (!input) {
@@ -347,7 +348,7 @@ export function setupAccessibilityMenu() {
     function key(parent, label, handler) {
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = label;
+      button.textContent = translate(label);
       button.addEventListener("click", handler);
       parent.append(button);
     }
@@ -384,14 +385,28 @@ export function setupAccessibilityMenu() {
     }
     if (
       !window.confirm(
-        "マイクを使います。音声がブラウザーの音声認識サービスに送られる場合があります。開始しますか？",
+        translate(
+          "マイクを使います。音声がブラウザーの音声認識サービスに送られる場合があります。開始しますか？",
+        ),
       )
     )
       return;
     recognition = new SpeechRecognition();
-    recognition.lang = "ja-JP";
+    const english = currentLanguage() === "en";
+    recognition.lang = english ? "en-US" : "ja-JP";
     recognition.onresult = (event) => {
-      const command = event.results[0][0].transcript.replace(/[。\s]/g, "");
+      const spoken = event.results[0][0].transcript
+        .toLowerCase()
+        .replace(/[。.\s]/g, "");
+      const command = english
+        ? new Map([
+            ["up", "上"],
+            ["down", "下"],
+            ["top", "先頭"],
+            ["read", "読み上げ"],
+            ["stop", "停止"],
+          ]).get(spoken) || ""
+        : spoken;
       if (/^(下|下へ|上|上へ|先頭|ページ先頭)$/.test(command)) {
         dialog.close();
         if (command.includes("先頭"))

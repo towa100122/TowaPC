@@ -1,5 +1,6 @@
 import { escapeHtml, safeHttpUrl, safeImageSource, site } from "./site-data.js";
 import { icon, textWithBreaks } from "./ui.js";
+import { localizeMarkup } from "./locale.js";
 
 let previousFocus;
 let inertElements = [];
@@ -64,7 +65,8 @@ function openDialog(item, trigger, kind) {
   const label = kind === "partner" ? "Webサイト" : "プロフィール";
   const backdrop = document.createElement("div");
   backdrop.className = "member-dialog-backdrop";
-  backdrop.innerHTML = `<section class="member-dialog ${kind}-dialog" role="dialog" aria-modal="true" aria-labelledby="member-dialog-title">
+  backdrop.innerHTML =
+    localizeMarkup(`<section class="member-dialog ${kind}-dialog" role="dialog" aria-modal="true" aria-labelledby="member-dialog-title"${item.language === "ja" ? ' lang="ja"' : ""}>
     <button class="member-dialog-close" type="button" aria-label="閉じる" data-member-dialog-close>${icon("close")}</button>
     ${imageSource ? `<img src="${escapeHtml(imageSource)}" alt="${escapeHtml(item.name)}" class="member-dialog-image">` : ""}
     <div class="member-dialog-copy">
@@ -75,7 +77,7 @@ function openDialog(item, trigger, kind) {
       <p>${textWithBreaks(item.description || "")}</p>
       ${url ? `<a class="cta dialog-link" href="${escapeHtml(url)}" target="_blank" rel="noopener">${label} ${icon("right")}</a>` : ""}
     </div>
-  </section>`;
+  </section>`);
   document.body.append(backdrop);
   setBackgroundInert(backdrop);
   document.body.classList.add("dialog-open");

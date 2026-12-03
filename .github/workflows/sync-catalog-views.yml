@@ -40,7 +40,7 @@ jobs:
       - run: bun run check
       - name: Publish updated counts
         run: |
-          git add -- data/catalog-views.json products/index.html news/index.html
+          git add -- data/catalog-views.json products/index.html news/index.html en/products/index.html en/news/index.html
           git diff --exit-code
           if git diff --cached --quiet; then
             exit 0

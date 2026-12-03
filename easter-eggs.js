@@ -1,3 +1,5 @@
+import { localizeMarkup, translate } from "./locale.js";
+
 export function setupShredEgg() {
   const trigger = document.querySelector("[data-shred-trigger]");
   if (!trigger) return;
@@ -78,14 +80,14 @@ function shredPage(trigger) {
   const page = capturePage();
   const dialog = document.createElement("dialog");
   dialog.className = "page-shredder";
-  dialog.setAttribute("aria-label", "シュレッダー");
+  dialog.setAttribute("aria-label", translate("シュレッダー"));
   dialog.setAttribute("closedby", "any");
   const strips = Array.from({ length: 16 }, (_, index) => {
     const drift = ((index * 5) % 7) - 3;
     const turn = ((index * 7) % 11) - 5;
     return `<div class="shred-strip" style="--strip-delay:${index * 9}ms;--strip-drift:${drift}px;--strip-angle:${turn}deg"></div>`;
   }).join("");
-  dialog.innerHTML = `
+  dialog.innerHTML = localizeMarkup(`
     <div class="shred-stage" aria-hidden="true">
       <div class="shred-paper-feed">
         <div class="shred-paper"></div>
@@ -98,13 +100,13 @@ function shredPage(trigger) {
     <div class="shred-controls">
       <p role="status">裁断中…</p>
       <form method="dialog"><button type="submit" autofocus>404に戻る</button></form>
-    </div>`;
+    </div>`);
 
   let intake = [];
 
   function finish() {
     dialog.dataset.cut = "done";
-    dialog.querySelector("[role=status]").textContent = "裁断完了";
+    dialog.querySelector("[role=status]").textContent = translate("裁断完了");
   }
 
   dialog.addEventListener("close", () => {

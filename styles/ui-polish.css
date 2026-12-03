@@ -339,6 +339,138 @@
   }
 }
 
+.site-language {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: 12px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.header nav > .site-language {
+  display: none;
+}
+
+.mobile-page-menu {
+  --popup-radius: 12px;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: max(16px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.mobile-page-menu::backdrop {
+  background: transparent;
+}
+
+.mobile-page-menu[open] {
+  animation: mobile-pages-in 220ms ease-out both;
+}
+
+.mobile-page-menu[data-closing] {
+  animation: mobile-pages-out 220ms ease-in both;
+}
+
+.mobile-page-menu-inner {
+  width: min(100%, 540px);
+  margin-inline: auto;
+}
+
+.mobile-page-menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(18px, 7vh, 56px);
+}
+
+.mobile-page-menu-top button {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.mobile-page-menu nav {
+  display: grid;
+  gap: 6px;
+}
+
+.mobile-page-menu nav > a[data-route] {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 58px;
+  padding-inline: 16px;
+  border-radius: 14px;
+  font-size: clamp(21px, 6vw, 30px);
+}
+
+.mobile-page-menu nav > a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@keyframes mobile-pages-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes mobile-pages-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-page-menu[open] {
+    animation: none;
+  }
+}
+
+:root:is([data-reduce-motion], [data-a11y-motion], [data-motion="none"])
+  .mobile-page-menu[open] {
+  animation: none;
+}
+
+.translated-content-note {
+  padding: 14px 20px;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .header > .site-language {
+    display: none;
+  }
+
+  .header nav.open > .site-language {
+    display: inline-flex;
+  }
+
+  .header nav.open.menu-closing {
+    animation: mobile-pages-out 220ms ease-in both;
+    pointer-events: none;
+  }
+
+  body.menu-closing::after {
+    animation: menu-backdrop-in 220ms ease-in reverse both;
+  }
+}
+
 @media (max-width: 720px) {
   body.menu-open {
     position: fixed;

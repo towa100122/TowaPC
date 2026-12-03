@@ -22,7 +22,7 @@ export async function getPageDescriptors(root) {
   const news = parseCsv(
     await readFile(resolve(root, "data/news.csv"), "utf8"),
   ).rows;
-  return [
+  const pages = [
     ...basePages.map(([file, route, id, title]) => ({
       file,
       route,
@@ -35,6 +35,14 @@ export async function getPageDescriptors(root) {
       id: item.id,
       title: item.title,
       description: item.body.replace(/\\n/g, " ").replace(/\s+/g, " "),
+    })),
+  ];
+  return [
+    ...pages.map((page) => ({ ...page, language: "ja" })),
+    ...pages.map((page) => ({
+      ...page,
+      language: "en",
+      file: `en/${page.file}`,
     })),
   ];
 }

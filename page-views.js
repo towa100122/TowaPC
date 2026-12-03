@@ -86,7 +86,7 @@ function productHeading(product) {
 }
 
 function productGridCard(product) {
-  return `<article class="product floating" data-project-card="${escapeHtml(product.id)}">
+  return `<article class="product floating" data-project-card="${escapeHtml(product.id)}"${product.language === "ja" ? ' lang="ja"' : ""}>
     ${productArt(product)}
     <div class="product-copy">
       ${productHeading(product)}
@@ -100,7 +100,7 @@ function productGridCard(product) {
 }
 
 function productListRow(product) {
-  return `<article class="product-row floating" data-project-card="${escapeHtml(product.id)}">
+  return `<article class="product-row floating" data-project-card="${escapeHtml(product.id)}"${product.language === "ja" ? ' lang="ja"' : ""}>
     ${productArt(product)}
     <div class="product-copy">
       ${productHeading(product)}
@@ -212,7 +212,7 @@ export function newsRows(items) {
   return `<div class="news-list-view">${items
     .map(
       (item) =>
-        `<a class="news-list-row floating" href="/news/${escapeHtml(item.id)}/" aria-label="${escapeHtml(item.title)}">
+        `<a class="news-list-row floating" href="/news/${escapeHtml(item.id)}/" aria-label="${escapeHtml(item.title)}"${item.language === "ja" ? ' lang="ja"' : ""}>
           <div class="news-list-art">${newsArt(item, "news-list-image")}</div>
           <div class="news-list-copy">
             ${newsCardHeading(item)}
@@ -229,7 +229,7 @@ export function newsCards(items) {
     .map(
       (
         item,
-      ) => `<a class="news-card floating" href="/news/${escapeHtml(item.id)}/" aria-label="${escapeHtml(item.title)}">
+      ) => `<a class="news-card floating" href="/news/${escapeHtml(item.id)}/" aria-label="${escapeHtml(item.title)}"${item.language === "ja" ? ' lang="ja"' : ""}>
         <div class="news-card-art">${newsArt(item, "news-card-image")}</div>
         <div class="news-card-copy">
           ${newsCardHeading(item)}
@@ -605,7 +605,7 @@ function detail(kind, id) {
     : "";
   return `${pageHero("News", "お知らせ")}
     <section class="section wrap detail-layout">
-      <article class="article floating news-article">${content}</article>
+      <article class="article floating news-article">${item.language === "ja" ? `<p class="translated-content-note">This article is available in Japanese.</p><div lang="ja">${content}</div>` : content}</article>
       ${sidebar}
     </section>`;
 }

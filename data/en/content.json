@@ -1,0 +1,53 @@
+{
+  "description": "Bring a difficult future a little closer. Keep it within reach.",
+  "about": {
+    "originTitle": "Where our name comes from",
+    "originBody": "TowaPC combines our founder Towa's name with PC, the thing that excited him when he named the group. Towa also means eternity. We hope to make products that stay with people, even in a small way.",
+    "statement": "TowaPC brings ideas together to build simple, functional, practical products that stand the test of time."
+  },
+  "products": {
+    "neko-bousai-now": {
+      "name": "NekoBousaiNow",
+      "category": "Disaster preparedness",
+      "description": "Coming soon..."
+    }
+  },
+  "news": {
+    "site-interface-update-2026-12-03": {
+      "title": "TowaPC.com has a new look and easier navigation",
+      "body": "On December 2 and 3, we made products and news easier to find and added a shortcut to Appearance in the footer.\n\n### Products and news\n\n- Search, tag filters, and sorting are now available. Search results update as you type.\n- We made cards and lists more compact and standardized image sizes. On desktop, you can switch between grid and list views. Your browser remembers the selection.\n- Pinned entries appear first. On Home, the news tag, date, and title are displayed on one line.\n- We plan to use site-wide totals for the most-viewed sort. Data collection is still being set up.\n\n### About, Join, and Contact\n\n- We centered the About introduction and standardized the dates and school-year labels in History.\n- Members and partners now appear in horizontal lists. Their details center the name, role, and description under the image, with links on the right.\n- Join now explains how to get from Discord to opening a ticket. The join button is not available yet.\n- Social cards on Contact use subtle brand colors, with stronger colors in dark mode.\n\n### Appearance\n\n- Find Appearance next to Cookie settings in the footer.\n- The default animation now takes 360 ms. We added a fade-only Simple preset and switched the site's controls to Material Symbols."
+    },
+    "site-updating-comp": {
+      "title": "The site update is complete",
+      "body": "The TowaPC.com update is complete.\nThank you for your continued support.",
+      "attachments": "When the time comes — TowaPC|/files/TowaPC.txt"
+    },
+    "site-updating-1": {
+      "title": "Site update in progress",
+      "body": "We are updating TowaPC.com.\nParts of the site are still incomplete or being adjusted.\nPlease check back once the update is finished."
+    },
+    "site-teams-of-service-update": {
+      "title": "Changes to our Terms of Service and Privacy Policy",
+      "body": "We will update our Terms of Service and Privacy Policy at midnight on September 18, 2026.\n\nWe are publishing the files on our Discord server because we cannot upload them to the site. Thank you for your understanding.",
+      "links": "Discord server|https://towapc.com/discord/"
+    },
+    "site-teams-of-service": {
+      "title": "We added our Terms of Service and Privacy Policy",
+      "body": "We have added our Terms of Service and Privacy Policy to TowaPC.com to help make the service freely and safely accessible to as many people as possible.\nYou will need to agree to them to use the service going forward. We also added a cookie prompt so you can make your choice.\n\nThank you for your understanding and cooperation.",
+      "links": "Terms of Service|https://towapc.com/terms/;;Privacy Policy|https://towapc.com/privacy/"
+    }
+  },
+  "members": {
+    "towa": { "role": "Lead", "description": "Towa leads TowaPC. He started using Scratch in 2022 and largely stepped away in 2026. His main strength is UI design. He is developing NekoBousaiNow, disaster preparedness software, and continues to learn programming." }
+  },
+  "partners": {
+    "Arielogic": { "role": "Partner organization", "description": "TowaPC works with Arielogic." }
+  },
+  "history": {
+    "小学校\n3年生": { "date": "Third grade", "title": "The first version of TowaPC", "description": "At the time, it was still make-believe." },
+    "小学校\n4年生": { "date": "Fourth grade", "title": "A group on Scratch", "description": "The name TowaPC came from this period." },
+    "2024年\n7月16日": { "date": "July 16, 2024", "title": "NECOPC formed on Scratch", "description": "The group was later renamed TowaPC." },
+    "製作中": { "date": "In progress", "title": "Coming soon...", "description": "We are working on this." }
+  },
+  "contacts": {}
+}

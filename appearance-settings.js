@@ -1,5 +1,6 @@
 import { escapeHtml } from "./site-data.js";
 import { icon } from "./ui.js";
+import { currentLanguage, translate } from "./locale.js";
 
 const STORAGE_KEY = "towapc-appearance-v1";
 const TEMP_THEME_KEY = "towapc-temporary-theme";
@@ -251,7 +252,7 @@ function showStatus(message) {
   const status = document.createElement("div");
   status.className = "egg-status";
   status.setAttribute("role", "status");
-  status.textContent = message;
+  status.textContent = translate(message);
   document.body.append(status);
   setTimeout(() => status.remove(), 2600);
 }
@@ -275,10 +276,12 @@ function pageHero() {
 }
 
 function settingChoices(key, label, options, descriptionId) {
+  const preview = ["theme", "surface"].includes(key);
   const buttons = options
     .map(
       ([value, title, copy]) =>
         `<button type="button" data-setting="${key}" data-value="${value}" aria-pressed="${appearanceSettings[key] === value}">
+          ${preview ? '<span class="setting-theme-preview" aria-hidden="true"></span>' : ""}
           <strong>${title}</strong>
           ${copy ? `<small>${copy}</small>` : ""}
         </button>`,
@@ -372,10 +375,10 @@ function themeSettings() {
     ["monochrome", "Monochrome"],
   ];
   const accents = [
-    ["standard", "標準", "TowaPC Yellow"],
-    ["lavender", "藤", "Lavender"],
-    ["mint", "若葉", "Mint"],
-    ["peach", "夕焼け", "Peach"],
+    ["standard", "標準"],
+    ["lavender", "藤"],
+    ["mint", "若葉"],
+    ["peach", "夕焼け"],
   ];
   return `<section class="settings-card floating">
     <div class="settings-heading">
@@ -454,11 +457,13 @@ function importSettings() {
     <div class="settings-heading">
       <div><h2>External Theme</h2><p>外部テーマをJSONから読み込む</p></div>
     </div>
-    <label class="theme-import-button">
-      ${icon("upload")}テーマJSONを選ぶ
-      <input type="file" accept="application/json,.json" data-theme-import>
-    </label>
-    <button type="button" class="soft-button" data-theme-export>テーマJSONを保存</button>
+    <div class="theme-file-actions">
+      <label class="theme-import-button">
+        ${icon("upload")}テーマJSONを選ぶ
+        <input type="file" accept="application/json,.json" data-theme-import>
+      </label>
+      <button type="button" class="theme-import-button" data-theme-export>${icon("download")}テーマJSONを保存</button>
+    </div>
     <small class="theme-import-note">読み込めるのは外観設定だけです。HTML、CSS、JavaScript、外部URLは実行しません。</small>
     <details class="theme-guide">
       <summary>テーマ作成ガイドライン</summary>
@@ -547,7 +552,7 @@ function syncCountdown() {
   const countdown = document.createElement("aside");
   countdown.className = "new-year-countdown";
   countdown.dataset.newYearCountdown = "";
-  countdown.setAttribute("aria-label", "新年カウントダウン");
+  countdown.setAttribute("aria-label", translate("新年カウントダウン"));
   countdown.innerHTML = `
     <span class="countdown-decoration" aria-hidden="true" hidden></span>
     <div class="countdown-panel">
@@ -581,7 +586,7 @@ function syncCountdown() {
     }
     if (month === 0 && day === 1) {
       target.textContent = "";
-      time.textContent = "あけましておめでとうございます";
+      time.textContent = translate("あけましておめでとうございます");
       return;
     }
     const nextYear = japanDate.getUTCFullYear() + 1;
@@ -594,8 +599,11 @@ function syncCountdown() {
     ]
       .map((value) => String(value).padStart(2, "0"))
       .join(":");
-    target.textContent = `${nextYear}年1月1日 0:00（日本時間）まで`;
-    time.textContent = `${days}日 ${clock}`;
+    const english = currentLanguage() === "en";
+    target.textContent = english
+      ? `Until January 1, ${nextYear}, 00:00 JST`
+      : `${nextYear}年1月1日 0:00（日本時間）まで`;
+    time.textContent = english ? `${days}d ${clock}` : `${days}日 ${clock}`;
   };
   update();
   countdownTimer = setInterval(update, 1000);
@@ -741,7 +749,7 @@ async function importTheme(file) {
     syncRangeOutputs();
     showStatus(`${String(imported.name || "THEME").slice(0, 40)} // IMPORTED`);
   } catch (error) {
-    showStatus(`IMPORT ERROR // ${error.message}`);
+    showStatus(`IMPORT ERROR // ${translate(error.message)}`);
   }
 }
 
@@ -835,13 +843,19 @@ export function setupAppearanceControls() {
       const link = document.createElement("a");
       link.href = url;
       link.download = "towapc-theme.json";
+      document.body.append(link);
       link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
     });
   document
     .querySelector("[data-reset-appearance]")
     ?.addEventListener("click", () => {
-      if (!window.confirm("このブラウザーの外観設定を初期値に戻しますか？"))
+      if (
+        !window.confirm(
+          translate("このブラウザーの外観設定を初期値に戻しますか？"),
+        )
+      )
         return;
       appearanceSettings = { ...defaults };
       saveSettings();

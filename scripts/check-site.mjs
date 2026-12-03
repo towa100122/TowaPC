@@ -59,6 +59,7 @@ const clientScripts = [
   "csv.js",
   "easter-eggs.js",
   "legal-markdown.js",
+  "locale.js",
   "member-dialog.js",
   "page-views.js",
   "accessibility-menu.js",
@@ -357,10 +358,27 @@ try {
     getPageDescriptors(root),
     getRedirectDescriptors(root),
   ]);
+  const translations = JSON.parse(
+    await readFile(resolve(root, "data/en/content.json"), "utf8"),
+  );
   for (const page of pages) {
     const html = await readFile(resolve(root, page.file), "utf8");
     if (/\{\{[A-Z_]+\}\}/.test(html))
       problem(`${page.file}: 未置換のテンプレート変数があります。`);
+    if (!html.includes(`<html lang="${page.language}">`))
+      problem(`${page.file}: HTMLの言語指定が一致しません。`);
+    const japanesePath = `/${(page.language === "en" ? page.file.slice(3) : page.file).replace(/index\.html$/, "")}`;
+    const translated = !page.id || Object.hasOwn(translations.news, page.id);
+    if (
+      translated &&
+      (!html.includes(
+        `rel="alternate" hreflang="ja" href="https://towapc.com${japanesePath}"`,
+      ) ||
+        !html.includes(
+          `rel="alternate" hreflang="en" href="https://towapc.com/en${japanesePath}"`,
+        ))
+    )
+      problem(`${page.file}: 日英の hreflang が一致しません。`);
     if (
       html.includes("__THEME_BOOTSTRAP__") ||
       !html.includes("applyStoredThemeBeforePaint") ||
@@ -407,7 +425,10 @@ try {
     if (page.route === "sitetree") {
       if (!html.includes('<meta name="robots" content="noindex" />'))
         problem(`${page.file}: noindexがありません。`);
-      for (const { file } of [...pages, ...redirects]) {
+      for (const { file } of [
+        ...pages.filter((entry) => entry.language === page.language),
+        ...redirects,
+      ]) {
         const path = `/${file.replace(/index\.html$/, "")}`;
         if (!html.includes(`href="${path}"`))
           problem(`${page.file}: ${path} のリンクがありません。`);
@@ -419,7 +440,10 @@ try {
       if ((html.match(/<h1(?:\s|>)/g) || []).length !== 1)
         problem(`${page.file}: h1はMarkdown本文の1個だけにしてください。`);
       const markdown = await readFile(
-        resolve(root, `data/${page.route}.md`),
+        resolve(
+          root,
+          `data/${page.language === "en" ? "en/" : ""}${page.route}.md`,
+        ),
         "utf8",
       );
       const expected = markdownOrderedNumbers(markdown);
@@ -451,7 +475,15 @@ try {
     "appearance",
   ]);
   const expectedSitemapUrls = pages
-    .filter((page) => publicSitemapRoutes.has(page.route))
+    .filter(
+      (page) =>
+        publicSitemapRoutes.has(page.route) &&
+        !(
+          page.language === "en" &&
+          page.id &&
+          !Object.hasOwn(translations.news, page.id)
+        ),
+    )
     .map((page) =>
       page.file === "index.html"
         ? "https://towapc.com/"
@@ -467,6 +499,7 @@ try {
     "/product/",
     "/information/",
     "/sitetree/",
+    "/en/sitetree/",
   ]) {
     if (sitemap.includes(`<loc>https://towapc.com${excluded}`))
       problem(`sitemap.xml: 除外URL ${excluded} が含まれています。`);

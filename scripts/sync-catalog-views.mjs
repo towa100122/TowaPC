@@ -37,7 +37,7 @@ const response = await fetch(
         report(
           "pagePath",
           "screenPageViews",
-          stringFilter("pagePath", "^/news/[^/]+/?$", "FULL_REGEXP"),
+          stringFilter("pagePath", "^/(en/)?news/[^/]+/?$", "FULL_REGEXP"),
         ),
         report(
           "itemId",
@@ -79,7 +79,9 @@ async function toCounts(reportResult, file, toId) {
 }
 
 const snapshot = {
-  news: await toCounts(reports[0], "news.csv", (path) => path.split("/")[2]),
+  news: await toCounts(reports[0], "news.csv", (path) =>
+    path.split("/").filter(Boolean).at(-1),
+  ),
   product: await toCounts(reports[1], "products.csv", (id) => id),
 };
 const target = new URL("../data/catalog-views.json", import.meta.url);

@@ -80,3 +80,40 @@ export async function loadSiteDataFromDisk(root) {
   }
   return data;
 }
+
+export async function loadEnglishContent(root, data) {
+  const content = JSON.parse(
+    await readFile(resolve(root, "data/en/content.json"), "utf8"),
+  );
+  const translated = {
+    ...data,
+    description: content.description,
+    about: { ...data.about, ...content.about },
+    legal: {},
+  };
+  const identity = {
+    news: "id",
+    products: "id",
+    members: "name",
+    partners: "name",
+    history: "date",
+    contacts: "label",
+  };
+  for (const [group, key] of Object.entries(identity)) {
+    translated[group] = data[group].map((item) => {
+      const translations = content[group];
+      const sourceKey = item[key].replace(/\\n|\r\n/g, "\n");
+      const entry = Object.hasOwn(translations, sourceKey)
+        ? translations[sourceKey]
+        : undefined;
+      return entry ? { ...item, ...entry } : { ...item, language: "ja" };
+    });
+  }
+  for (const name of ["terms", "privacy"]) {
+    translated.legal[name] = await readFile(
+      resolve(root, `data/en/${name}.md`),
+      "utf8",
+    );
+  }
+  return translated;
+}

@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
-import { loadSiteDataFromDisk } from "./load-site-data.mjs";
+import { loadEnglishContent, loadSiteDataFromDisk } from "./load-site-data.mjs";
+import { localizeMarkup } from "../locale.js";
 import { buildThemePalettes } from "./build-theme-palettes.mjs";
 import {
   getPageDescriptors,
@@ -29,6 +30,7 @@ const publicScriptFiles = [
   "csv.js",
   "easter-eggs.js",
   "legal-markdown.js",
+  "locale.js",
   "member-dialog.js",
   "page-views.js",
   "project-dialog.js",
@@ -49,6 +51,7 @@ const assetVersion = createHash("sha256")
   .digest("hex")
   .slice(0, 12);
 const data = await loadSiteDataFromDisk(root);
+const english = await loadEnglishContent(root, data);
 
 globalThis.location = new URL("https://towapc.com/");
 globalThis.localStorage = { getItem: () => null, setItem: () => {} };
@@ -93,7 +96,15 @@ function canonicalFor(page) {
 }
 
 function renderDocument(page) {
-  const label = page.title === "Home" ? "Home" : page.title;
+  const isEnglish = page.language === "en";
+  const content = isEnglish ? english : data;
+  Object.assign(site, content);
+  const article = page.id
+    ? content.news.find((item) => item.id === page.id)
+    : null;
+  const label =
+    article?.title ||
+    (isEnglish && page.route === "sitetree" ? "Site directory" : page.title);
   const title = `TowaPC — ${label}`;
   const routeDescriptions = {
     products: "TowaPCの製品と開発プロジェクトを紹介します。",
@@ -109,24 +120,49 @@ function renderDocument(page) {
     sitetree: "TowaPC.comのページ一覧です。",
     404: "お探しのページは見つかりませんでした。",
   };
+  const englishDescriptions = {
+    products: "Explore products and development projects from TowaPC.",
+    news: "The latest news from TowaPC.",
+    about: "Learn about TowaPC, our history, and our name.",
+    members: "Meet the TowaPC team.",
+    cooperation: "Meet the groups and people we work with.",
+    contact: "Find TowaPC's official links and contact details.",
+    join: "Learn how to join TowaPC Community.",
+    terms: "Read the TowaPC.com Terms of Service.",
+    privacy: "Read the TowaPC.com Privacy Policy.",
+    appearance: "Customize your view of TowaPC.com.",
+    sitetree: "Find pages on TowaPC.com.",
+    404: "The page could not be found.",
+  };
   const description = (
-    page.description ||
-    routeDescriptions[page.route] ||
-    data.description
+    article?.body.replace(/\\n/g, " ").replace(/\s+/g, " ") ||
+    (isEnglish ? englishDescriptions : routeDescriptions)[page.route] ||
+    content.description
   ).slice(0, 160);
   const canonical = canonicalFor(page);
+  const japanesePath = pathFor(isEnglish ? page.file.slice(3) : page.file);
+  const alternate = `/en${japanesePath}`;
+  const languageLink = `<a class="site-language" href="${isEnglish ? japanesePath : alternate}" hreflang="${isEnglish ? "ja" : "en"}" lang="${isEnglish ? "ja" : "en"}">${isEnglish ? "日本語" : "English"}</a>`;
+  const languageMeta =
+    page.id &&
+    english.news.find((item) => item.id === page.id)?.language === "ja"
+      ? ""
+      : `<link rel="alternate" hreflang="ja" href="https://towapc.com${japanesePath}"><link rel="alternate" hreflang="en" href="https://towapc.com${alternate}">`;
+  const localizedPages = pages.filter(
+    (entry) => entry.language === page.language,
+  );
   const body =
     page.route === "sitetree"
       ? views.siteTree([
           {
             label: "ページ",
-            links: pages
+            links: localizedPages
               .filter((entry) => !entry.id)
               .map(({ file, title }) => ({ path: pathFor(file), title })),
           },
           {
             label: "お知らせの記事",
-            links: pages
+            links: localizedPages
               .filter((entry) => entry.route === "news" && entry.id)
               .map(({ file, title }) => ({ path: pathFor(file), title })),
           },
@@ -144,11 +180,13 @@ function renderDocument(page) {
     ? `<div class="page-home-link wrap"><a class="text-link" href="${aboutChild ? "/about/" : "/"}">${ui.icon("left")} ${aboutChild ? "Aboutに戻る" : "ホームに戻る"}</a></div>`
     : "";
   const replacements = {
+    "{{LANGUAGE}}": page.language,
     "{{TITLE}}": escapeAttribute(title),
     "{{DESCRIPTION}}": escapeAttribute(description),
-    "{{ROBOTS_META}}": ["404", "sitetree"].includes(page.route)
-      ? '<meta name="robots" content="noindex" />'
-      : "",
+    "{{ROBOTS_META}}":
+      ["404", "sitetree"].includes(page.route) || article?.language === "ja"
+        ? '<meta name="robots" content="noindex" />'
+        : "",
     "{{CANONICAL}}": escapeAttribute(canonical),
     "{{HEADER_NAV}}": headerNavigation(),
     "{{MENU_ICON}}": ui.icon("menu"),
@@ -158,21 +196,24 @@ function renderDocument(page) {
     "{{FOOTER_LINKS}}": views.renderFooterLinks(),
     "{{FOOTER_CONTACTS}}": views.renderFooterContacts(),
     "{{ASSET_VERSION}}": assetVersion,
-    "{{SITE_DATA}}": JSON.stringify(embeddedDataFor(page)).replaceAll(
+    "{{SITE_DATA}}": JSON.stringify(embeddedDataFor(page, content)).replaceAll(
       "<",
       "\\u003c",
     ),
     "/*__THEME_BOOTSTRAP__*/": themeBootstrap.trim(),
   };
-  return Object.entries(replacements)
+  const markup = Object.entries(replacements)
     .reduce(
       (html, [placeholder, value]) => html.replaceAll(placeholder, value),
       template,
     )
     .replace(/[ \t]+$/gm, "");
+  return localizeMarkup(markup, page.language)
+    .replaceAll("{{LANGUAGE_LINK}}", languageLink)
+    .replaceAll("{{LANGUAGE_META}}", languageMeta);
 }
 
-function embeddedDataFor(page) {
+function embeddedDataFor(page, content) {
   const {
     products,
     news,
@@ -183,7 +224,7 @@ function embeddedDataFor(page) {
     attachmentMeta,
     catalogViews,
     ...shared
-  } = data;
+  } = content;
   const embedded = { ...shared };
   if (page.route === "products" || (page.route === "news" && !page.id)) {
     const kind = page.route === "products" ? "product" : "news";
@@ -254,7 +295,15 @@ const sitemapRoutes = new Set([
   "appearance",
 ]);
 const sitemapUrls = pages
-  .filter((page) => sitemapRoutes.has(page.route))
+  .filter(
+    (page) =>
+      sitemapRoutes.has(page.route) &&
+      !(
+        page.language === "en" &&
+        page.id &&
+        english.news.find((item) => item.id === page.id)?.language === "ja"
+      ),
+  )
   .map((page) => `  <url><loc>${canonicalFor(page)}</loc></url>`)
   .join("\n");
 await writeFile(
@@ -277,7 +326,13 @@ Sitemap: https://towapc.com/sitemap.xml
 );
 
 const expected = new Set(await getPageFiles(root));
-for (const section of ["products", "news", "product", "information"]) {
+for (const section of [
+  "products",
+  "news",
+  "product",
+  "information",
+  "en/news",
+]) {
   const sectionPath = resolve(root, section);
   const entries = await readdir(sectionPath, { withFileTypes: true }).catch(
     () => [],

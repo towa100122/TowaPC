@@ -1,3 +1,5 @@
+import { localizeMarkup, translate } from "./locale.js";
+
 const COOKIE_CONSENT_KEY = "towapc-cookie-consent";
 
 let cookieConsentObserver;
@@ -29,15 +31,15 @@ function showCookieConsent() {
   const banner = document.createElement("aside");
   banner.className = "cookie-consent";
   banner.setAttribute("role", "dialog");
-  banner.setAttribute("aria-label", "Cookieの利用について");
-  banner.innerHTML = `<div>
+  banner.setAttribute("aria-label", translate("Cookieの利用について"));
+  banner.innerHTML = localizeMarkup(`<div>
     <strong>Cookieの利用について</strong>
     <p>サイト改善のため、同意後にGoogle Analyticsを使用します。拒否しても主要機能は利用できます。<a href="/privacy/">詳しく見る</a></p>
   </div>
   <div class="cookie-actions">
     <button type="button" data-cookie-reject>拒否する</button>
     <button type="button" data-cookie-accept>同意する</button>
-  </div>`;
+  </div>`);
   document.body.append(banner);
   document.body.classList.add("cookie-consent-visible");
 

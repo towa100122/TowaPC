@@ -1,5 +1,6 @@
 import { escapeHtml, safeHttpUrl, safeImageSource, site } from "./site-data.js";
 import { icon, textWithBreaks } from "./ui.js";
+import { localizeMarkup } from "./locale.js";
 
 let previousFocus;
 let inertElements = [];
@@ -76,7 +77,8 @@ function openDialog(project, trigger) {
   const action = destination(project.links);
   const backdrop = document.createElement("div");
   backdrop.className = "project-dialog-backdrop";
-  backdrop.innerHTML = `<section class="project-dialog" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title">
+  backdrop.innerHTML =
+    localizeMarkup(`<section class="project-dialog" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title"${project.language === "ja" ? ' lang="ja"' : ""}>
     <button class="project-dialog-close" type="button" aria-label="閉じる" data-project-dialog-close>${icon("close")}</button>
     ${imageSource ? `<img src="${escapeHtml(imageSource)}" alt="${escapeHtml(project.name)}" class="project-dialog-image">` : ""}
     <div class="project-dialog-copy">
@@ -84,7 +86,7 @@ function openDialog(project, trigger) {
       <p>${textWithBreaks(project.description || "")}</p>
       ${action ? `<a class="project-dialog-move" href="${escapeHtml(action.url)}" target="_blank" rel="noopener">${escapeHtml(action.label)} ${icon("external")}</a>` : '<span class="project-dialog-move is-disabled">リンク準備中</span>'}
     </div>
-  </section>`;
+  </section>`);
   document.body.append(backdrop);
   setBackgroundInert(backdrop);
   document.body.classList.add("dialog-open");

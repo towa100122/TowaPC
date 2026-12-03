@@ -26,6 +26,8 @@ import {
 } from "./project-dialog.js";
 import { loadSiteData, site } from "./site-data.js";
 import { newsTagLabels, productTypeLabels } from "./site-schema.js";
+import { localizeHref, localizeMarkup, translate } from "./locale.js";
+import { icon } from "./ui.js";
 
 const headerRoutes = [
   ["", "Home"],
@@ -56,14 +58,18 @@ function headerNavigation() {
   return `<span class="nav-selection"></span>${links}`;
 }
 
-function currentLocation() {
-  const parts = location.pathname.split("/").filter(Boolean);
+function currentLocation(pathname = location.pathname) {
+  const parts = pathname
+    .replace(/^\/en(?=\/|$)/, "")
+    .split("/")
+    .filter(Boolean);
   return { route: parts[0] || "", id: parts[1] || "" };
 }
 
 function renderNavigation(route) {
   const nav = document.querySelector(".header nav");
-  if (!nav.querySelector("[data-route]")) nav.innerHTML = headerNavigation();
+  if (!nav.querySelector("[data-route]"))
+    nav.innerHTML = localizeMarkup(headerNavigation());
   nav.querySelectorAll("[data-route]").forEach((link) => {
     const active = link.dataset.route === route;
     link.classList.toggle("active", active);
@@ -73,9 +79,11 @@ function renderNavigation(route) {
 }
 
 function renderFooterNavigation() {
-  document.querySelector("[data-footer-links]").innerHTML = renderFooterLinks();
-  document.querySelector("[data-footer-contact]").innerHTML =
-    renderFooterContacts();
+  document.querySelector("[data-footer-links]").innerHTML =
+    localizeMarkup(renderFooterLinks());
+  document.querySelector("[data-footer-contact]").innerHTML = localizeMarkup(
+    renderFooterContacts(),
+  );
 }
 
 function resetMenu() {
@@ -85,7 +93,7 @@ function resetMenu() {
   document.body.classList.remove("menu-open");
   document.body.style.removeProperty("--menu-scroll-y");
   button.setAttribute("aria-expanded", "false");
-  button.setAttribute("aria-label", "メニューを開く");
+  button.setAttribute("aria-label", translate("メニューを開く"));
   button.classList.remove("is-open");
 }
 
@@ -121,6 +129,7 @@ function catalogItems(kind, items, titleKey, filterKey, filter) {
         item.body,
         newsTagLabels[item.tag],
         productTypeLabels[item.type],
+        translate(productTypeLabels[item.type]),
       ]
         .filter(Boolean)
         .join(" "),
@@ -156,9 +165,8 @@ function renderProducts() {
     document.querySelector("[data-product-view].active")?.dataset.productView ||
     productView();
   const items = catalogItems("product", site.products, "name", "type", filter);
-  document.getElementById("product-results").innerHTML = productResults(
-    items,
-    view,
+  document.getElementById("product-results").innerHTML = localizeMarkup(
+    productResults(items, view),
   );
   setupProjectDialogs();
   reveal();
@@ -182,7 +190,9 @@ function renderNewsResults() {
     document.querySelector("[data-news-view].active")?.dataset.newsView ||
     newsView();
   const items = catalogItems("news", site.news, "title", "tag", filter);
-  document.getElementById("news-results").innerHTML = newsResults(items, view);
+  document.getElementById("news-results").innerHTML = localizeMarkup(
+    newsResults(items, view),
+  );
   reveal();
 }
 
@@ -218,12 +228,14 @@ function setupContactActions() {
   document.querySelectorAll("[data-copy-email]").forEach((button) => {
     button.addEventListener("click", async () => {
       const copied = await copyText(button.dataset.copyEmail || "");
-      const feedback = copied ? "コピーしました" : "コピーできませんでした";
+      const feedback = translate(
+        copied ? "コピーしました" : "コピーできませんでした",
+      );
       button.dataset.feedback = feedback;
       button.setAttribute("aria-label", feedback);
       window.setTimeout(() => {
         delete button.dataset.feedback;
-        button.setAttribute("aria-label", "メールアドレスをコピー");
+        button.setAttribute("aria-label", translate("メールアドレスをコピー"));
       }, 1800);
     });
   });
@@ -289,8 +301,9 @@ function showDataWarning(failures) {
   const warning = document.createElement("aside");
   warning.className = "data-warning";
   warning.setAttribute("role", "status");
-  warning.textContent =
-    "一部の情報を読み込めませんでした。時間を置いて再読み込みしてください。";
+  warning.textContent = translate(
+    "一部の情報を読み込めませんでした。時間を置いて再読み込みしてください。",
+  );
   document.getElementById("main").prepend(warning);
 }
 
@@ -310,6 +323,44 @@ async function start() {
 }
 
 let menuScrollY = 0;
+let menuClosing;
+let fullMenu;
+const menuButton = document.querySelector(".menu-button");
+const compactMenu = matchMedia("(max-width: 720px)");
+
+function usesFullMenu() {
+  return !["material", "fluent"].includes(
+    document.documentElement.dataset.surface,
+  );
+}
+
+function openFullMenu(nav) {
+  if (!fullMenu) {
+    fullMenu = document.createElement("dialog");
+    fullMenu.className = "mobile-page-menu";
+    fullMenu.id = "mobile-page-menu";
+    fullMenu.setAttribute("aria-label", translate("メインナビゲーション"));
+    fullMenu.innerHTML = `<div class="mobile-page-menu-inner">
+      <div class="mobile-page-menu-top"><strong>TowaPC</strong><button type="button" autofocus aria-label="${translate("メニューを閉じる")}">${icon("close")}</button></div>
+      <nav></nav>
+    </div>`;
+    fullMenu
+      .querySelector("button")
+      .addEventListener("click", () => setMenuState(false));
+    fullMenu.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      setMenuState(false);
+    });
+    document.body.append(fullMenu);
+  }
+  const links = [...nav.querySelectorAll("[data-route]")].map((link) =>
+    link.cloneNode(true),
+  );
+  const language = document.querySelector(".header .site-language");
+  if (language) links.push(language.cloneNode(true));
+  fullMenu.querySelector("nav").replaceChildren(...links);
+  if (!fullMenu.open) fullMenu.showModal();
+}
 
 function setMenuLock(open) {
   if (open) {
@@ -325,31 +376,73 @@ function setMenuLock(open) {
 
 function setMenuState(open) {
   const nav = document.querySelector(".header nav");
-  const button = document.querySelector(".menu-button");
-  nav.classList.toggle("open", open);
-  setMenuLock(open);
+  const button = menuButton;
+  clearTimeout(menuClosing);
+  if (open) {
+    if (!document.body.classList.contains("menu-open")) setMenuLock(true);
+    document.body.classList.remove("menu-closing");
+    nav.classList.remove("menu-closing");
+    if (usesFullMenu()) {
+      openFullMenu(nav);
+      fullMenu.removeAttribute("data-closing");
+      button.setAttribute("aria-controls", fullMenu.id);
+    } else {
+      const language = document.querySelector(".header > .site-language");
+      if (language && !nav.querySelector(".site-language"))
+        nav.append(language.cloneNode(true));
+      nav.classList.add("open");
+      button.setAttribute("aria-controls", "main-navigation");
+    }
+  } else if (document.body.classList.contains("menu-open")) {
+    document.body.classList.add("menu-closing");
+    const active = fullMenu?.open ? fullMenu : nav;
+    if (active === fullMenu) active.dataset.closing = "";
+    else active.classList.add("menu-closing");
+    const finish = () => {
+      if (fullMenu?.open) fullMenu.close();
+      nav.classList.remove("open", "menu-closing");
+      document.body.classList.remove("menu-closing");
+      setMenuLock(false);
+      if (compactMenu.matches) button.focus({ preventScroll: true });
+    };
+    if (
+      !compactMenu.matches ||
+      appearanceSettings.reduceMotion ||
+      appearanceSettings.motion === "none" ||
+      document.documentElement.hasAttribute("data-a11y-motion") ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      finish();
+    else menuClosing = setTimeout(finish, 220);
+  }
   button.setAttribute("aria-expanded", String(open));
   button.setAttribute(
     "aria-label",
-    open ? "メニューを閉じる" : "メニューを開く",
+    translate(open ? "メニューを閉じる" : "メニューを開く"),
   );
   button.classList.toggle("is-open", open);
 }
 
 function setupCompactNavigation() {
-  const compact = matchMedia("(max-width: 720px)");
+  const compact = compactMenu;
   const header = document.querySelector(".header");
   const hero = document.querySelector(".catalog-hero-row");
   const search = hero?.querySelector('[role="search"]');
 
   function updateLayout() {
-    if (!compact.matches && header.querySelector("nav.open")) {
+    if (
+      document.body.classList.contains("menu-open") &&
+      (!compact.matches ||
+        (fullMenu?.open && !usesFullMenu()) ||
+        (header.querySelector("nav.open") && usesFullMenu()))
+    ) {
       setMenuState(false);
     }
-    if (!search || document.documentElement.dataset.surface !== "material")
-      return;
-
-    const destination = compact.matches ? header : hero;
+    if (!search) return;
+    const destination =
+      compact.matches && document.documentElement.dataset.surface === "material"
+        ? header
+        : hero;
     if (search.parentElement === destination) return;
     const active = document.activeElement;
     destination.append(search);
@@ -357,6 +450,10 @@ function setupCompactNavigation() {
   }
 
   compact.addEventListener("change", updateLayout);
+  new MutationObserver(updateLayout).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-surface"],
+  });
   updateLayout();
 }
 
@@ -507,13 +604,12 @@ function positionSelection() {
 
 function migrateLegacyHash() {
   if (location.hash.startsWith("#/")) {
-    location.replace(location.hash.slice(1).replace(/\/?$/, "/"));
+    location.replace(localizeHref(location.hash.slice(1).replace(/\/?$/, "/")));
   }
 }
 
 document.querySelector(".menu-button").addEventListener("click", () => {
-  const nav = document.querySelector(".header nav");
-  setMenuState(!nav.classList.contains("open"));
+  setMenuState(menuButton.getAttribute("aria-expanded") !== "true");
 });
 
 document.addEventListener("click", (event) => {
@@ -537,8 +633,7 @@ document.addEventListener("click", (event) => {
     return;
   const destination = new URL(link.href, location.href);
   if (destination.origin !== location.origin) return;
-  const destinationRoute =
-    destination.pathname.split("/").filter(Boolean)[0] || "";
+  const destinationRoute = currentLocation(destination.pathname).route;
   if (!headerRoutes.some(([route]) => route === destinationRoute)) return;
   try {
     const now = Date.now();
@@ -559,6 +654,7 @@ document.querySelector(".back-top").addEventListener("click", () => {
 
 window.addEventListener("resize", positionSelection);
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && fullMenu?.open) return;
   if (handleMemberDialogEscape(event)) return;
   if (handleProjectDialogEscape(event)) return;
   if (
@@ -566,7 +662,6 @@ document.addEventListener("keydown", (event) => {
     document.querySelector(".header nav")?.classList.contains("open")
   ) {
     setMenuState(false);
-    document.querySelector(".menu-button")?.focus();
     return;
   }
   if (event.key === "Escape") disableAnimationMode();
