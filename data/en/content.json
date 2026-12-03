@@ -8,7 +8,12 @@
   "products": {
     "neko-bousai-now": {
       "name": "NekoBousaiNow",
-      "category": "Disaster preparedness",
+      "category": "NO-LONGER-USE-THIS",
+      "description": "Coming soon..."
+    },
+    "necoos": {
+      "name": "NecoOS",
+      "category": "NO-LONGER-USE-THIS",
       "description": "Coming soon..."
     }
   },
