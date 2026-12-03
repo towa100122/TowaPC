@@ -101,16 +101,21 @@
 .new-year-countdown {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: clamp(8px, 3vw, 18px);
+  gap: clamp(8px, 2vw, 14px);
   width: fit-content;
   max-width: 100%;
   margin-top: 20px;
+}
+.countdown-panel {
+  min-width: 0;
   padding: 8px clamp(10px, 3vw, 22px);
-  border: 1px solid #cfab60;
   border-radius: 18px;
-  background: #fff5df;
-  color: #4d3216;
+  background: color-mix(
+    in srgb,
+    var(--countdown-surface, #f7f9fb) 88%,
+    transparent
+  );
+  color: var(--countdown-ink, #17232e);
   text-align: center;
 }
 .new-year-countdown p {
@@ -124,16 +129,89 @@
   font-weight: 700;
   line-height: 1.2;
 }
-.countdown-star {
-  color: #976314;
-  font-size: 22px;
+.countdown-decoration {
+  flex: 0 0 auto;
+  font-size: clamp(26px, 6vw, 42px);
+  line-height: 1.2;
 }
-:root[data-theme="dark"] .new-year-countdown {
-  background: #302518;
-  color: #ffebbf;
+:root[data-countdown-season="winter"] {
+  --countdown-season-color: #4aa6d8;
+  --countdown-surface: #e7f5ff;
 }
-:root[data-theme="dark"] .countdown-star {
-  color: #efc773;
+:root[data-countdown-season="christmas"] {
+  --countdown-season-color: #3f8c60;
+  --countdown-surface: #edf7e9;
+  --countdown-ink: #263a2d;
+}
+:root[data-countdown-season="newyear"] {
+  --countdown-season-color: #dc614f;
+  --countdown-surface: #fff3db;
+  --countdown-ink: #54281e;
+}
+:root[data-theme="dark"] .countdown-panel {
+  --countdown-ink: #f7fafc;
+  --countdown-surface: color-mix(
+    in srgb,
+    var(--countdown-season-color, #607993) 24%,
+    #141c24
+  );
+}
+:root[data-countdown-season]:not(
+    [data-a11y-contrast],
+    [data-surface="monochrome"]
+  )
+  body {
+  background-color: color-mix(
+    in srgb,
+    var(--paper) 92%,
+    var(--countdown-season-color)
+  );
+}
+:root[data-countdown-season]:not(
+    [data-a11y-contrast],
+    [data-surface="monochrome"]
+  )
+  .page-hero {
+  background-color: color-mix(
+    in srgb,
+    var(--paper) 84%,
+    var(--countdown-season-color)
+  );
+}
+:root[data-countdown-season]:not(
+    [data-a11y-contrast],
+    [data-surface="monochrome"]
+  )
+  .hero::before {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--countdown-season-color) 27%, transparent),
+    rgb(0 0 0 / 14%) 65%
+  );
+}
+:root:is(
+    [data-countdown-season="winter"],
+    [data-countdown-season="christmas"]
+  ):not([data-a11y-contrast], [data-surface="monochrome"])
+  .page-hero {
+  background-image:
+    radial-gradient(
+      circle at 19px 17px,
+      rgb(255 255 255 / 55%) 1px,
+      transparent 2.5px
+    ),
+    radial-gradient(
+      circle at 39px 37px,
+      rgb(255 255 255 / 40%) 1.5px,
+      transparent 3px
+    );
+  background-size:
+    59px 57px,
+    83px 79px;
+}
+:root[data-a11y-contrast] .countdown-panel {
+  background: var(--a11y-background);
+  color: var(--a11y-foreground);
 }
 .hero:has(.new-year-countdown) {
   grid-template-rows: 1fr auto;

@@ -429,7 +429,7 @@ function secretSettings() {
       <div><h2>Secret</h2><p>ここへ移動した謎の機能</p></div>
     </div>
     ${settingToggle("animationMode", "謎のアニメーションモード", "光と浮遊がサイト全体を動き回ります")}
-    ${settingToggle("newYearCountdown", "新年カウントダウンモード", "日本時間の元日までの残り時間を各ページの上部に表示する")}
+    ${settingToggle("newYearCountdown", "新年カウントダウンモード", "各ページの上部に元日までの残り時間を表示し、時期に合わせて季節の装飾を切り替える")}
   </section>`;
 }
 
@@ -533,10 +533,14 @@ function currentAccentPreviewColor() {
 
 let countdownTimer;
 
+const seasonSymbols = { winter: "⛄", christmas: "🎄", newyear: "🎍" };
+
 function syncCountdown() {
+  const root = document.documentElement;
   const current = document.querySelector("[data-new-year-countdown]");
   if (!appearanceSettings.newYearCountdown) {
     current?.remove();
+    delete root.dataset.countdownSeason;
     clearInterval(countdownTimer);
     countdownTimer = undefined;
     return;
@@ -544,27 +548,42 @@ function syncCountdown() {
   if (countdownTimer !== undefined) return;
 
   const hero = document.querySelector("main .hero, main .page-hero > .wrap");
-  if (!hero) return;
   const countdown = document.createElement("aside");
   countdown.className = "new-year-countdown";
   countdown.dataset.newYearCountdown = "";
   countdown.setAttribute("aria-label", "新年カウントダウン");
   countdown.innerHTML = `
-    <span class="countdown-star" aria-hidden="true">✦</span>
-    <div>
+    <span class="countdown-decoration" aria-hidden="true" hidden></span>
+    <div class="countdown-panel">
       <p data-countdown-target></p>
       <p class="countdown-time" data-countdown-time></p>
-    </div>
-    <span class="countdown-star" aria-hidden="true">✧</span>`;
-  hero.append(countdown);
+    </div>`;
+  hero?.append(countdown);
 
+  const decoration = countdown.querySelector(".countdown-decoration");
   const target = countdown.querySelector("[data-countdown-target]");
   const time = countdown.querySelector("[data-countdown-time]");
   const update = () => {
     const now = Date.now();
     const offset = 9 * 60 * 60 * 1000;
     const japanDate = new Date(now + offset);
-    if (japanDate.getUTCMonth() === 0 && japanDate.getUTCDate() === 1) {
+    const month = japanDate.getUTCMonth();
+    const day = japanDate.getUTCDate();
+    const season =
+      month === 11
+        ? day >= 20 && day <= 25
+          ? "christmas"
+          : "winter"
+        : month === 0 && day <= 7
+          ? "newyear"
+          : "";
+    if ((root.dataset.countdownSeason || "") !== season) {
+      if (season) root.dataset.countdownSeason = season;
+      else delete root.dataset.countdownSeason;
+      decoration.textContent = seasonSymbols[season] || "";
+      decoration.hidden = !season;
+    }
+    if (month === 0 && day === 1) {
       target.textContent = "";
       time.textContent = "あけましておめでとうございます";
       return;
