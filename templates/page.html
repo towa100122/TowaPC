@@ -66,6 +66,10 @@
     />
     <link
       rel="stylesheet"
+      href="/assets/theme-palettes.css?v={{ASSET_VERSION}}"
+    />
+    <link
+      rel="stylesheet"
       href="/styles/shadowless-theme.css?v={{ASSET_VERSION}}"
     />
     <link
@@ -73,6 +77,10 @@
       href="/styles/monochrome-theme.css?v={{ASSET_VERSION}}"
     />
     <link rel="stylesheet" href="/styles/easter-eggs.css?v={{ASSET_VERSION}}" />
+    <link
+      rel="stylesheet"
+      href="/styles/accessibility.css?v={{ASSET_VERSION}}"
+    />
 
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=3" />
     <link
@@ -165,7 +173,7 @@
       </small>
     </footer>
 
-    <button class="back-top" aria-label="ページの先頭へ">
+    <button class="back-top" aria-label="ページ先頭へ">
       {{BACK_TOP_ICON}}
     </button>
     <script id="site-data" type="application/json">
@@ -174,8 +182,10 @@
     <script type="importmap">
       {
         "imports": {
+          "/accessibility-menu.js": "/accessibility-menu.js?v={{ASSET_VERSION}}",
           "/analytics.js": "/analytics.js?v={{ASSET_VERSION}}",
           "/appearance-settings.js": "/appearance-settings.js?v={{ASSET_VERSION}}",
+          "/assets/theme-palettes.js": "/assets/theme-palettes.js?v={{ASSET_VERSION}}",
           "/cookie-consent.js": "/cookie-consent.js?v={{ASSET_VERSION}}",
           "/csv.js": "/csv.js?v={{ASSET_VERSION}}",
           "/easter-eggs.js": "/easter-eggs.js?v={{ASSET_VERSION}}",

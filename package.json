@@ -11,6 +11,8 @@
     "format:check": "prettier --check \"*.js\" \"scripts/*.mjs\" \"editor/*.{js,mjs,css,html}\" \"styles/*.css\" templates/page.html"
   },
   "devDependencies": {
+    "@fluentui/react-theme": "9.2.3",
+    "@material/material-color-utilities": "0.3.0",
     "prettier": "3.9.6"
   }
 }

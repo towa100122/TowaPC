@@ -5,6 +5,7 @@ const STORAGE_KEY = "towapc-appearance-v1";
 const TEMP_THEME_KEY = "towapc-temporary-theme";
 
 const defaults = {
+  accessibilityMenu: false,
   reduceMotion: false,
   underlineLinks: false,
   theme: "light",
@@ -85,6 +86,7 @@ function normalizeSettings(source, base = defaults) {
     "newYearCountdown",
     "reduceMotion",
     "underlineLinks",
+    "accessibilityMenu",
   ]) {
     if (typeof source[key] === "boolean") settings[key] = source[key];
   }
@@ -139,8 +141,63 @@ function resolvedTheme() {
   return matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light";
 }
 
+let customPaletteStyle;
+let customPaletteRequest;
+const customPalettes = new Map();
+
+function applyCustomPalette() {
+  const { surface, accent, customColor } = appearanceSettings;
+  if (accent !== "custom" || !["material", "fluent"].includes(surface)) {
+    customPaletteRequest = undefined;
+    customPaletteStyle?.remove();
+    return;
+  }
+  const key = `${surface}:${customColor}`;
+  if (customPaletteRequest === key) return;
+  customPaletteRequest = key;
+  const usePalette = (css) => {
+    if (customPaletteRequest !== key) return;
+    customPaletteStyle ??= document.createElement("style");
+    customPaletteStyle.textContent = css;
+    if (!customPaletteStyle.isConnected)
+      document.head.append(customPaletteStyle);
+  };
+  if (customPalettes.has(key)) {
+    usePalette(customPalettes.get(key));
+    return;
+  }
+  import("/assets/theme-palettes.js")
+    .then(({ themePalette }) => {
+      const css = ["light", "dark"]
+        .map((mode) => {
+          const properties = themePalette(
+            surface,
+            customColor,
+            mode === "dark",
+          );
+          const declarations = Object.entries(properties)
+            .map(([name, value]) => `${name}:${value};`)
+            .join("");
+          return `:root[data-surface="${surface}"][data-accent="custom"][data-theme="${mode}"]{${declarations}}`;
+        })
+        .join("");
+      customPalettes.set(key, css);
+      usePalette(css);
+    })
+    .catch(() => {
+      if (customPaletteRequest === key) {
+        customPaletteRequest = undefined;
+        customPaletteStyle?.remove();
+      }
+    });
+}
+
 export function applyAppearance() {
   const root = document.documentElement;
+  root.toggleAttribute(
+    "data-accessibility-menu",
+    appearanceSettings.accessibilityMenu,
+  );
   root.toggleAttribute("data-reduce-motion", appearanceSettings.reduceMotion);
   root.toggleAttribute(
     "data-underline-links",
@@ -179,6 +236,7 @@ export function applyAppearance() {
   root.style.setProperty("--ui-scale", String(uiScale));
   root.style.setProperty("--body-font-size", `${14 * uiScale}px`);
   root.style.setProperty("--content-width", `${1100 * uiScale}px`);
+  applyCustomPalette();
   document.body?.classList.toggle(
     "animation-mode",
     appearanceSettings.animationMode,
@@ -214,7 +272,7 @@ function pageHero() {
   </section>`;
 }
 
-function settingChoices(key, label, options) {
+function settingChoices(key, label, options, descriptionId) {
   const buttons = options
     .map(
       ([value, title, copy]) =>
@@ -226,7 +284,7 @@ function settingChoices(key, label, options) {
     .join("");
   return `<div class="setting-field">
     <span class="setting-label">${label}</span>
-    <div class="setting-choices" role="group" aria-label="${label}">${buttons}</div>
+    <div class="setting-choices" role="group" aria-label="${label}"${descriptionId ? ` aria-describedby="${descriptionId}"` : ""}>${buttons}</div>
   </div>`;
 }
 
@@ -327,8 +385,8 @@ function themeSettings() {
     </div>
     ${settingToggle("themePinned", "テーマを任意で固定する", "オフなら端末の設定を優先")}
     ${settingChoices("theme", "固定する明るさ", themes)}
-    ${settingChoices("surface", "デザインテーマ", surfaces)}
-    <p class="theme-compatibility-note">標準以外のテーマでは、コントラストが不足したり、一部の表示や操作に問題が出たりする場合があります。完全な動作は保証しません。</p>
+    ${settingChoices("surface", "デザインテーマ", surfaces, "theme-compatibility-note")}
+    <p class="theme-compatibility-note" id="theme-compatibility-note">標準以外のテーマでは、コントラストが不足したり、一部の表示や操作に問題が出たりする場合があります。完全な動作は保証しません。</p>
     ${settingChoices("accent", "カラーテーマ", accents)}
     ${colorPicker()}
   </section>`;
@@ -357,6 +415,7 @@ function shapeSettings() {
 function accessibilitySettings() {
   return `<section class="settings-card floating">
     <div class="settings-heading"><div><h2>アクセシビリティ</h2></div></div>
+    ${settingToggle("accessibilityMenu", "アクセシビリティメニューを表示", "各ページのボタンから表示や読み上げを調整")}
     ${settingToggle("reduceMotion", "動きを減らす", "サイトのアニメーションや画面の切り替えを抑える")}
     ${settingToggle("underlineLinks", "本文のリンクに下線を付ける", "リンクを色だけに頼らず見分けられるようにする")}
   </section>`;
@@ -401,6 +460,7 @@ function importSettings() {
       ${icon("upload")}テーマJSONを選ぶ
       <input type="file" accept="application/json,.json" data-theme-import>
     </label>
+    <button type="button" class="soft-button" data-theme-export>テーマJSONを保存</button>
     <small class="theme-import-note">読み込めるのは外観設定だけです。HTML、CSS、JavaScript、外部URLは実行しません。</small>
     <details class="theme-guide">
       <summary>テーマ作成ガイドライン</summary>
@@ -628,6 +688,19 @@ async function importTheme(file) {
     if (imported.version !== 1 || !imported.settings) {
       throw new Error("version 1のsettingsが必要です");
     }
+    if (
+      typeof imported.settings !== "object" ||
+      Array.isArray(imported.settings)
+    ) {
+      throw new Error("settingsには設定の一覧を指定してください");
+    }
+    if (
+      Object.hasOwn(imported.settings, "customColor") &&
+      (typeof imported.settings.customColor !== "string" ||
+        !/^#[0-9a-f]{6}$/i.test(imported.settings.customColor))
+    ) {
+      throw new Error("差し色は #RRGGBB で指定してください");
+    }
     appearanceSettings = normalizeSettings(
       imported.settings,
       appearanceSettings,
@@ -722,8 +795,24 @@ export function setupAppearanceControls() {
       event.currentTarget.value = "";
     });
   document
+    .querySelector("[data-theme-export]")
+    ?.addEventListener("click", () => {
+      const file = new Blob(
+        [JSON.stringify({ version: 1, settings: appearanceSettings }, null, 2)],
+        { type: "application/json" },
+      );
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "towapc-theme.json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  document
     .querySelector("[data-reset-appearance]")
     ?.addEventListener("click", () => {
+      if (!window.confirm("このブラウザーの外観設定を初期値に戻しますか？"))
+        return;
       appearanceSettings = { ...defaults };
       saveSettings();
       applyAppearance();

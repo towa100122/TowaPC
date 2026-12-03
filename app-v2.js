@@ -6,6 +6,7 @@ import {
   setupTheme,
 } from "./appearance-settings.js";
 import { setupCookieConsent } from "./cookie-consent.js";
+import { setupAccessibilityMenu } from "./accessibility-menu.js";
 import { setupShredEgg } from "./easter-eggs.js";
 import {
   handleMemberDialogEscape,
@@ -551,6 +552,7 @@ document.addEventListener("click", (event) => {
 document.querySelector(".back-top").addEventListener("click", () => {
   const reduceMotion =
     appearanceSettings.reduceMotion ||
+    document.documentElement.hasAttribute("data-a11y-motion") ||
     matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
 });
@@ -572,6 +574,7 @@ document.addEventListener("keydown", (event) => {
 
 document.fonts.ready.then(positionSelection);
 applyAppearance();
+setupAccessibilityMenu();
 setupCompactNavigation();
 requestAnimationFrame(() =>
   requestAnimationFrame(() =>

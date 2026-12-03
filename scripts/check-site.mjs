@@ -61,6 +61,7 @@ const clientScripts = [
   "legal-markdown.js",
   "member-dialog.js",
   "page-views.js",
+  "accessibility-menu.js",
   "project-dialog.js",
   "site-data.js",
   "site-schema.js",
@@ -90,6 +91,7 @@ const stylesheets = [
   "styles/shadowless-theme.css",
   "styles/material-theme.css",
   "styles/fluent-theme.css",
+  "styles/accessibility.css",
   "styles/monochrome-theme.css",
   "styles/easter-eggs.css",
 ];

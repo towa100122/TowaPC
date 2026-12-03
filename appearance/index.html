@@ -100,39 +100,47 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Google+Sans&amp;family=Noto+Sans+JP:wght@400;500;600;700&amp;display=swap"
     />
-    <link rel="stylesheet" href="/styles/foundation.css?v=8d3936a77ebd" />
-    <link rel="stylesheet" href="/styles/home.css?v=8d3936a77ebd" />
-    <link rel="stylesheet" href="/styles/content.css?v=8d3936a77ebd" />
-    <link rel="stylesheet" href="/styles/footer.css?v=8d3936a77ebd" />
-    <link rel="stylesheet" href="/styles/responsive.css?v=8d3936a77ebd" />
-    <link rel="stylesheet" href="/styles/dark-motion.css?v=8d3936a77ebd" />
+    <link rel="stylesheet" href="/styles/foundation.css?v=e58ce31fd982" />
+    <link rel="stylesheet" href="/styles/home.css?v=e58ce31fd982" />
+    <link rel="stylesheet" href="/styles/content.css?v=e58ce31fd982" />
+    <link rel="stylesheet" href="/styles/footer.css?v=e58ce31fd982" />
+    <link rel="stylesheet" href="/styles/responsive.css?v=e58ce31fd982" />
+    <link rel="stylesheet" href="/styles/dark-motion.css?v=e58ce31fd982" />
     <link
       rel="stylesheet"
-      href="/styles/legal-cookie.css?v=8d3936a77ebd"
+      href="/styles/legal-cookie.css?v=e58ce31fd982"
     />
     <link
       rel="stylesheet"
-      href="/styles/appearance-lab.css?v=8d3936a77ebd"
+      href="/styles/appearance-lab.css?v=e58ce31fd982"
     />
-    <link rel="stylesheet" href="/styles/ui-polish.css?v=8d3936a77ebd" />
-    <link rel="stylesheet" href="/styles/features.css?v=8d3936a77ebd" />
+    <link rel="stylesheet" href="/styles/ui-polish.css?v=e58ce31fd982" />
+    <link rel="stylesheet" href="/styles/features.css?v=e58ce31fd982" />
     <link
       rel="stylesheet"
-      href="/styles/material-theme.css?v=8d3936a77ebd"
-    />
-    <link
-      rel="stylesheet"
-      href="/styles/fluent-theme.css?v=8d3936a77ebd"
+      href="/styles/material-theme.css?v=e58ce31fd982"
     />
     <link
       rel="stylesheet"
-      href="/styles/shadowless-theme.css?v=8d3936a77ebd"
+      href="/styles/fluent-theme.css?v=e58ce31fd982"
     />
     <link
       rel="stylesheet"
-      href="/styles/monochrome-theme.css?v=8d3936a77ebd"
+      href="/assets/theme-palettes.css?v=e58ce31fd982"
     />
-    <link rel="stylesheet" href="/styles/easter-eggs.css?v=8d3936a77ebd" />
+    <link
+      rel="stylesheet"
+      href="/styles/shadowless-theme.css?v=e58ce31fd982"
+    />
+    <link
+      rel="stylesheet"
+      href="/styles/monochrome-theme.css?v=e58ce31fd982"
+    />
+    <link rel="stylesheet" href="/styles/easter-eggs.css?v=e58ce31fd982" />
+    <link
+      rel="stylesheet"
+      href="/styles/accessibility.css?v=e58ce31fd982"
+    />
 
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=3" />
     <link
@@ -276,7 +284,7 @@
   </div>
     <div class="setting-field">
     <span class="setting-label">デザインテーマ</span>
-    <div class="setting-choices" role="group" aria-label="デザインテーマ"><button type="button" data-setting="surface" data-value="standard" aria-pressed="true">
+    <div class="setting-choices" role="group" aria-label="デザインテーマ" aria-describedby="theme-compatibility-note"><button type="button" data-setting="surface" data-value="standard" aria-pressed="true">
           <strong>標準</strong>
           <small>TowaPCの基本</small>
         </button><button type="button" data-setting="surface" data-value="material" aria-pressed="false">
@@ -296,7 +304,7 @@
           <small>線と白黒、影なし</small>
         </button></div>
   </div>
-    <p class="theme-compatibility-note">標準以外のテーマでは、コントラストが不足したり、一部の表示や操作に問題が出たりする場合があります。完全な動作は保証しません。</p>
+    <p class="theme-compatibility-note" id="theme-compatibility-note">標準以外のテーマでは、コントラストが不足したり、一部の表示や操作に問題が出たりする場合があります。完全な動作は保証しません。</p>
     <div class="setting-field">
     <span class="setting-label">カラーテーマ</span>
     <div class="setting-choices" role="group" aria-label="カラーテーマ"><button type="button" data-setting="accent" data-value="standard" aria-pressed="true">
@@ -354,6 +362,10 @@
   </section>
         <section class="settings-card floating">
     <div class="settings-heading"><div><h2>アクセシビリティ</h2></div></div>
+    <button class="setting-toggle" type="button" role="switch" aria-checked="false" data-setting-toggle="accessibilityMenu">
+    <span><strong>アクセシビリティメニューを表示</strong><small>各ページのボタンから表示や読み上げを調整</small></span>
+    <i aria-hidden="true"></i>
+  </button>
     <button class="setting-toggle" type="button" role="switch" aria-checked="false" data-setting-toggle="reduceMotion">
     <span><strong>動きを減らす</strong><small>サイトのアニメーションや画面の切り替えを抑える</small></span>
     <i aria-hidden="true"></i>
@@ -384,6 +396,7 @@
       <span class="icon" aria-hidden="true"><svg viewBox="0 -960 960 960"><path d="M440-320v-326L336-542l-56-58 200-200 200 200-56 58-104-104v326h-80ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"></path></svg></span>テーマJSONを選ぶ
       <input type="file" accept="application/json,.json" data-theme-import>
     </label>
+    <button type="button" class="soft-button" data-theme-export>テーマJSONを保存</button>
     <small class="theme-import-note">読み込めるのは外観設定だけです。HTML、CSS、JavaScript、外部URLは実行しません。</small>
     <details class="theme-guide">
       <summary>テーマ作成ガイドライン</summary>
@@ -471,7 +484,7 @@
       </small>
     </footer>
 
-    <button class="back-top" aria-label="ページの先頭へ">
+    <button class="back-top" aria-label="ページ先頭へ">
       <span class="icon" aria-hidden="true"><svg viewBox="0 -960 960 960"><path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z"></path></svg></span>
     </button>
     <script id="site-data" type="application/json">
@@ -480,21 +493,23 @@
     <script type="importmap">
       {
         "imports": {
-          "/analytics.js": "/analytics.js?v=8d3936a77ebd",
-          "/appearance-settings.js": "/appearance-settings.js?v=8d3936a77ebd",
-          "/cookie-consent.js": "/cookie-consent.js?v=8d3936a77ebd",
-          "/csv.js": "/csv.js?v=8d3936a77ebd",
-          "/easter-eggs.js": "/easter-eggs.js?v=8d3936a77ebd",
-          "/legal-markdown.js": "/legal-markdown.js?v=8d3936a77ebd",
-          "/member-dialog.js": "/member-dialog.js?v=8d3936a77ebd",
-          "/page-views.js": "/page-views.js?v=8d3936a77ebd",
-          "/project-dialog.js": "/project-dialog.js?v=8d3936a77ebd",
-          "/site-data.js": "/site-data.js?v=8d3936a77ebd",
-          "/site-schema.js": "/site-schema.js?v=8d3936a77ebd",
-          "/ui.js": "/ui.js?v=8d3936a77ebd"
+          "/accessibility-menu.js": "/accessibility-menu.js?v=e58ce31fd982",
+          "/analytics.js": "/analytics.js?v=e58ce31fd982",
+          "/appearance-settings.js": "/appearance-settings.js?v=e58ce31fd982",
+          "/assets/theme-palettes.js": "/assets/theme-palettes.js?v=e58ce31fd982",
+          "/cookie-consent.js": "/cookie-consent.js?v=e58ce31fd982",
+          "/csv.js": "/csv.js?v=e58ce31fd982",
+          "/easter-eggs.js": "/easter-eggs.js?v=e58ce31fd982",
+          "/legal-markdown.js": "/legal-markdown.js?v=e58ce31fd982",
+          "/member-dialog.js": "/member-dialog.js?v=e58ce31fd982",
+          "/page-views.js": "/page-views.js?v=e58ce31fd982",
+          "/project-dialog.js": "/project-dialog.js?v=e58ce31fd982",
+          "/site-data.js": "/site-data.js?v=e58ce31fd982",
+          "/site-schema.js": "/site-schema.js?v=e58ce31fd982",
+          "/ui.js": "/ui.js?v=e58ce31fd982"
         }
       }
     </script>
-    <script type="module" src="/app-v2.js?v=8d3936a77ebd"></script>
+    <script type="module" src="/app-v2.js?v=e58ce31fd982"></script>
   </body>
 </html>

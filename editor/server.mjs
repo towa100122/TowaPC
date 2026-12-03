@@ -54,6 +54,7 @@ const uploadRules = {
   },
 };
 const previewRootFiles = new Set([
+  "accessibility-menu.js",
   "index.html",
   "404.html",
   "analytics.js",

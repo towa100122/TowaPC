@@ -28,6 +28,22 @@ function plainText(value) {
   );
 }
 
+function newsExcerpt(item) {
+  const text = String(item.summary || item.body || "")
+    .replace(/\\n/g, "\n")
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^\s*(?:#{1,6}\s+|[-*+>]\s+|\d+\.\s+)/, ""))
+    .join(" ")
+    .replace(/!?(?:\[([^\]]+)\]\([^)]+\))/g, "$1")
+    .replace(/[*_`~]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const characters = Array.from(text);
+  return escapeHtml(
+    characters.length > 120 ? characters.slice(0, 120).join("") + "…" : text,
+  );
+}
+
 function externalAttributes(url) {
   return /^https?:/i.test(url) ? ' target="_blank" rel="noopener"' : "";
 }
@@ -196,11 +212,11 @@ export function newsRows(items) {
   return `<div class="news-list-view">${items
     .map(
       (item) =>
-        `<a class="news-list-row floating" href="/news/${escapeHtml(item.id)}/">
+        `<a class="news-list-row floating" href="/news/${escapeHtml(item.id)}/" aria-label="${escapeHtml(item.title)}">
           <div class="news-list-art">${newsArt(item, "news-list-image")}</div>
           <div class="news-list-copy">
             ${newsCardHeading(item)}
-            <p>${plainText(item.body)}</p>
+            <p>${newsExcerpt(item)}</p>
             <span class="news-list-more">詳しく見る ${icon("right")}</span>
           </div>
         </a>`,
@@ -213,11 +229,11 @@ export function newsCards(items) {
     .map(
       (
         item,
-      ) => `<a class="news-card floating" href="/news/${escapeHtml(item.id)}/">
+      ) => `<a class="news-card floating" href="/news/${escapeHtml(item.id)}/" aria-label="${escapeHtml(item.title)}">
         <div class="news-card-art">${newsArt(item, "news-card-image")}</div>
         <div class="news-card-copy">
           ${newsCardHeading(item)}
-          <p>${plainText(item.body)}</p>
+          <p>${newsExcerpt(item)}</p>
           <span class="news-card-more">詳しく見る ${icon("right")}</span>
         </div>
       </a>`,

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { loadSiteDataFromDisk } from "./load-site-data.mjs";
+import { buildThemePalettes } from "./build-theme-palettes.mjs";
 import {
   getPageDescriptors,
   getPageFiles,
@@ -9,18 +10,21 @@ import {
 } from "./site-files.mjs";
 
 const root = resolve(import.meta.dirname, "..");
+await buildThemePalettes(root);
 const template = await readFile(resolve(root, "templates/page.html"), "utf8");
 const themeBootstrap = await readFile(
   resolve(root, "theme-bootstrap.js"),
   "utf8",
 );
-const styleFiles = [...template.matchAll(/href="\/(styles\/[^"?]+\.css)/g)].map(
-  (match) => match[1],
-);
+const styleFiles = [
+  ...template.matchAll(/href="\/((?:styles|assets)\/[^"?]+\.css)/g),
+].map((match) => match[1]);
 const publicScriptFiles = [
+  "accessibility-menu.js",
   "analytics.js",
   "app-v2.js",
   "appearance-settings.js",
+  "assets/theme-palettes.js",
   "cookie-consent.js",
   "csv.js",
   "easter-eggs.js",
