@@ -276,14 +276,15 @@ function pageHero() {
 }
 
 function settingChoices(key, label, options, descriptionId) {
-  const preview = ["theme", "surface"].includes(key);
+  const preview = ["theme", "surface", "motion", "corners", "density"].includes(
+    key,
+  );
   const buttons = options
     .map(
-      ([value, title, copy]) =>
+      ([value, title]) =>
         `<button type="button" data-setting="${key}" data-value="${value}" aria-pressed="${appearanceSettings[key] === value}">
           ${preview ? '<span class="setting-theme-preview" aria-hidden="true"></span>' : ""}
           <strong>${title}</strong>
-          ${copy ? `<small>${copy}</small>` : ""}
         </button>`,
     )
     .join("");
@@ -324,10 +325,10 @@ function colorPicker() {
 
 function motionSettings() {
   const options = [
-    ["standard", "標準", "軽く、素早く"],
-    ["smooth", "ゆったり", "今回の新しい動き"],
-    ["snappy", "シンプル", "フェードだけの動き"],
-    ["none", "静止", "動かさない"],
+    ["standard", "デフォルト"],
+    ["smooth", "ゆったり"],
+    ["snappy", "シンプル"],
+    ["none", "静止"],
   ];
   return `<section class="settings-card floating settings-motion">
     <div class="settings-heading">
@@ -367,7 +368,7 @@ function themeSettings() {
     ["dark", "Dark"],
   ];
   const surfaces = [
-    ["standard", "標準"],
+    ["standard", "デフォルト"],
     ["material", "Material 3 Expressive"],
     ["fluent", "Fluent Design"],
     ["paper", "Paper"],
@@ -375,7 +376,7 @@ function themeSettings() {
     ["monochrome", "Monochrome"],
   ];
   const accents = [
-    ["standard", "標準"],
+    ["standard", "デフォルト"],
     ["lavender", "藤"],
     ["mint", "若葉"],
     ["peach", "夕焼け"],
@@ -395,13 +396,13 @@ function themeSettings() {
 
 function shapeSettings() {
   const corners = [
-    ["soft", "標準", "やわらかい"],
-    ["round", "まるい", "大きな丸み"],
-    ["precise", "かっちり", "小さな丸み"],
+    ["soft", "デフォルト"],
+    ["round", "まるい"],
+    ["precise", "かっちり"],
   ];
   const densities = [
-    ["comfortable", "ゆったり", "広めの間隔"],
-    ["compact", "コンパクト", "情報を近く"],
+    ["comfortable", "ゆったり"],
+    ["compact", "コンパクト"],
   ];
   return `<section class="settings-card floating">
     <div class="settings-heading">

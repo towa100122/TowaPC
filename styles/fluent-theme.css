@@ -348,25 +348,23 @@
   opacity: 1;
 }
 :root[data-surface="fluent"]
-  :is(
-    .cookie-actions button,
-    .preview-button,
-    .back-top,
-    .file-attachment,
-    .theme-switch
-  ) {
+  :is(.preview-button, .back-top, .file-attachment, .theme-switch) {
   border: 1px solid var(--fluent-stroke);
   border-radius: 4px;
 }
 :root[data-surface="fluent"] :is(.cookie-actions button, .preview-button) {
   background: var(--fluent-card);
   color: var(--ink);
+}
+:root[data-surface="fluent"] .preview-button {
   box-shadow: none;
 }
 :root[data-surface="fluent"]
   :is(.cookie-actions [data-cookie-accept], .back-top) {
   background: var(--fluent-brand);
   color: var(--fluent-on-brand);
+}
+:root[data-surface="fluent"] .back-top {
   box-shadow: var(--fluent-shadow);
 }
 :root[data-surface="fluent"] .theme-selection {

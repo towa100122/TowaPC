@@ -1,5 +1,6 @@
 const english = {
   標準: "Default",
+  デフォルト: "Default",
   藤: "Lavender",
   若葉: "Mint",
   夕焼け: "Peach",

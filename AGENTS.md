@@ -15,9 +15,8 @@
 ## リポジトリと公開
 
 - 作業リポジトリ: `C:\Users\towa\towapc\TowaPC-repo`
-- 作業ブランチ: `update/towapc-site`
 - 公開先ブランチ: GitHubの `main`
-- 公開コマンド: `git push origin HEAD:main`
+- ローカルプレビューと検査で確認した変更を `git push origin HEAD:main` で公開する。
 - 公開URL: `https://towapc.com/`
 - 配布用フォルダー: `C:\Users\towa\towapc\outputs\towapc`
 - 配布用ZIP: `C:\Users\towa\towapc\outputs\TowaPC-Web.zip`
@@ -38,6 +37,7 @@
 - 全ページ共通のHTMLは `templates/page.html` だけを直接編集する。
 - 正式URLは`/products/`、`/news/`、`/news/{id}/`。旧`/product/`、`/information/`、`/information/{id}/`は静的移動ページとしてのみ維持する。
 - `bun run editor`は127.0.0.1専用の管理GUIを起動する。POST APIはEditor自身のOriginと起動ごとのCSRF tokenを両方検証し、CSV・規約Markdown・画像・News添付をOS非依存のパス検証で許可先だけへatomic writeする。画像uploadはPNG、JPEG、WebP、GIFだけを許可し、SVGは追加できない。Git操作は行わない。
+- ローカルエディタでは対象ページと一覧から1件ずつ編集する。未保存の状態を示し、「保存して検査」で現在の編集を保存してからページを生成・検査できる。
 - Preview Serverは127.0.0.1:4174とlocalhost:4174だけを許可し、公開サイト用allowlist外の`.git`、`.github`、`editor`、`scripts`、`data`、`node_modules`、環境変数ファイルを403にする。
 - News添付は`news.csv`の`attachments`へ`表示名|/files/ファイル名`で保存し、複数は`;;`で区切る。公開ファイルは`files`直下に限定する。
 - HTML更新後やNewsのID変更後は `bun run sync-pages` を実行する。
@@ -117,7 +117,8 @@
 - Google Analytics（`G-6FF3KH40W6`）は初期状態で読み込まず、Cookie同意後だけ読み込む。拒否してもサイトの主要機能は利用でき、フッターの「Cookie設定」から選択を変更できる。
 - 通常カードとセクション見出しの標準登場は、下42px・0.965倍・8pxぼかし・透明から定位置・等倍・ぼかしなしへ0.36秒でフェードアップする。減速カーブは `cubic-bezier(0.16, 1, 0.3, 1)`、カード間の遅延は42ms。
 - `/appearance/` はフッターの「Cookie設定」の右にある「外観設定」から開く。設定は `towapc-appearance-v1` として端末のlocalStorageへ保存する。設定区画の見出しにはカテゴリーアイコンを付けない。
-- 明るさには色の丸、デザインテーマには形の見本を名前の左に置く。カラーテーマのラベルは表示言語だけで示す。テーマJSONの読み込みと保存は同じ操作グループに置く。
+- 明るさ、デザイン、動き、角丸、余白の各選択肢は、説明文に代えて名前の左に見本を置く。カラーテーマは色見本と表示言語のラベルを使う。テーマJSONの読み込みと保存は同じ操作グループに置く。
+- Cookie設定と同意ボタンは丸みのある外側シャドウを使う。Joinの準備中ボタンは角丸10pxで内側シャドウを軽く入れる。言語のドロップダウンは内側シャドウを使う。影なしテーマでは既存の方針を優先する。
 - 日本語の既存URLを維持し、英語版を `/en/` に静的生成する。言語切り替えはフッターのドロップダウンにまとめ、PCでは右端、スマホでは著作権表記の上に置く。英訳は `data/en/` で管理する。参考英訳の規約には日本語原文へのリンクを置く。Newsの未翻訳記事は英語版で日本語本文と案内を表示し、英語のサイトマップとhreflangから除く。日英のカタログの閲覧数は共通。
 - スマホの標準・Paper・Shadowless・Monochromeでは全画面のページメニューを開き、MaterialとFluentはドロワーを使う。閉じる動きが終わってからスクロールとフォーカスを戻す。
 - 外観設定では、登場アニメーションのプリセットに加えて、速度200〜1200ms、カード間隔、移動量、ぼかし、開始時の大きさをスライダーで個別調整できる。標準は0.36秒、ゆったりは0.68秒、ほかにシンプル（移動・ぼかし・拡縮なしのフェード）・静止を用意する。

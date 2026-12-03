@@ -734,7 +734,7 @@
   ) {
   border-color: transparent !important;
 }
-.setting-choices button:is([data-setting="theme"], [data-setting="surface"]) {
+.setting-choices button:has(.setting-theme-preview) {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -794,6 +794,92 @@
   border-color: #141414;
   background: linear-gradient(90deg, #151515 50%, #fff 50%);
   box-shadow: none;
+}
+
+[data-setting="motion"] .setting-theme-preview {
+  position: relative;
+  border-color: var(--line);
+  background: var(--paper);
+  box-shadow: none;
+}
+
+[data-setting="motion"] .setting-theme-preview::before,
+[data-setting="motion"] .setting-theme-preview::after {
+  position: absolute;
+  inset-block-start: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translateY(-50%);
+  content: "";
+}
+
+[data-setting="motion"] .setting-theme-preview::before {
+  inset-inline-start: 4px;
+  opacity: 0.3;
+}
+
+[data-setting="motion"] .setting-theme-preview::after {
+  inset-inline-end: 4px;
+}
+
+[data-setting="motion"][data-value="smooth"] .setting-theme-preview::before {
+  inset-inline-start: 9px;
+  opacity: 0.5;
+}
+
+[data-setting="motion"][data-value="snappy"] .setting-theme-preview::before {
+  inset-inline-start: 4px;
+  width: 12px;
+  border-radius: 4px;
+}
+
+[data-setting="motion"][data-value="none"] .setting-theme-preview::before {
+  display: none;
+}
+
+[data-setting="motion"][data-value="none"] .setting-theme-preview::after {
+  inset-inline-end: 10px;
+  border-radius: 1px;
+}
+
+[data-setting="corners"] .setting-theme-preview {
+  width: 23px;
+  height: 19px;
+  border-color: var(--ink);
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-setting="corners"][data-value="round"] .setting-theme-preview {
+  border-radius: 999px;
+}
+
+[data-setting="corners"][data-value="precise"] .setting-theme-preview {
+  border-radius: 2px;
+}
+
+[data-setting="density"] .setting-theme-preview {
+  border: 0;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+      to bottom,
+      var(--ink) 0 2px,
+      transparent 2px 9px
+    )
+    center / 17px 20px no-repeat;
+  box-shadow: none;
+}
+
+[data-setting="density"][data-value="compact"] .setting-theme-preview {
+  background: repeating-linear-gradient(
+      to bottom,
+      var(--ink) 0 2px,
+      transparent 2px 5px
+    )
+    center / 17px 17px no-repeat;
 }
 
 .theme-file-actions {

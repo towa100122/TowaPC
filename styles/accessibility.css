@@ -565,12 +565,7 @@
 }
 
 :root
-  :is(
-    dialog[open],
-    [role="dialog"][aria-modal],
-    .cookie-consent[role="dialog"],
-    .accessibility-keyboard
-  )
+  :is(dialog[open], [role="dialog"][aria-modal], .accessibility-keyboard)
   :is(button, .dialog-link, .project-dialog-move) {
   border-radius: var(--popup-radius, 8px);
   box-shadow: var(--control-drop-shadow);

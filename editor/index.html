@@ -3,36 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TowaPC Local Editor</title>
+    <title>TowaPC ローカルエディタ</title>
     <link rel="stylesheet" href="/editor.css" />
   </head>
   <body>
     <header>
       <div>
-        <strong>TowaPC Local Editor</strong
-        ><small>このPCだけで動作します</small>
+        <strong>TowaPC ローカルエディタ</strong>
+        <small>このPCだけで動作します</small>
       </div>
       <button type="button" id="check">保存済みデータを検査</button>
     </header>
     <main>
-      <aside>
-        <label for="dataset">編集する内容</label
-        ><select id="dataset"></select
-        ><button type="button" id="add">項目を追加</button
-        ><a href="http://127.0.0.1:4174/" target="_blank" rel="noopener"
-          >プレビューを開く</a
+      <aside aria-label="編集する項目">
+        <label for="dataset">編集するページ</label>
+        <select id="dataset"></select>
+        <div id="row-browser">
+          <label for="row-search">項目を検索</label>
+          <input id="row-search" type="search" />
+          <div id="row-list" aria-label="項目の一覧"></div>
+          <button type="button" id="add">項目を追加</button>
+        </div>
+        <a
+          id="preview"
+          href="http://127.0.0.1:4174/"
+          target="_blank"
+          rel="noopener"
+          >ローカルプレビュー</a
         >
       </aside>
       <section>
         <div class="section-heading">
           <div>
             <h1 id="title"></h1>
-            <p id="file"></p>
+            <p><span id="file"></span> <span id="save-state"></span></p>
           </div>
-          <button type="button" id="save">保存</button>
+          <div class="section-actions">
+            <button type="button" id="save" disabled>保存</button>
+            <button type="button" id="save-check" disabled>保存して検査</button>
+          </div>
         </div>
+        <p id="status" role="status"></p>
         <div id="editor"></div>
-        <pre id="status" aria-live="polite"></pre>
+        <details id="check-log" hidden>
+          <summary>検査ログ</summary>
+          <pre id="check-output"></pre>
+        </details>
       </section>
     </main>
     <script type="module" src="/editor.js"></script>

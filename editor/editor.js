@@ -1,22 +1,130 @@
 const labels = {
-  news: "News",
-  products: "Products",
+  news: "お知らせ",
+  products: "製品",
   site: "サイト基本情報",
-  history: "History",
-  members: "Members",
-  partners: "Cooperation",
-  contacts: "Contacts",
+  history: "沿革",
+  members: "メンバー",
+  partners: "協力団体",
+  contacts: "連絡先",
   terms: "利用規約",
   privacy: "プライバシーポリシー",
 };
 let state;
 let current = "news";
+let selected = 0;
+let busy = false;
+const saved = new Map();
 const dataset = document.querySelector("#dataset");
 const editor = document.querySelector("#editor");
 const status = document.querySelector("#status");
+const rowBrowser = document.querySelector("#row-browser");
+const rowSearch = document.querySelector("#row-search");
+const rowList = document.querySelector("#row-list");
+const saveButton = document.querySelector("#save");
+const saveCheckButton = document.querySelector("#save-check");
+const checkButton = document.querySelector("#check");
+const addButton = document.querySelector("#add");
+
+const fields = {
+  id: "識別子",
+  date: "日付",
+  tag: "タグ",
+  title: "タイトル",
+  body: "本文",
+  image: "画像パス",
+  links: "関連リンク",
+  attachments: "添付ファイル",
+  pinned: "固定表示",
+  reading: "読み",
+  name: "名前",
+  category: "カテゴリー",
+  type: "種類",
+  description: "説明",
+  color: "カードの色",
+  colored: "色付きカード",
+  textColor: "文字色",
+  role: "役割",
+  url: "URL",
+  label: "表示名",
+  key: "設定キー",
+  value: "設定値",
+};
+
+const hints = {
+  id: "半角英小文字・数字・ハイフン。詳細ページのURLに使います。",
+  links: "表示名|URL で入力します。複数ある場合は改行で区切ります。",
+  attachments:
+    "表示名|/files/ファイル名。アップロードすると自動で追加されます。",
+  image: "サイト内の画像パス。ファイルを選ぶと自動で入力されます。",
+};
+
+function snapshot(name) {
+  return JSON.stringify(
+    name in state.documents ? state.documents[name] : state.datasets[name],
+  );
+}
+
+function isDirty(name = current) {
+  return saved.has(name) && saved.get(name) !== snapshot(name);
+}
+
+function syncButtons() {
+  const dirty = state && isDirty();
+  document.querySelector("#save-state").textContent = dirty
+    ? "未保存"
+    : state
+      ? "保存済み"
+      : "";
+  saveButton.disabled = !dirty || busy;
+  saveCheckButton.disabled = !state || busy;
+  checkButton.disabled = !state || busy;
+  dataset.disabled = !state || busy;
+  rowBrowser.inert = busy;
+  editor.inert = busy;
+}
 
 function setStatus(message) {
   status.textContent = message;
+}
+
+function rowTitle(row, index) {
+  return (
+    row.title ||
+    row.name ||
+    row.label ||
+    row.key ||
+    row.id ||
+    `新しい項目 ${index + 1}`
+  );
+}
+
+function renderRowList() {
+  const rows = state.datasets[current];
+  rowList.replaceChildren();
+  const query = rowSearch.value.trim().toLocaleLowerCase();
+  rows.forEach((row, index) => {
+    const title = rowTitle(row, index);
+    if (!Object.values(row).join(" ").toLocaleLowerCase().includes(query))
+      return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "row-picker";
+    button.textContent = title;
+    button.setAttribute("aria-current", index === selected ? "true" : "false");
+    button.addEventListener("click", () => {
+      selected = index;
+      render();
+      editor.querySelector("h2")?.focus();
+    });
+    rowList.append(button);
+  });
+  if (!rowList.childElementCount) {
+    const message = document.createElement("p");
+    message.textContent = query
+      ? "該当する項目がありません。"
+      : "項目はまだありません。";
+    rowList.append(message);
+  }
 }
 async function request(path, options) {
   const requestOptions = { ...(options || {}) };
@@ -35,7 +143,7 @@ function fieldControl(row, field, index) {
   const wrapper = document.createElement("div");
   wrapper.className = `field ${["body", "description", "value", "links", "attachments"].includes(field) ? "wide" : ""}`;
   const label = document.createElement("label");
-  label.textContent = field === "pinned" ? "固定表示" : field;
+  label.textContent = fields[field] || field;
   label.htmlFor = `${field}-${index}`;
   wrapper.append(label);
   const options = state.options[field];
@@ -50,131 +158,242 @@ function fieldControl(row, field, index) {
     control = document.createElement("textarea");
   else {
     control = document.createElement("input");
-    control.type = field === "date" ? "text" : "text";
+    control.type = "text";
   }
   control.id = `${field}-${index}`;
   control.value = row[field] || "";
-  control.addEventListener("input", () => (row[field] = control.value));
+  control.addEventListener("input", () => {
+    row[field] = control.value;
+    syncButtons();
+    renderRowList();
+    const heading = editor.querySelector("h2");
+    heading.textContent = rowTitle(row, index);
+    updatePreview();
+  });
   wrapper.append(control);
+  if (hints[field]) {
+    const hint = document.createElement("small");
+    hint.id = `${control.id}-hint`;
+    hint.textContent = hints[field];
+    control.setAttribute("aria-describedby", hint.id);
+    wrapper.append(hint);
+  }
   if (field === "image" || (current === "news" && field === "attachments")) {
     const upload = document.createElement("input");
     upload.type = "file";
-    if (field === "image") upload.accept = "image/*";
-    upload.addEventListener("change", async () => {
-      if (!upload.files[0]) return;
-      const form = new FormData();
-      form.set("kind", field === "image" ? "image" : "attachment");
-      form.set("file", upload.files[0]);
-      setStatus("アップロード中…");
-      try {
-        const result = await request("/api/upload", {
-          method: "POST",
-          body: form,
-        });
-        row[field] =
-          field === "image"
-            ? result.path
-            : [row[field], `${result.name}|${result.path}`]
-                .filter(Boolean)
-                .join(";;");
-        control.value = row[field];
-        setStatus(
-          `${result.path}へ追加しました。保存するとCSVへ反映されます。`,
-        );
-      } catch (error) {
-        setStatus(error.message);
-      }
-    });
+    upload.setAttribute(
+      "aria-label",
+      field === "image" ? "画像をアップロード" : "添付ファイルをアップロード",
+    );
+    if (field === "image") upload.accept = ".png,.jpg,.jpeg,.webp,.gif";
+    upload.addEventListener("change", () =>
+      runAction(async () => {
+        if (!upload.files[0]) return;
+        const form = new FormData();
+        form.set("kind", field === "image" ? "image" : "attachment");
+        form.set("file", upload.files[0]);
+        setStatus("アップロード中…");
+        try {
+          const result = await request("/api/upload", {
+            method: "POST",
+            body: form,
+          });
+          row[field] =
+            field === "image"
+              ? result.path
+              : [row[field], `${result.name}|${result.path}`]
+                  .filter(Boolean)
+                  .join(";;");
+          control.value = row[field];
+          syncButtons();
+          setStatus(
+            `${result.path}へ追加しました。保存するとCSVへ反映されます。`,
+          );
+        } catch (error) {
+          setStatus(error.message);
+        } finally {
+          upload.value = "";
+        }
+      }),
+    );
     wrapper.append(upload);
   }
   return wrapper;
 }
+
+function updatePreview() {
+  const targets = {
+    news: "news/",
+    products: "products/",
+    history: "about/",
+    members: "members/",
+    partners: "cooperation/",
+    contacts: "contact/",
+    terms: "terms/",
+    privacy: "privacy/",
+  };
+  const row = state.datasets[current]?.[selected];
+  const path =
+    current === "news" && /^[a-z0-9-]+$/.test(row?.id || "")
+      ? `news/${row.id}/`
+      : targets[current] || "";
+  document.querySelector("#preview").href = `http://127.0.0.1:4174/${path}`;
+}
+
 function render() {
   document.querySelector("#title").textContent = labels[current];
   document.querySelector("#file").textContent =
-    current in state.documents
-      ? `data/${current}.md`
-      : `data/${current === "news" ? "news" : current}.csv`;
+    current in state.documents ? `data/${current}.md` : `data/${current}.csv`;
   editor.replaceChildren();
-  const add = document.querySelector("#add");
+  updatePreview();
+  syncButtons();
   if (current in state.documents) {
-    add.hidden = true;
+    rowBrowser.hidden = true;
     const textarea = document.createElement("textarea");
     textarea.className = "document";
+    textarea.setAttribute("aria-label", `${labels[current]}の本文`);
     textarea.value = state.documents[current];
-    textarea.addEventListener(
-      "input",
-      () => (state.documents[current] = textarea.value),
-    );
+    textarea.addEventListener("input", () => {
+      state.documents[current] = textarea.value;
+      syncButtons();
+    });
     editor.append(textarea);
     return;
   }
-  add.hidden = false;
-  const file = current === "news" ? "news.csv" : `${current}.csv`;
-  const headers = state.schemas[file];
-  state.datasets[current].forEach((row, index) => {
-    const card = document.createElement("article");
-    card.className = "row";
-    headers.forEach((field) => card.append(fieldControl(row, field, index)));
-    const actions = document.createElement("div");
-    actions.className = "row-actions";
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.textContent = "削除";
-    remove.addEventListener("click", () => {
-      state.datasets[current].splice(index, 1);
-      render();
-    });
-    actions.append(remove);
-    card.append(actions);
-    editor.append(card);
+  rowBrowser.hidden = false;
+  renderRowList();
+  const row = state.datasets[current][selected];
+  if (!row) {
+    const empty = document.createElement("p");
+    empty.textContent = "「項目を追加」から編集を始められます。";
+    editor.append(empty);
+    return;
+  }
+  const card = document.createElement("article");
+  card.className = "row";
+  const title = document.createElement("h2");
+  title.tabIndex = -1;
+  title.textContent = rowTitle(row, selected);
+  card.append(title);
+  state.schemas[`${current}.csv`].forEach((field) =>
+    card.append(fieldControl(row, field, selected)),
+  );
+  const actions = document.createElement("div");
+  actions.className = "row-actions";
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.textContent = "この項目を削除";
+  remove.addEventListener("click", () => {
+    if (
+      !confirm(
+        `「${rowTitle(row, selected)}」を削除しますか？ 保存するまでファイルには反映されません。`,
+      )
+    )
+      return;
+    state.datasets[current].splice(selected, 1);
+    selected = Math.max(0, selected - 1);
+    render();
+    (editor.querySelector("h2") || addButton).focus();
   });
+  actions.append(remove);
+  card.append(actions);
+  editor.append(card);
 }
 async function load() {
   state = await request("/api/state");
   for (const name of [
     ...Object.keys(state.datasets),
     ...Object.keys(state.documents),
-  ])
+  ]) {
     dataset.add(new Option(labels[name], name));
+    saved.set(name, snapshot(name));
+  }
   dataset.value = current;
   render();
 }
 dataset.addEventListener("change", () => {
   current = dataset.value;
+  selected = 0;
+  rowSearch.value = "";
+  setStatus("");
   render();
 });
-document.querySelector("#add").addEventListener("click", () => {
-  const file = current === "news" ? "news.csv" : `${current}.csv`;
+rowSearch.addEventListener("input", renderRowList);
+addButton.addEventListener("click", () => {
+  const file = `${current}.csv`;
   state.datasets[current].push(
     Object.fromEntries(state.schemas[file].map((field) => [field, ""])),
   );
+  selected = state.datasets[current].length - 1;
+  rowSearch.value = "";
   render();
+  editor.querySelector("input, textarea, select")?.focus();
 });
-document.querySelector("#save").addEventListener("click", async () => {
+async function saveCurrent() {
+  if (!isDirty()) return;
   setStatus("保存中…");
+  const body =
+    current in state.documents
+      ? { kind: "document", name: current, content: state.documents[current] }
+      : { kind: "dataset", name: current, rows: state.datasets[current] };
+  const result = await request("/api/save", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  saved.set(current, snapshot(current));
+  setStatus(`${result.file}を保存しました。`);
+}
+
+async function runAction(action) {
+  if (!state || busy) return;
+  busy = true;
+  syncButtons();
   try {
-    const body =
-      current in state.documents
-        ? { kind: "document", name: current, content: state.documents[current] }
-        : { kind: "dataset", name: current, rows: state.datasets[current] };
-    const result = await request("/api/save", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    setStatus(`${result.file}を保存しました。`);
+    await action();
   } catch (error) {
     setStatus(error.message);
+  } finally {
+    busy = false;
+    syncButtons();
   }
-});
-document.querySelector("#check").addEventListener("click", async () => {
+}
+
+async function checkSaved() {
+  const log = document.querySelector("#check-log");
+  const output = document.querySelector("#check-output");
+  log.hidden = true;
   setStatus("整形・ページ生成・検査を実行中…");
   try {
     const result = await request("/api/check", { method: "POST" });
-    setStatus(result.output);
+    output.textContent = result.output;
+    setStatus("検査に通りました。ローカルプレビューで確認できます。");
   } catch (error) {
-    setStatus(error.message);
+    output.textContent = error.message;
+    log.open = true;
+    setStatus("検査で問題が見つかりました。検査ログを確認してください。");
   }
+  log.hidden = false;
+}
+
+saveButton.addEventListener("click", () => runAction(saveCurrent));
+saveCheckButton.addEventListener("click", () =>
+  runAction(async () => {
+    await saveCurrent();
+    await checkSaved();
+  }),
+);
+checkButton.addEventListener("click", () => runAction(checkSaved));
+window.addEventListener("beforeunload", (event) => {
+  if (![...saved.keys()].some((name) => isDirty(name))) return;
+  event.preventDefault();
+  event.returnValue = "";
 });
+document.addEventListener("keydown", (event) => {
+  if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "s")
+    return;
+  event.preventDefault();
+  runAction(saveCurrent);
+});
+syncButtons();
 load().catch((error) => setStatus(error.message));
