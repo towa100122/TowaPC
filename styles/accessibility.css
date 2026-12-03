@@ -566,9 +566,20 @@
 
 :root
   :is(dialog[open], [role="dialog"][aria-modal], .accessibility-keyboard)
-  :is(button, .dialog-link, .project-dialog-move) {
-  border-radius: var(--popup-radius, 8px);
+  :is(button, .dialog-link, .project-dialog-move):not(
+    :where(.popup-close, .shred-page-snapshot *)
+  ) {
+  border-radius: clamp(4px, calc(var(--popup-radius, 12px) / 2), 12px);
   box-shadow: var(--control-drop-shadow);
+}
+
+:root :is(dialog[open], [role="dialog"][aria-modal]) .popup-close {
+  border-radius: clamp(
+    4px,
+    calc(var(--popup-radius, 12px) - var(--popup-close-offset, 8px)),
+    14px
+  );
+  box-shadow: var(--popup-inset-shadow);
 }
 
 @media (forced-colors: active) {

@@ -13,9 +13,6 @@
   .settings-heading {
     align-items: flex-start;
   }
-  .preview-button {
-    padding: 8px 10px;
-  }
   .range-grid {
     grid-template-columns: 1fr;
   }

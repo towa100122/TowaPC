@@ -67,7 +67,7 @@ function openDialog(item, trigger, kind) {
   backdrop.className = "member-dialog-backdrop";
   backdrop.innerHTML =
     localizeMarkup(`<section class="member-dialog ${kind}-dialog" role="dialog" aria-modal="true" aria-labelledby="member-dialog-title"${item.language === "ja" ? ' lang="ja"' : ""}>
-    <button class="member-dialog-close" type="button" aria-label="閉じる" data-member-dialog-close>${icon("close")}</button>
+    <button class="member-dialog-close popup-close" type="button" aria-label="閉じる" data-member-dialog-close>${icon("close")}</button>
     ${imageSource ? `<img src="${escapeHtml(imageSource)}" alt="${escapeHtml(item.name)}" class="member-dialog-image">` : ""}
     <div class="member-dialog-copy">
       <div class="directory-heading">

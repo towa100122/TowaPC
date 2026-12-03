@@ -127,7 +127,7 @@ export function setupAccessibilityMenu() {
   dialog.innerHTML = localizeMarkup(`
     <div class="accessibility-heading">
       <h2 id="accessibility-title">アクセシビリティ</h2>
-      <form method="dialog"><button aria-label="閉じる" autofocus>${icon("close")}</button></form>
+      <form method="dialog"><button class="popup-close" aria-label="閉じる" autofocus>${icon("close")}</button></form>
     </div>
     <div class="accessibility-body">
     <fieldset>

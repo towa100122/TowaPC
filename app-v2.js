@@ -341,7 +341,7 @@ function openFullMenu(nav) {
     fullMenu.id = "mobile-page-menu";
     fullMenu.setAttribute("aria-label", translate("メインナビゲーション"));
     fullMenu.innerHTML = `<div class="mobile-page-menu-inner">
-      <div class="mobile-page-menu-top"><strong>TowaPC</strong><button type="button" autofocus aria-label="${translate("メニューを閉じる")}">${icon("close")}</button></div>
+      <div class="mobile-page-menu-top"><strong>TowaPC</strong><button class="popup-close" type="button" autofocus aria-label="${translate("メニューを閉じる")}">${icon("close")}</button></div>
       <nav></nav>
     </div>`;
     fullMenu

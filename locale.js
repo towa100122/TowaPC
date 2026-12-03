@@ -25,7 +25,6 @@ const english = {
   カードが現れる動きを調整: "Adjust how cards appear",
   再生: "Play",
   プリセット: "Presets",
-  設定した動きをここで確認: "Preview the current animation",
   アニメーション速度: "Animation speed",
   カード間隔: "Delay between cards",
   移動量: "Travel distance",

@@ -120,6 +120,7 @@ body.dialog-open {
 
 :is(.member-dialog, .project-dialog) {
   --popup-radius: 22px;
+  --popup-close-offset: 14px;
   border-radius: var(--popup-radius);
 }
 
@@ -137,11 +138,11 @@ body.dialog-open {
 
 .member-dialog-close {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  inset-block-start: var(--popup-close-offset);
+  inset-inline-end: var(--popup-close-offset);
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   place-items: center;
   border: 0;
@@ -232,11 +233,11 @@ body.dialog-open {
 .project-dialog-close {
   position: absolute;
   z-index: 1;
-  top: 14px;
-  right: 14px;
+  inset-block-start: var(--popup-close-offset);
+  inset-inline-end: var(--popup-close-offset);
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   place-items: center;
   border: 0;
@@ -723,7 +724,6 @@ body.dialog-open {
 .project-dialog-move,
 .dialog-link,
 .cta,
-.preview-button,
 .settings-reset button,
 .theme-import-button {
   min-height: 44px;
@@ -989,10 +989,13 @@ body.dialog-open {
 }
 
 .project-dialog:has(> .project-dialog-image) .project-dialog-close {
-  background: rgba(255, 255, 255, 0.86);
+  background: #f2f4ef;
   color: #171a16;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+}
+
+.member-dialog:not(:has(> .member-dialog-image)),
+.project-dialog:not(:has(> .project-dialog-image)) .project-dialog-copy {
+  padding-top: calc(var(--popup-close-offset) + 44px);
 }
 
 .member-dialog-image {
@@ -1083,7 +1086,6 @@ body.dialog-open {
 :root[data-theme="dark"] .project-dialog-move,
 :root[data-theme="dark"] .dialog-link,
 :root[data-theme="dark"] .cta,
-:root[data-theme="dark"] .preview-button,
 :root[data-theme="dark"] .settings-reset button,
 :root[data-theme="dark"] .theme-import-button {
   background: #eef1e8;

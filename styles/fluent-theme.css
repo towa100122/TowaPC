@@ -347,17 +347,13 @@
   color: var(--muted);
   opacity: 1;
 }
-:root[data-surface="fluent"]
-  :is(.preview-button, .back-top, .file-attachment, .theme-switch) {
+:root[data-surface="fluent"] :is(.back-top, .file-attachment, .theme-switch) {
   border: 1px solid var(--fluent-stroke);
   border-radius: 4px;
 }
-:root[data-surface="fluent"] :is(.cookie-actions button, .preview-button) {
+:root[data-surface="fluent"] :is(.cookie-actions button) {
   background: var(--fluent-card);
   color: var(--ink);
-}
-:root[data-surface="fluent"] .preview-button {
-  box-shadow: none;
 }
 :root[data-surface="fluent"]
   :is(.cookie-actions [data-cookie-accept], .back-top) {
@@ -388,18 +384,6 @@
   box-sizing: border-box;
   border: 3px solid var(--fluent-card);
   box-shadow: 0 0 0 1px var(--fluent-card-stroke);
-}
-:root[data-surface="fluent"] .motion-preview {
-  border-radius: 8px;
-  background: var(--fluent-subtle);
-  color: var(--ink);
-}
-:root[data-surface="fluent"] .motion-preview span {
-  background: var(--fluent-brand);
-  border-radius: 8px;
-}
-:root[data-surface="fluent"] .motion-preview small {
-  color: var(--muted);
 }
 
 :root[data-surface="fluent"] .setting-toggle i {

@@ -285,7 +285,7 @@ function home(language) {
     <h1>${escapeHtml(site.headline)}</h1>
   </section>
   <div class="wrap">
-    ${language === "en" ? '<p class="english-beta-notice"><mark><strong>English beta.</strong> Translations may be inaccurate, and some features may not work as expected.</mark></p>' : ""}
+    ${language === "en" ? '<p class="english-beta-notice"><mark><strong>English beta.</strong></mark> Translations may be inaccurate, and some features may not work as expected.</p>' : ""}
     <section class="intro floating">
       <h2>What’s TowaPC?</h2>
       <p>${escapeHtml(site.description)}</p>

@@ -333,12 +333,8 @@ function motionSettings() {
   return `<section class="settings-card floating settings-motion">
     <div class="settings-heading">
       <div><h2>Motion</h2><p>カードが現れる動きを調整</p></div>
-      <button class="preview-button" type="button" data-play-preview>${icon("sparkle")}再生</button>
     </div>
     ${settingChoices("motion", "プリセット", options)}
-    <div class="motion-preview" data-motion-preview>
-      <span></span><strong>Preview card</strong><small>設定した動きをここで確認</small>
-    </div>
     <div class="range-grid">
       ${settingRange("duration", "アニメーション速度", 200, 1200, 20, "ms")}
       ${settingRange("stagger", "カード間隔", 0, 120, 2, "ms")}
@@ -679,14 +675,6 @@ function syncControls() {
   syncThemeControls();
 }
 
-function playPreview(selector, className) {
-  const target = document.querySelector(selector);
-  if (!target) return;
-  target.classList.remove(className);
-  void target.offsetWidth;
-  target.classList.add(className);
-}
-
 function updateSetting(key, value) {
   appearanceSettings[key] = value;
   saveSettings();
@@ -771,10 +759,7 @@ export function setupAppearanceControls() {
       saveSettings();
       applyAppearance();
       syncControls();
-      if (setting === "motion") {
-        syncRangeOutputs();
-        playPreview("[data-motion-preview]", "preview-play");
-      }
+      if (setting === "motion") syncRangeOutputs();
     });
   });
 
@@ -807,11 +792,6 @@ export function setupAppearanceControls() {
     });
   });
 
-  document
-    .querySelector("[data-play-preview]")
-    ?.addEventListener("click", () =>
-      playPreview("[data-motion-preview]", "preview-play"),
-    );
   document
     .querySelector("[data-custom-color]")
     ?.addEventListener("input", (event) => {
