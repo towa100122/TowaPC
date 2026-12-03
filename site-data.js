@@ -1,5 +1,6 @@
 import { parseCsv } from "./csv.js";
 import { dataFiles, directSiteKeys } from "./site-schema.js";
+import { sitePath } from "./locale.js";
 
 export const site = {
   logo: "/assets/TowaPC.svg",
@@ -56,18 +57,19 @@ export const safeContactUrl = (value) => {
 
 export const safeImageSource = (value) => {
   const source = String(value || "").trim();
-  if (source.startsWith("/") && !source.startsWith("//")) return source;
+  if (source.startsWith("/") && !source.startsWith("//"))
+    return sitePath(source);
   return safeHttpUrl(source);
 };
 
 async function fetchCsv(path) {
-  const response = await fetch(path);
+  const response = await fetch(sitePath(path));
   if (!response.ok) throw new Error(`${path}: ${response.status}`);
   return parseCsv(await response.text()).rows;
 }
 
 async function fetchText(path) {
-  const response = await fetch(path);
+  const response = await fetch(sitePath(path));
   if (!response.ok) throw new Error(`${path}: ${response.status}`);
   return response.text();
 }

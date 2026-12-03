@@ -26,7 +26,7 @@ import {
 } from "./project-dialog.js";
 import { loadSiteData, site } from "./site-data.js";
 import { newsTagLabels, productTypeLabels } from "./site-schema.js";
-import { localizeHref, localizeMarkup, translate } from "./locale.js";
+import { localizeHref, localizeMarkup, siteBase, translate } from "./locale.js";
 import { icon } from "./ui.js";
 
 const headerRoutes = [
@@ -59,6 +59,9 @@ function headerNavigation() {
 }
 
 function currentLocation(pathname = location.pathname) {
+  const base = siteBase();
+  if (base && pathname.startsWith(base + "/"))
+    pathname = pathname.slice(base.length);
   const parts = pathname
     .replace(/^\/en(?=\/|$)/, "")
     .split("/")

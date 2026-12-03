@@ -138,7 +138,13 @@ git diff --check
 
 同時にCSSとJavaScriptの内容からキャッシュ用の版を自動生成し、Import Mapを含むURLへ反映します。更新時にURLの番号を手作業で変更する必要はありません。
 
-## 公開
+## Labで確認する
+
+変更は `lab` ブランチへ push すると、`https://towapc.com/lab/` に公開されます。Deploy Lab は公開ブランチの `lab/` だけを更新します。LabではGoogle Analyticsを読み込まず、ブラウザーに保存する外観・一覧・Cookie設定も本番と分けます。
+
+ローカルで `bun run editor` を起動すると、ページを選び、一覧を検索して1件ずつ編集できます。「保存して検査」で現在のデータを保存してから表示用HTMLを生成します。結果は「ローカルプレビュー」で確認できます。
+
+## 本番公開
 
 ```powershell
 git status --short

@@ -1,5 +1,6 @@
 const english = {
   標準: "Default",
+  デフォルト: "Default",
   藤: "Lavender",
   若葉: "Mint",
   夕焼け: "Peach",
@@ -275,18 +276,36 @@ export function translate(text, language = currentLanguage()) {
 const localPath =
   /^(?:\/(?:about|appearance|contact|cooperation|join|members|products|news|privacy|terms|sitetree)(?=\/|[?#]|$)|\/404\.html$|\/$)/;
 
+export function siteBase() {
+  return globalThis.document?.documentElement.dataset.siteBase === "/lab"
+    ? "/lab"
+    : "";
+}
+
+export function sitePath(value) {
+  const base = siteBase();
+  if (!base) return value;
+  const path = value.replace(/^https:\/\/towapc\.com(?=\/)/, "");
+  if (
+    localPath.test(path) ||
+    /^\/(?:en|assets|files|styles|data)(?:\/|$)/.test(path)
+  )
+    return base + path;
+  return value;
+}
+
 export function localizeHref(value, language = currentLanguage()) {
-  if (language !== "en") return value;
+  if (language !== "en") return sitePath(value);
   const path = value.replace(/^https:\/\/towapc\.com(?=\/)/, "");
   if (path.endsWith("?lang=ja") && localPath.test(path))
-    return path.slice(0, -8);
-  if (path.startsWith("/en/")) return path;
-  return localPath.test(path) ? "/en" + path : value;
+    return sitePath(path.slice(0, -8));
+  if (path.startsWith("/en/")) return sitePath(path);
+  return sitePath(localPath.test(path) ? "/en" + path : value);
 }
 
 // Localize the UI fragments produced by the shared static and browser renderers.
 export function localizeMarkup(html, language = currentLanguage()) {
-  if (language !== "en") return html;
+  if (language !== "en" && !siteBase()) return html;
   const escape = (value) =>
     value
       .replaceAll("&", "&amp;")
@@ -298,14 +317,16 @@ export function localizeMarkup(html, language = currentLanguage()) {
       (text) => translate(text, language),
     )
     .replace(
-      /(<script\b[\s\S]*?<\/script>|<link\b[^>]*>)|\b(href|aria-label|title|placeholder|alt)="([^"]*)"|>([^<]+)(?=<)/g,
+      /(<script\b[\s\S]*?<\/script>|<link\b[^>]*>)|\b(href|src|aria-label|title|placeholder|alt)="([^"]*)"|>([^<]+)(?=<)/g,
       (whole, script, attr, value, text) => {
         if (script) return script;
         if (attr === "href") return `href="${localizeHref(value, language)}"`;
+        if (attr === "src") return `src="${sitePath(value)}"`;
         if (attr) {
-          const label = value.endsWith("の詳細を表示")
-            ? "View details for " + value.slice(0, -"の詳細を表示".length)
-            : translate(value, language);
+          const label =
+            language === "en" && value.endsWith("の詳細を表示")
+              ? "View details for " + value.slice(0, -"の詳細を表示".length)
+              : translate(value, language);
           return `${attr}="${label === value ? value : escape(label)}"`;
         }
         return (
