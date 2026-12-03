@@ -15,6 +15,40 @@ export function setupShredEgg() {
   });
 }
 
+function pullPageIntoPaper(paper) {
+  const sheet = paper.getBoundingClientRect();
+  const { clientWidth, clientHeight } = document.documentElement;
+  const scaleX = sheet.width / clientWidth;
+  const scaleY = sheet.height / clientHeight;
+
+  return [
+    ...document.querySelectorAll(
+      "body > :is(.header, main, footer, .back-top, .accessibility-launcher)",
+    ),
+  ].map((element) => {
+    const { left, top } = element.getBoundingClientRect();
+    // Map every element to the same scaled copy of the viewport.
+    const x = sheet.left + left * (scaleX - 1);
+    const y = sheet.top + top * (scaleY - 1);
+    return element.animate(
+      [
+        { offset: 0, transform: "none", opacity: 1 },
+        { offset: 0.88, opacity: 1 },
+        {
+          offset: 1,
+          transform: `translate(${x}px, ${y}px) scale(${scaleX}, ${scaleY})`,
+          opacity: 0,
+        },
+      ],
+      {
+        duration: 680,
+        easing: "cubic-bezier(.68,.06,.35,1)",
+        fill: "forwards",
+      },
+    );
+  });
+}
+
 function shredPage(trigger) {
   if (document.querySelector(".page-shredder")) return;
   const dialog = document.createElement("dialog");
@@ -43,12 +77,16 @@ function shredPage(trigger) {
       <form method="dialog"><button type="submit" autofocus>404に戻る</button></form>
     </div>`;
 
+  let intake = [];
+
   function finish() {
     dialog.dataset.cut = "done";
     dialog.querySelector("[role=status]").textContent = "裁断完了";
   }
 
   dialog.addEventListener("close", () => {
+    intake.forEach((animation) => animation.cancel());
+    document.body.classList.remove("shredding-page");
     dialog.remove();
     trigger.focus({ preventScroll: true });
   });
@@ -59,14 +97,25 @@ function shredPage(trigger) {
     .querySelector(".shred-strips > :last-child")
     .addEventListener("animationend", finish, { once: true });
   document.body.append(dialog);
-  if (
+  const reduced =
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
     document.documentElement.matches(
       '[data-reduce-motion], [data-a11y-motion], [data-motion="none"]',
-    )
-  ) {
+    );
+  if (reduced) {
     dialog.dataset.static = "";
     finish();
+  } else {
+    dialog.dataset.feedingPage = "";
   }
   dialog.showModal();
+  if (!reduced) {
+    document.body.classList.add("shredding-page");
+    intake = pullPageIntoPaper(dialog.querySelector(".shred-paper"));
+    Promise.allSettled(intake.map((animation) => animation.finished)).then(
+      () => {
+        if (dialog.open) delete dialog.dataset.feedingPage;
+      },
+    );
+  }
 }
