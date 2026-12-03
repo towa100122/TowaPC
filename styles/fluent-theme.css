@@ -88,9 +88,36 @@
   border-radius: 4px;
 }
 :root[data-surface="fluent"] .header nav > a > .icon {
-  display: block;
-  width: 18px;
-  height: 18px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 6px;
+  background: color-mix(
+    in srgb,
+    var(--fluent-nav-icon) 14%,
+    var(--fluent-card)
+  );
+  color: color-mix(in srgb, var(--fluent-nav-icon) 74%, var(--ink));
+}
+:root[data-surface="fluent"] .header nav > a > .icon svg {
+  width: 17px;
+  height: 17px;
+}
+:root[data-surface="fluent"] .header nav > [data-route=""] {
+  --fluent-nav-icon: #bd4d09;
+}
+:root[data-surface="fluent"] .header nav > [data-route="products"] {
+  --fluent-nav-icon: #1870c5;
+}
+:root[data-surface="fluent"] .header nav > [data-route="news"] {
+  --fluent-nav-icon: #a33d80;
+}
+:root[data-surface="fluent"] .header nav > [data-route="about"] {
+  --fluent-nav-icon: #087863;
+}
+:root[data-surface="fluent"] .header nav > [data-route="contact"] {
+  --fluent-nav-icon: #6651c0;
 }
 :root[data-surface="fluent"] .header nav > a:hover {
   background: color-mix(in srgb, var(--fluent-hover) 65%, transparent);
