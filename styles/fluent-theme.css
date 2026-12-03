@@ -104,6 +104,9 @@
   :is(.article-sidebar, .member-dialog, .project-dialog) {
   border-radius: 8px;
 }
+:root[data-surface="fluent"] main .floating:not(.join-box) {
+  border: 1px solid var(--fluent-stroke);
+}
 :root[data-surface="fluent"] :is(.member-dialog, .project-dialog) {
   box-shadow: var(--fluent-dialog-shadow);
 }

@@ -306,7 +306,11 @@ function themeSettings() {
   const surfaces = [
     ["standard", "標準", "TowaPCの基本"],
     ["material", "Material 3 Expressive", "色の階層と、選択に応じて変わる形"],
-    ["fluent", "Fluent Design", "青いアクセントと控えめな影"],
+    [
+      "fluent",
+      "Fluent Design",
+      "細い枠線と控えめな影。差し色はカラーテーマに連動",
+    ],
     ["paper", "Paper", "影を抑えた紙面"],
     ["shadowless", "Shadowless", "影と飾り枠なし"],
     ["monochrome", "Monochrome", "線と白黒、影なし"],

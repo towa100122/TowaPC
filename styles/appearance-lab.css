@@ -620,7 +620,7 @@
     appearance: auto;
   }
 }
-:root:is([data-surface="material"], [data-surface="fluent"])
+:root[data-surface="material"]
   :is(
     main .floating,
     .header,
