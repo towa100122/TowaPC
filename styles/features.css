@@ -918,7 +918,7 @@ body.dialog-open {
 
 :root .section.join-section > .join-box.floating {
   background: #fff;
-  color: #171a16;
+  color: #171717;
 }
 
 :root .section.join-section > .join-box.floating :is(h2, p) {
@@ -942,10 +942,19 @@ body.dialog-open {
 }
 
 :root .section.join-section .join-box > a.cta {
+  width: min(100%, 420px);
   min-height: 56px;
   padding: 14px clamp(22px, 5vw, 38px);
+  justify-content: center;
   border-radius: 12px;
+  background: #ededed;
+  color: #171717;
+  box-shadow: inset 0 1px 5px rgb(0 0 0 / 18%);
   font-size: 16px;
+}
+
+:root .section.join-section .join-box > a.cta:hover {
+  background: #e2e2e2;
 }
 
 :root .section.join-section .join-box .join-pending {
