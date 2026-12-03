@@ -347,6 +347,58 @@
   color: var(--a11y-link) !important;
 }
 
+[data-a11y-contrast] .header .nav-selection {
+  background: var(--a11y-foreground);
+  box-shadow: none;
+}
+
+[data-a11y-contrast] .header nav > a[aria-current="page"] {
+  color: var(--a11y-background) !important;
+}
+
+@media (min-width: 721px) {
+  :root[data-a11y-contrast] .header nav > a[aria-current="page"]:hover {
+    background: transparent;
+  }
+}
+
+/* Material displays its indicator on the icon rather than behind the link. */
+[data-a11y-contrast][data-surface="material"]
+  .header
+  nav:not(.open)
+  > a[aria-current="page"] {
+  color: var(--a11y-foreground) !important;
+}
+
+[data-a11y-contrast][data-surface="material"]
+  .header
+  nav:not(.open)
+  > a[aria-current="page"]
+  > .icon {
+  background: var(--a11y-foreground);
+  color: var(--a11y-background);
+}
+
+@media (max-width: 720px) {
+  :root[data-a11y-contrast] .header nav > a[aria-current="page"] {
+    background: var(--a11y-foreground);
+  }
+
+  [data-a11y-contrast][data-surface="material"]
+    .header
+    nav:not(.open)
+    > a[aria-current="page"] {
+    background: transparent;
+  }
+}
+
+[data-a11y-contrast]
+  :is(main, footer, [role="dialog"])
+  :is(a.cta, a.soft-button, a.project-move, a.project-dialog-move):not(.badge) {
+  background: var(--a11y-foreground) !important;
+  color: var(--a11y-background) !important;
+}
+
 [data-a11y-contrast="light"] :is(.header, footer) .custom-logo,
 [data-a11y-contrast="dark"] :is(.header, footer) .custom-logo {
   filter: none;
