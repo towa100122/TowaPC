@@ -102,7 +102,8 @@ function labPage(html) {
     .replace(
       /location\.replace\("(https:\/\/towapc\.com\/[^"]+)"\)/g,
       (_, url) => `location.replace(${JSON.stringify(toLab(url))})`,
-    );
+    )
+    .replace(/[ \t]+$/gm, "");
 }
 
 const pages = await getPageFiles(root);
