@@ -276,7 +276,9 @@ function pageHero() {
 }
 
 function settingChoices(key, label, options, descriptionId) {
-  const preview = ["theme", "surface"].includes(key);
+  const preview = ["theme", "surface", "motion", "corners", "density"].includes(
+    key,
+  );
   const buttons = options
     .map(
       ([value, title]) =>

@@ -483,7 +483,9 @@
   background: var(--m3-surface-container-high);
   color: var(--m3-on-surface);
 }
-:root[data-theme="dark"][data-surface="material"] .join-box .cta {
+:root[data-theme="dark"][data-surface="material"]
+  .join-box
+  .cta:not(:disabled) {
   background: var(--m3-primary);
   color: var(--m3-on-primary);
   box-shadow: none;
@@ -539,6 +541,8 @@
   min-height: 48px;
   background: var(--m3-primary-container);
   color: var(--m3-on-primary-container);
+}
+:root[data-surface="material"] .preview-button {
   box-shadow: none;
 }
 :root[data-surface="material"] .cookie-actions [data-cookie-accept] {
