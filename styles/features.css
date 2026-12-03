@@ -397,7 +397,6 @@ body.dialog-open {
   .product-toolbar .filters,
   .news-toolbar .filters {
     min-width: 0;
-    padding-bottom: 0;
     flex: 1 1 0;
   }
 }

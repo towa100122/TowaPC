@@ -157,8 +157,11 @@
   }
   .product-toolbar .filters,
   .news-toolbar .filters {
-    flex-wrap: wrap;
-    padding-bottom: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-block: 6px;
+    padding-inline: 5px;
+    margin-inline-start: -5px;
     scrollbar-width: none;
   }
   .product-toolbar .filter,
