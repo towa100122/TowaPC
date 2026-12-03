@@ -340,6 +340,7 @@
 }
 
 .site-language {
+  --language-inset: inset 0 1px 5px rgb(0 0 0 / 16%);
   position: relative;
   flex: 0 0 auto;
   font-size: 14px;
@@ -356,6 +357,7 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--paper);
+  box-shadow: var(--language-inset);
   color: var(--ink);
   list-style: none;
   cursor: pointer;
@@ -393,8 +395,17 @@
   border-radius: 12px;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: var(--control-drop-shadow);
+  box-shadow: var(--language-inset);
   list-style: none;
+}
+
+:root[data-theme="dark"] .site-language {
+  --language-inset: inset 0 1px 5px rgb(0 0 0 / 46%);
+}
+
+:root:is([data-surface="shadowless"], [data-surface="monochrome"])
+  .site-language {
+  --language-inset: none;
 }
 
 .site-language-options a {
