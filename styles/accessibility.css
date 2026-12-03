@@ -45,7 +45,7 @@
 }
 
 .accessibility-panel {
-  --accessibility-radius: 18px;
+  --popup-radius: 18px;
   --accessibility-surface: var(--paper);
   --accessibility-control: color-mix(
     in srgb,
@@ -63,7 +63,7 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--accessibility-border);
-  border-radius: var(--accessibility-radius);
+  border-radius: var(--popup-radius);
   background: var(--accessibility-surface);
   color: var(--ink);
   font-size: 16px;
@@ -86,13 +86,13 @@
 }
 
 :root[data-surface="material"] .accessibility-panel {
-  --accessibility-radius: 28px;
+  --popup-radius: 28px;
   --accessibility-surface: var(--m3-surface-container-high);
   border: 0;
 }
 
 :root[data-surface="fluent"] .accessibility-panel {
-  --accessibility-radius: 8px;
+  --popup-radius: 8px;
   --accessibility-surface: var(--fluent-card);
   box-shadow: var(--fluent-dialog-shadow);
 }
@@ -194,11 +194,6 @@
   color: var(--accessibility-surface);
 }
 
-.accessibility-panel .accessibility-heading button {
-  border-radius: var(--accessibility-radius);
-  box-shadow: var(--control-drop-shadow);
-}
-
 :root[data-theme="dark"] .accessibility-settings select {
   color-scheme: dark;
 }
@@ -280,6 +275,8 @@
 }
 
 .accessibility-keyboard {
+  --popup-radius: 12px;
+  border-radius: var(--popup-radius);
   bottom: max(8px, env(safe-area-inset-bottom));
   max-height: 42dvh;
   overflow: auto;
@@ -513,6 +510,18 @@
 }
 [data-a11y-saturation] :is(main, footer, .header .brand) {
   filter: saturate(var(--a11y-saturation));
+}
+
+:root
+  :is(
+    dialog[open],
+    [role="dialog"][aria-modal],
+    .cookie-consent[role="dialog"],
+    .accessibility-keyboard
+  )
+  :is(button, .dialog-link, .project-dialog-move) {
+  border-radius: var(--popup-radius, 8px);
+  box-shadow: var(--control-drop-shadow);
 }
 
 @media (forced-colors: active) {

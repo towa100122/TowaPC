@@ -118,6 +118,11 @@ body.dialog-open {
   -webkit-backdrop-filter: blur(14px) brightness(0.65);
 }
 
+:is(.member-dialog, .project-dialog) {
+  --popup-radius: 22px;
+  border-radius: var(--popup-radius);
+}
+
 .member-dialog {
   position: relative;
   width: min(520px, 100%);
@@ -125,7 +130,6 @@ body.dialog-open {
   padding: 34px;
   overflow: auto;
   border: 0;
-  border-radius: 22px;
   background: #fff;
   color: var(--ink);
   box-shadow: none;
@@ -141,7 +145,6 @@ body.dialog-open {
   padding: 0;
   place-items: center;
   border: 0;
-  border-radius: inherit;
   background: #eceee8;
 }
 
@@ -222,7 +225,6 @@ body.dialog-open {
   max-height: min(760px, calc(100vh - 56px));
   overflow: auto;
   border: 0;
-  border-radius: 22px;
   background: #fff;
   box-shadow: none;
 }
@@ -238,7 +240,6 @@ body.dialog-open {
   padding: 0;
   place-items: center;
   border: 0;
-  border-radius: inherit;
   background: #eceee8;
 }
 
@@ -985,11 +986,6 @@ body.dialog-open {
 .member-dialog,
 .project-dialog {
   animation: dialog-card-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.member-dialog-close,
-.project-dialog-close {
-  box-shadow: var(--control-drop-shadow);
 }
 
 .project-dialog:has(> .project-dialog-image) .project-dialog-close {

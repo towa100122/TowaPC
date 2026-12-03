@@ -192,8 +192,7 @@
   background: #f0f0f0;
 }
 :root[data-surface="fluent"][data-corners="soft"] main .floating,
-:root[data-surface="fluent"]
-  :is(.article-sidebar, .member-dialog, .project-dialog) {
+:root[data-surface="fluent"] .article-sidebar {
   border-radius: 8px;
 }
 :root[data-surface="fluent"]
@@ -209,6 +208,7 @@
   --fluent-card-stroke: #e3e3e3;
 }
 :root[data-surface="fluent"] :is(.member-dialog, .project-dialog) {
+  --popup-radius: 8px;
   box-shadow: var(--fluent-dialog-shadow);
 }
 :root[data-surface="fluent"]

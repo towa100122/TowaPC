@@ -105,6 +105,7 @@
 - Emailは`mailto:`リンクに加え、矢印の左に44pxの小さなoutlineコピーアイコンを置く。成功・失敗フィードバックを維持し、横長のコピーボタンへ戻さない。
 - MembersとCooperationはリスト表示に固定し、役職・肩書きは名前の横に白枠と白文字で表示する。詳細はPCで右端の縦中央、スマートフォンで右下に置く。
 - MembersとCooperationの詳細ポップアップは、画像に合わせて名前、肩書き、本文を中央揃えにする。「Webサイト」などのリンクボタンは右寄せにする。
+- サイト内のポップアップでは、閉じるボタンと操作ボタンの角丸をパネルの `--popup-radius` に揃える。影は `--control-drop-shadow` を使い、ShadowlessとMonochromeの影なし表示を優先する。
 - Contactカードの補足表示:
   - YouTube: `@TowaPC`
   - X: `@TowaPC_Official`

@@ -592,8 +592,8 @@
 }
 
 :root[data-surface="material"] :is(.member-dialog, .project-dialog) {
+  --popup-radius: 28px;
   border: 0;
-  border-radius: 28px;
   background: var(--m3-surface-container-high);
   color: var(--m3-on-surface);
 }

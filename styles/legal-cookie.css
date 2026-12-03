@@ -101,6 +101,7 @@
   grid-column: 1 / -1;
 }
 .cookie-consent {
+  --popup-radius: 0px;
   position: fixed;
   z-index: 85;
   right: 0;
@@ -114,7 +115,7 @@
   justify-content: space-between;
   gap: 24px;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--popup-radius);
   background: color-mix(in srgb, var(--accent-soft) 92%, transparent);
   color: var(--ink);
   box-shadow: 0 -12px 34px #2a30252e;
