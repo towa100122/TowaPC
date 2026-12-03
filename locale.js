@@ -155,6 +155,7 @@ const english = {
   "その後、　サポートカテゴリー＞メンバーになる　チャンネルに進んで、チケットを作成してください。":
     "Then open the Become a Member channel under Support and create a ticket.",
   現在準備中です: "Coming soon",
+  参加はこちらから: "Join on Discord",
   "掲載する団体・個人を準備しています。": "Partner information is coming soon.",
   "メンバー情報を準備しています。": "Member information is coming soon.",
   "dataフォルダーのCSVから追加できます。":
