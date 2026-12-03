@@ -87,15 +87,6 @@
   border: 0;
   background: transparent;
 }
-.footer-legal [data-cookie-settings] {
-  min-height: 36px;
-  padding: 6px 11px;
-  border: 1px solid var(--line);
-  border-radius: var(--cookie-control-radius);
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: var(--control-drop-shadow);
-}
 .footer-settings {
   display: inline-flex;
   align-items: center;

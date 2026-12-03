@@ -319,7 +319,7 @@ function colorPicker() {
   return `<label class="color-picker${appearanceSettings.accent === "custom" ? " active" : ""}">
     <input type="color" value="${escapeHtml(appearanceSettings.customColor)}" data-custom-color aria-label="自由な差し色">
     <span aria-hidden="true" style="--picked-color:${escapeHtml(appearanceSettings.customColor)}"></span>
-    <div><strong>カラーパレット</strong><small>好きな色を選ぶ</small></div>
+    <strong>カラーパレット</strong>
   </label>`;
 }
 

@@ -22,7 +22,6 @@ const english = {
   サイトの見た目や動きを調整する: "Customize how the site looks and moves",
   自由な差し色: "Custom accent color",
   カラーパレット: "Color picker",
-  好きな色を選ぶ: "Choose a color",
   カードが現れる動きを調整: "Adjust how cards appear",
   再生: "Play",
   プリセット: "Presets",
