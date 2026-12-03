@@ -514,6 +514,7 @@ Bun.serve({
           await readFile(resolve(editorRoot, staticFiles[url.pathname])),
           {
             headers: {
+              "cache-control": "no-store",
               "content-type": url.pathname.endsWith(".js")
                 ? "text/javascript; charset=utf-8"
                 : url.pathname.endsWith(".css")

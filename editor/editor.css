@@ -58,14 +58,24 @@ main {
   width: min(1200px, 92%);
   margin: 30px auto;
 }
+main > *,
+#row-browser,
+#row-list,
+#editor,
+.field {
+  min-width: 0;
+}
+
 aside {
   position: sticky;
   top: 100px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   height: fit-content;
   gap: 12px;
 }
 aside select {
+  width: 100%;
   padding: 12px;
   border: 0;
   border-radius: 12px;
@@ -73,6 +83,7 @@ aside select {
 }
 #row-browser {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 #row-browser[hidden] {
@@ -86,6 +97,7 @@ aside select {
 }
 #row-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   max-height: min(35vh, 330px);
   gap: 3px;
   padding: 4px;
@@ -196,6 +208,7 @@ aside select {
 .field textarea,
 .field select {
   width: 100%;
+  min-width: 0;
   padding: 10px 12px;
   border: 1px solid #d8dad2;
   border-radius: 10px;
@@ -244,7 +257,11 @@ aside select {
 }
 @media (max-width: 720px) {
   main {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  header {
+    flex-wrap: wrap;
+    gap: 8px 16px;
   }
   aside {
     position: static;
