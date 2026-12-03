@@ -579,7 +579,20 @@
     calc(var(--popup-radius, 12px) - var(--popup-close-offset, 8px)),
     14px
   );
+  background: var(
+    --a11y-background,
+    var(--popup-close-surface, color-mix(in srgb, var(--paper) 90%, var(--ink)))
+  );
+  color: var(--a11y-foreground, var(--ink));
   box-shadow: var(--popup-inset-shadow);
+}
+
+:root[data-surface="material"] {
+  --popup-close-surface: var(--m3-surface-container-highest);
+}
+
+:root[data-surface="fluent"] {
+  --popup-close-surface: var(--fluent-hover);
 }
 
 @media (forced-colors: active) {

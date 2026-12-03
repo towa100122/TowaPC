@@ -146,7 +146,6 @@ body.dialog-open {
   padding: 0;
   place-items: center;
   border: 0;
-  background: #eceee8;
 }
 
 .member-dialog-image {
@@ -241,7 +240,6 @@ body.dialog-open {
   padding: 0;
   place-items: center;
   border: 0;
-  background: #eceee8;
 }
 
 .project-dialog-image {
@@ -589,16 +587,6 @@ body.dialog-open {
 
 :root[data-theme="dark"] .member-dialog-copy p {
   color: #bec3b9;
-}
-
-:root[data-theme="dark"] .member-dialog-close {
-  background: #3a3e36;
-  color: #fff;
-}
-
-:root[data-theme="dark"] .project-dialog-close {
-  background: #3a3e36;
-  color: #fff;
 }
 
 :root[data-theme="dark"] .footer-contact-icon .brand-icon,
@@ -987,11 +975,6 @@ body.dialog-open {
 .member-dialog,
 .project-dialog {
   animation: dialog-card-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.project-dialog:has(> .project-dialog-image) .project-dialog-close {
-  background: #f2f4ef;
-  color: #171a16;
 }
 
 .member-dialog:not(:has(> .member-dialog-image)),
