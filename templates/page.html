@@ -121,7 +121,6 @@
       <nav id="main-navigation" aria-label="メインナビゲーション">
         {{HEADER_NAV}}
       </nav>
-      {{LANGUAGE_LINK}}
     </header>
 
     <main id="main">{{MAIN}}</main>
@@ -163,7 +162,6 @@
         </section>
       </div>
       <div class="footer-legal">
-        {{LANGUAGE_LINK}}
         <a href="/terms/">利用規約</a>
         <a href="/privacy/">プライバシーポリシー</a>
         <span class="footer-settings">
@@ -171,9 +169,12 @@
           <a href="/appearance/">外観設定</a>
         </span>
       </div>
-      <small class="footer-copyright">
-        © 2024〜2026 TowaPC. All rights reserved.
-      </small>
+      <div class="footer-bottom">
+        {{FOOTER_LANGUAGE}}
+        <small class="footer-copyright">
+          © 2024〜2026 TowaPC. All rights reserved.
+        </small>
+      </div>
     </footer>
 
     <button class="back-top" aria-label="ページ先頭へ">

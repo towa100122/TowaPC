@@ -142,7 +142,13 @@ function renderDocument(page) {
   const canonical = canonicalFor(page);
   const japanesePath = pathFor(isEnglish ? page.file.slice(3) : page.file);
   const alternate = `/en${japanesePath}`;
-  const languageLink = `<a class="site-language" href="${isEnglish ? japanesePath : alternate}" hreflang="${isEnglish ? "ja" : "en"}" lang="${isEnglish ? "ja" : "en"}">${isEnglish ? "日本語" : "English"}</a>`;
+  const languagePicker = `<details class="site-language">
+    <summary aria-label="${isEnglish ? "Language: English" : "言語：日本語"}">${isEnglish ? "English" : "日本語"}</summary>
+    <ul class="site-language-options">
+      <li><a href="${japanesePath}" hreflang="ja" lang="ja"${isEnglish ? "" : ' aria-current="true"'}>日本語</a></li>
+      <li><a href="${alternate}" hreflang="en" lang="en"${isEnglish ? ' aria-current="true"' : ""}>English</a></li>
+    </ul>
+  </details>`;
   const languageMeta =
     page.id &&
     english.news.find((item) => item.id === page.id)?.language === "ja"
@@ -209,7 +215,7 @@ function renderDocument(page) {
     )
     .replace(/[ \t]+$/gm, "");
   return localizeMarkup(markup, page.language)
-    .replaceAll("{{LANGUAGE_LINK}}", languageLink)
+    .replaceAll("{{FOOTER_LANGUAGE}}", languagePicker)
     .replaceAll("{{LANGUAGE_META}}", languageMeta);
 }
 

@@ -356,8 +356,6 @@ function openFullMenu(nav) {
   const links = [...nav.querySelectorAll("[data-route]")].map((link) =>
     link.cloneNode(true),
   );
-  const language = document.querySelector(".header .site-language");
-  if (language) links.push(language.cloneNode(true));
   fullMenu.querySelector("nav").replaceChildren(...links);
   if (!fullMenu.open) fullMenu.showModal();
 }
@@ -387,9 +385,6 @@ function setMenuState(open) {
       fullMenu.removeAttribute("data-closing");
       button.setAttribute("aria-controls", fullMenu.id);
     } else {
-      const language = document.querySelector(".header > .site-language");
-      if (language && !nav.querySelector(".site-language"))
-        nav.append(language.cloneNode(true));
       nav.classList.add("open");
       button.setAttribute("aria-controls", "main-navigation");
     }
@@ -613,6 +608,9 @@ document.querySelector(".menu-button").addEventListener("click", () => {
 });
 
 document.addEventListener("click", (event) => {
+  document.querySelectorAll(".site-language[open]").forEach((picker) => {
+    if (!picker.contains(event.target)) picker.open = false;
+  });
   const nav = document.querySelector(".header nav");
   if (
     nav.classList.contains("open") &&
@@ -654,6 +652,12 @@ document.querySelector(".back-top").addEventListener("click", () => {
 
 window.addEventListener("resize", positionSelection);
 document.addEventListener("keydown", (event) => {
+  const languagePicker = event.target.closest(".site-language[open]");
+  if (event.key === "Escape" && languagePicker) {
+    languagePicker.open = false;
+    languagePicker.querySelector("summary").focus();
+    return;
+  }
   if (event.key === "Escape" && fullMenu?.open) return;
   if (handleMemberDialogEscape(event)) return;
   if (handleProjectDialogEscape(event)) return;

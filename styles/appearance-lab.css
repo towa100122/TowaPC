@@ -336,14 +336,14 @@
   font-size: 11px;
 }
 .setting-choices button[data-setting="accent"] {
-  position: relative;
-  padding-left: 39px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
 .setting-choices button[data-setting="accent"]::before {
-  position: absolute;
-  top: 17px;
-  left: 13px;
+  display: block;
   width: 17px;
+  flex: 0 0 17px;
   aspect-ratio: 1;
   border: 1px solid #00000010;
   border-radius: 50%;
