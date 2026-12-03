@@ -1,16 +1,19 @@
 /* Fluent 2 semantic colors, corner radii, and elevation. */
 :root[data-surface="fluent"] {
-  --fluent-canvas: #f5f5f5;
+  --fluent-canvas: #f3f3f3;
   --fluent-card: #fff;
   --fluent-subtle: #f0f0f0;
   --fluent-hover: #e8e8e8;
   --fluent-stroke: #d1d1d1;
+  --fluent-control-stroke: #7a7a7a;
+  --fluent-card-stroke: #e3e3e3;
   --fluent-brand: color-mix(in srgb, var(--accent) 38%, #151515);
   --fluent-on-brand: #fff;
   --fluent-link: var(--fluent-brand);
   --fluent-focus: #242424;
-  --fluent-shadow: 0 2px 4px #00000024, 0 0 2px #0000001f;
+  --fluent-shadow: 0 2px 6px #00000012;
   --fluent-dialog-shadow: 0 16px 48px #0004, 0 4px 8px #0002;
+  --fluent-nav-width: clamp(164px, 18vw, 248px);
   --ink: #242424;
   --muted: #616161;
   --paper: var(--fluent-canvas);
@@ -23,11 +26,13 @@
   --fluent-subtle: #333;
   --fluent-hover: #444;
   --fluent-stroke: #666;
+  --fluent-control-stroke: #a0a0a0;
+  --fluent-card-stroke: #3d3d3d;
   --fluent-brand: color-mix(in srgb, var(--accent) 42%, #fff);
   --fluent-on-brand: #151515;
   --fluent-link: var(--fluent-brand);
   --fluent-focus: #fff;
-  --fluent-shadow: 0 2px 4px #0005, 0 0 2px #0004;
+  --fluent-shadow: 0 2px 6px #0003;
   --fluent-dialog-shadow: 0 16px 48px #0009, 0 4px 8px #0004;
   --ink: #fff;
   --muted: #d6d6d6;
@@ -35,10 +40,11 @@
 :root[data-surface="fluent"] body {
   background: var(--fluent-canvas);
   color: var(--ink);
-  font-family: "Segoe UI", "Noto Sans JP", sans-serif;
+  font-family: "Segoe UI", system-ui, "Noto Sans JP", sans-serif;
 }
-:root[data-surface="fluent"] :is(h1, h2, h3, .header nav a) {
-  font-family: "Segoe UI", "Noto Sans JP", sans-serif;
+:root[data-surface="fluent"]
+  :is(h1, h2, h3, .header nav a, .setting-range output) {
+  font-family: inherit;
 }
 :root[data-surface="fluent"] :is(.header, .page-hero, footer) {
   background: var(--fluent-subtle);
@@ -47,7 +53,20 @@
   box-shadow: none;
 }
 :root[data-surface="fluent"] .header {
-  border-bottom: 1px solid var(--fluent-stroke);
+  border-bottom: 1px solid var(--fluent-card-stroke);
+}
+:root[data-surface="fluent"] .page-hero {
+  padding-block: clamp(24px, 4vw, 44px);
+  background: var(--fluent-canvas);
+}
+:root[data-surface="fluent"] :is(.page-hero h1, .page-hero-title) {
+  font:
+    600 clamp(30px, 4vw, 44px)/1.2 "Segoe UI",
+    "Noto Sans JP",
+    sans-serif;
+}
+:root[data-surface="fluent"][data-glass="off"] .header {
+  background: var(--fluent-subtle);
 }
 :root[data-surface="fluent"][data-glass="on"] .header {
   background: color-mix(in srgb, var(--fluent-subtle) 90%, transparent);
@@ -61,8 +80,51 @@
   background: var(--fluent-hover);
   box-shadow: none;
 }
+:root[data-surface="fluent"] .header nav > a {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 12px;
+  border-radius: 4px;
+}
+:root[data-surface="fluent"] .header nav > a > .icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+:root[data-surface="fluent"] .header nav > a:hover {
+  background: color-mix(in srgb, var(--fluent-hover) 65%, transparent);
+}
 :root[data-surface="fluent"] .header nav > a.active {
-  color: var(--fluent-link);
+  color: var(--ink);
+}
+:root[data-surface="fluent"] .nav-selection::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 25%;
+  bottom: 25%;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--fluent-brand);
+}
+@media (min-width: 721px) {
+  :root[data-surface="fluent"] :is(main, footer) {
+    margin-inline-start: var(--fluent-nav-width);
+  }
+  :root[data-surface="fluent"] .header nav {
+    position: absolute;
+    inset: 100% auto auto 0;
+    width: var(--fluent-nav-width);
+    height: calc(100dvh - var(--header-height));
+    padding: 8px;
+    overflow: auto;
+    flex-direction: column;
+    align-items: stretch;
+    border-inline-end: 1px solid var(--fluent-card-stroke);
+    border-radius: 0;
+    background: var(--fluent-subtle);
+  }
 }
 :root[data-surface="fluent"] main .floating:not(.join-box, .about-summary),
 :root[data-surface="fluent"]
@@ -104,8 +166,17 @@
   :is(.article-sidebar, .member-dialog, .project-dialog) {
   border-radius: 8px;
 }
-:root[data-surface="fluent"] main .floating:not(.join-box) {
-  border: 1px solid var(--fluent-stroke);
+:root[data-surface="fluent"]
+  :is(
+    main .floating:not(.join-box),
+    .article-sidebar,
+    .member-dialog,
+    .project-dialog
+  ) {
+  border: 1px solid var(--fluent-card-stroke);
+}
+:root[data-surface="fluent"] main .about-summary {
+  --fluent-card-stroke: #e3e3e3;
 }
 :root[data-surface="fluent"] :is(.member-dialog, .project-dialog) {
   box-shadow: var(--fluent-dialog-shadow);
@@ -133,16 +204,33 @@
   color: var(--ink);
 }
 :root[data-surface="fluent"] .catalog-search {
-  border-bottom-color: var(--fluent-focus);
+  border-bottom-color: var(--fluent-control-stroke);
+}
+:root[data-surface="fluent"] .catalog-search:focus-within {
+  border-bottom-color: var(--fluent-brand);
+  box-shadow: inset 0 -1px var(--fluent-brand);
+}
+:root[data-surface="fluent"] .catalog-search input:focus-visible {
+  outline: none;
 }
 :root[data-surface="fluent"]
   :is(.view-button, .setting-choices button)[aria-pressed="true"] {
-  background: var(--fluent-hover);
+  border-color: var(--fluent-brand);
+  background: var(--fluent-subtle);
   color: var(--fluent-link);
 }
-:root[data-surface="fluent"] :is(.cta:not(:disabled), a.project-move) {
+:root[data-surface="fluent"] .filter[aria-pressed="true"] {
+  box-shadow: inset 0 -2px currentColor;
+}
+:root[data-surface="fluent"] .setting-choices button:hover {
+  transform: none;
+}
+:root[data-surface="fluent"]
+  :is(.cta:not(:disabled), a.project-move, a.project-dialog-move) {
+  border-radius: 4px;
   background: var(--fluent-brand);
   color: var(--fluent-on-brand);
+  box-shadow: none;
 }
 :root[data-surface="fluent"]
   :is(.catalog-sort, .view-button, .setting-choices button):hover {
@@ -156,9 +244,35 @@
 }
 @media (max-width: 720px) {
   :root[data-surface="fluent"] .header nav {
+    inset: 100% auto auto 0;
+    width: min(84vw, 260px);
+    height: calc(
+      100dvh - var(--header-height) - var(--cookie-consent-height, 0px)
+    );
+    overflow: auto;
     background: var(--fluent-card);
-    border-radius: 8px;
+    border: 1px solid var(--fluent-card-stroke);
+    border-radius: 0 8px 8px 0;
+    backdrop-filter: none;
     box-shadow: var(--fluent-dialog-shadow);
+  }
+  :root[data-surface="fluent"] body.menu-open::after {
+    background: rgb(0 0 0 / 32%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  :root[data-surface="fluent"] .header nav > a.active {
+    background: var(--fluent-hover);
+  }
+  :root[data-surface="fluent"] .header nav > a.active::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 25%;
+    bottom: 25%;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--fluent-brand);
   }
 }
 
@@ -218,8 +332,14 @@
 :root[data-surface="fluent"] :is(.setting-range output, .text-link) {
   color: var(--fluent-link);
 }
-:root[data-surface="fluent"] .setting-range input {
-  accent-color: var(--fluent-brand);
+:root[data-surface="fluent"] .setting-range input::-webkit-slider-thumb {
+  border: 3px solid var(--fluent-card);
+  box-shadow: 0 0 0 1px var(--fluent-card-stroke);
+}
+:root[data-surface="fluent"] .setting-range input::-moz-range-thumb {
+  box-sizing: border-box;
+  border: 3px solid var(--fluent-card);
+  box-shadow: 0 0 0 1px var(--fluent-card-stroke);
 }
 :root[data-surface="fluent"] .motion-preview {
   border-radius: 8px;
@@ -237,7 +357,7 @@
 :root[data-surface="fluent"] .setting-toggle i {
   width: 40px;
   height: 20px;
-  border: 1px solid var(--fluent-stroke);
+  border: 1px solid var(--fluent-control-stroke);
   background: transparent;
   box-shadow: none;
 }
@@ -258,5 +378,34 @@
 }
 :root[data-surface="fluent"] .hero h1,
 :root[data-surface="fluent"] .settings-heading h2 {
-  font-family: "Segoe UI", "Noto Sans JP", sans-serif;
+  font-family: inherit;
+}
+:root[data-surface="fluent"] .settings-reset {
+  border-style: solid;
+}
+:root[data-surface="fluent"] .appearance-lab {
+  max-width: 940px;
+  padding-top: 24px;
+}
+:root[data-surface="fluent"] .settings-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+:root[data-surface="fluent"] .setting-toggle {
+  padding-inline: 12px;
+  border: 1px solid var(--fluent-card-stroke);
+  border-radius: 4px;
+  background: var(--fluent-subtle);
+}
+:root[data-surface="fluent"] .setting-toggle:hover {
+  background: var(--fluent-hover);
+}
+:root[data-surface="fluent"]
+  :is(
+    .setting-label,
+    .setting-range > span,
+    .setting-range output,
+    .setting-toggle small
+  ) {
+  font-size: 12px;
 }

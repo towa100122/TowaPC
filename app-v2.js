@@ -335,6 +335,30 @@ function setMenuState(open) {
   button.classList.toggle("is-open", open);
 }
 
+function setupCompactNavigation() {
+  const compact = matchMedia("(max-width: 720px)");
+  const header = document.querySelector(".header");
+  const hero = document.querySelector(".catalog-hero-row");
+  const search = hero?.querySelector('[role="search"]');
+
+  function updateLayout() {
+    if (!compact.matches && header.querySelector("nav.open")) {
+      setMenuState(false);
+    }
+    if (!search || document.documentElement.dataset.surface !== "material")
+      return;
+
+    const destination = compact.matches ? header : hero;
+    if (search.parentElement === destination) return;
+    const active = document.activeElement;
+    destination.append(search);
+    if (search.contains(active)) active.focus({ preventScroll: true });
+  }
+
+  compact.addEventListener("change", updateLayout);
+  updateLayout();
+}
+
 let observer;
 
 function reveal() {
@@ -548,6 +572,7 @@ document.addEventListener("keydown", (event) => {
 
 document.fonts.ready.then(positionSelection);
 applyAppearance();
+setupCompactNavigation();
 requestAnimationFrame(() =>
   requestAnimationFrame(() =>
     document.documentElement.classList.add("theme-ready"),

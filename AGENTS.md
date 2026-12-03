@@ -120,6 +120,8 @@
 - 外観設定では、端末設定へ追従する明るさ、任意固定時のLight・Dark、差し色（標準・藤・若葉・夕焼け・自由色カラーパレット）、デザインテーマ（標準・Material 3 Expressive・Fluent Design・Paper・Shadowless・Monochrome）、カードの角、余白、UIの大きさも変更できる。Material 3 Expressiveは公式ガイドを基準に、色の役割、面の階層、大きめの操作領域、選択状態に応じた形を使う。
 - Fluent DesignはFluent 2の中性色、選択したアクセント、小さめの角丸、控えめな影を使う。保存済みの旧Liquid GlassはFluent Designとして開く。Shadowlessは装飾の影とフチ線を省き、キーボードフォーカスと本文の仕切りは維持する。Monochromeはタグ・写真・SNSロゴなども含めて、サイト全体をグレースケールで表示する。Appearance Labでは安全なJSON形式の外部テーマを読み込めるようにし、同ページへ作成ガイドラインと例を載せる。外部テーマからHTML、CSS、JavaScript、外部URLを実行しない。
 - Material 3 Expressiveでは装飾枠を省く。Fluent Designではカードや入力欄に細い枠線を使う。どちらもフォーカス表示を残し、設定のスイッチとスライダーにもテーマを適用する。Fluentのアクセントは外観設定で選んだ色を使う。
+- Material 3 Expressiveは[公式サイト](https://m3.material.io/)と[色の役割](https://m3.material.io/styles/color/the-color-system/)を基準にする。広い画面では左にナビゲーションレール、スマホでは下に5項目のナビゲーションバーを置く。スマホのメニューは左から開くドロワーにし、ProductsとNewsでは同じ検索欄を上部バーに移す。Cookie表示中は、その上に下部ナビを置く。
+- Fluent Designは[Fluent 2](https://fluent2.microsoft.design/)の[ナビゲーションガイド](https://fluent2.microsoft.design/components/web/react/core/nav/usage)を基準に、[雨音ときのサイト](https://amanetoki.com/#home)とWindowsの設定画面を見た目の参考にする。広い画面では左にラベルとアイコン付きのナビを置き、スマホではドロワーとして開く。選択中の項目には差し色の線を添える。外観設定は1列に並べ、細いトラックと丸いつまみのスライダーを使う。
 - 外観設定では標準以外のテーマのコントラスト・表示・動作に関する注意を表示する。「アクセシビリティ」には動きを減らす設定と本文中のリンクを下線で示す設定を置く。
 - スマートフォンではProductsとNewsのタグを横スクロールの1行で表示し、タグとフォーカス枠の上下が切れないよう余白を取る。News一覧の画像は全体を収め、「詳しく見る」をカード右下に置く。ページトップボタンは矢印をボタンの中央に置く。
 - ヘッダーは標準で透明度42%・背景ブラー14px。外観設定では透明度、ブラー、ガラス効果だけを変更できる。ヘッダー本体の出現アニメーションは常時静止とし、選択・時間・再生項目を復活させない。

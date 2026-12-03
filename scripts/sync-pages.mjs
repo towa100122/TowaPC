@@ -66,16 +66,16 @@ function escapeAttribute(value) {
 
 function headerNavigation() {
   const routes = [
-    ["", "Home"],
-    ["products", "Products"],
-    ["news", "News"],
-    ["about", "About"],
-    ["contact", "Contact"],
+    ["", "Home", "home"],
+    ["products", "Products", "grid"],
+    ["news", "News", "file"],
+    ["about", "About", "about"],
+    ["contact", "Contact", "mail"],
   ];
   return `<span class="nav-selection"></span>${routes
     .map(
-      ([path, label]) =>
-        `<a href="/${path ? `${path}/` : ""}" data-route="${path}">${label}</a>`,
+      ([path, label, icon]) =>
+        `<a href="/${path ? `${path}/` : ""}" data-route="${path}">${ui.icon(icon)}${label}</a>`,
     )
     .join("")}`;
 }

@@ -170,6 +170,9 @@ p {
 .header nav > a.active {
   background: transparent;
 }
+.header nav > a > .icon {
+  display: none;
+}
 .nav-selection {
   position: absolute;
   top: 0;
