@@ -4,6 +4,8 @@
   --m3-on-primary: #fff;
   --m3-primary-container: color-mix(in srgb, var(--accent) 62%, #fff);
   --m3-on-primary-container: #252700;
+  --m3-secondary-container: #e9e5ce;
+  --m3-on-secondary-container: #242015;
   --m3-surface: color-mix(in srgb, var(--accent) 3%, #faf9f3);
   --m3-surface-container: color-mix(in srgb, var(--accent) 7%, #f1f0e9);
   --m3-surface-container-high: color-mix(in srgb, var(--accent) 10%, #e9e8e1);
@@ -114,7 +116,22 @@
 }
 @media (max-width: 720px) {
   :root[data-surface="material"] .header nav {
-    background: var(--m3-surface-container-high);
+    background: var(--m3-surface-container);
+    border-radius: 20px;
+    padding: 12px;
+    backdrop-filter: none;
+    box-shadow: var(--m3-elevation-low);
+  }
+  :root[data-surface="material"] .header nav > a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-radius: 999px;
+  }
+  :root[data-surface="material"] .header nav > a.active {
+    background: var(--m3-secondary-container);
+    color: var(--m3-on-secondary-container);
+    font-weight: 600;
   }
 }
 :root[data-theme="dark"][data-surface="material"] {
@@ -122,6 +139,8 @@
   --m3-on-primary: #303200;
   --m3-primary-container: color-mix(in srgb, var(--accent) 22%, #292c24);
   --m3-on-primary-container: #f0efad;
+  --m3-secondary-container: #484638;
+  --m3-on-secondary-container: #eae6ce;
   --m3-surface: #11130f;
   --m3-surface-container: #1d201a;
   --m3-surface-container-high: #282b24;
@@ -375,4 +394,31 @@
   background: var(--m3-surface-container-high);
   color: var(--m3-on-surface-variant);
   opacity: 1;
+}
+
+:root[data-surface="material"] .setting-toggle i {
+  box-sizing: border-box;
+  width: 52px;
+  height: 32px;
+  border: 2px solid var(--m3-outline);
+  background: var(--m3-surface-container-high);
+  box-shadow: none;
+}
+:root[data-surface="material"] .setting-toggle i::after {
+  top: 6px;
+  left: 6px;
+  width: 16px;
+  background: var(--m3-outline);
+  box-shadow: none;
+}
+:root[data-surface="material"] .setting-toggle[aria-checked="true"] i {
+  border-color: var(--m3-primary);
+  background: var(--m3-primary);
+}
+:root[data-surface="material"] .setting-toggle[aria-checked="true"] i::after {
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  transform: translateX(20px);
+  background: var(--m3-on-primary);
 }

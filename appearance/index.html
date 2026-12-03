@@ -42,6 +42,11 @@
     root.dataset.density = settings.density || "comfortable";
     root.dataset.glass = settings.glass === false ? "off" : "on";
     root.dataset.headerMotion = "none";
+    root.toggleAttribute("data-reduce-motion", settings.reduceMotion === true);
+    root.toggleAttribute(
+      "data-underline-links",
+      settings.underlineLinks === true,
+    );
     root.style.setProperty(
       "--custom-accent",
       settings.customColor || "#ffff99",
@@ -95,39 +100,39 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Google+Sans&amp;family=Noto+Sans+JP:wght@400;500;600;700&amp;display=swap"
     />
-    <link rel="stylesheet" href="/styles/foundation.css?v=ea6b34596052" />
-    <link rel="stylesheet" href="/styles/home.css?v=ea6b34596052" />
-    <link rel="stylesheet" href="/styles/content.css?v=ea6b34596052" />
-    <link rel="stylesheet" href="/styles/footer.css?v=ea6b34596052" />
-    <link rel="stylesheet" href="/styles/responsive.css?v=ea6b34596052" />
-    <link rel="stylesheet" href="/styles/dark-motion.css?v=ea6b34596052" />
+    <link rel="stylesheet" href="/styles/foundation.css?v=201a99c5422b" />
+    <link rel="stylesheet" href="/styles/home.css?v=201a99c5422b" />
+    <link rel="stylesheet" href="/styles/content.css?v=201a99c5422b" />
+    <link rel="stylesheet" href="/styles/footer.css?v=201a99c5422b" />
+    <link rel="stylesheet" href="/styles/responsive.css?v=201a99c5422b" />
+    <link rel="stylesheet" href="/styles/dark-motion.css?v=201a99c5422b" />
     <link
       rel="stylesheet"
-      href="/styles/legal-cookie.css?v=ea6b34596052"
+      href="/styles/legal-cookie.css?v=201a99c5422b"
     />
     <link
       rel="stylesheet"
-      href="/styles/appearance-lab.css?v=ea6b34596052"
+      href="/styles/appearance-lab.css?v=201a99c5422b"
     />
-    <link rel="stylesheet" href="/styles/ui-polish.css?v=ea6b34596052" />
-    <link rel="stylesheet" href="/styles/features.css?v=ea6b34596052" />
+    <link rel="stylesheet" href="/styles/ui-polish.css?v=201a99c5422b" />
+    <link rel="stylesheet" href="/styles/features.css?v=201a99c5422b" />
     <link
       rel="stylesheet"
-      href="/styles/material-theme.css?v=ea6b34596052"
-    />
-    <link
-      rel="stylesheet"
-      href="/styles/fluent-theme.css?v=ea6b34596052"
+      href="/styles/material-theme.css?v=201a99c5422b"
     />
     <link
       rel="stylesheet"
-      href="/styles/shadowless-theme.css?v=ea6b34596052"
+      href="/styles/fluent-theme.css?v=201a99c5422b"
     />
     <link
       rel="stylesheet"
-      href="/styles/monochrome-theme.css?v=ea6b34596052"
+      href="/styles/shadowless-theme.css?v=201a99c5422b"
     />
-    <link rel="stylesheet" href="/styles/easter-eggs.css?v=ea6b34596052" />
+    <link
+      rel="stylesheet"
+      href="/styles/monochrome-theme.css?v=201a99c5422b"
+    />
+    <link rel="stylesheet" href="/styles/easter-eggs.css?v=201a99c5422b" />
 
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=3" />
     <link
@@ -205,27 +210,27 @@
     <div class="range-grid">
       <label class="setting-range">
     <span><strong>アニメーション速度</strong><output data-setting-output="duration">360ms</output></span>
-    <input type="range" min="200" max="1200" step="20" value="360" data-setting-range="duration" aria-label="アニメーション速度">
+    <input type="range" min="200" max="1200" step="20" value="360" style="--range-progress:16%" data-setting-range="duration" aria-label="アニメーション速度">
     <span class="range-hints"><small>速い</small><small>ゆっくり</small></span>
   </label>
       <label class="setting-range">
     <span><strong>カード間隔</strong><output data-setting-output="stagger">42ms</output></span>
-    <input type="range" min="0" max="120" step="2" value="42" data-setting-range="stagger" aria-label="カード間隔">
+    <input type="range" min="0" max="120" step="2" value="42" style="--range-progress:35%" data-setting-range="stagger" aria-label="カード間隔">
 
   </label>
       <label class="setting-range">
     <span><strong>移動量</strong><output data-setting-output="travel">42px</output></span>
-    <input type="range" min="0" max="90" step="2" value="42" data-setting-range="travel" aria-label="移動量">
+    <input type="range" min="0" max="90" step="2" value="42" style="--range-progress:46.666666666666664%" data-setting-range="travel" aria-label="移動量">
 
   </label>
       <label class="setting-range">
     <span><strong>ぼかし</strong><output data-setting-output="blur">8px</output></span>
-    <input type="range" min="0" max="18" step="1" value="8" data-setting-range="blur" aria-label="ぼかし">
+    <input type="range" min="0" max="18" step="1" value="8" style="--range-progress:44.44444444444444%" data-setting-range="blur" aria-label="ぼかし">
 
   </label>
       <label class="setting-range">
     <span><strong>開始時の大きさ</strong><output data-setting-output="startScale">96.5%</output></span>
-    <input type="range" min="880" max="1000" step="5" value="965" data-setting-range="startScale" aria-label="開始時の大きさ">
+    <input type="range" min="880" max="1000" step="5" value="965" style="--range-progress:70.83333333333334%" data-setting-range="startScale" aria-label="開始時の大きさ">
 
   </label>
     </div>
@@ -237,12 +242,12 @@
     <div class="range-grid">
       <label class="setting-range">
     <span><strong>透明度</strong><output data-setting-output="headerTransparency">42%</output></span>
-    <input type="range" min="0" max="80" step="2" value="42" data-setting-range="headerTransparency" aria-label="透明度">
+    <input type="range" min="0" max="80" step="2" value="42" style="--range-progress:52.5%" data-setting-range="headerTransparency" aria-label="透明度">
 
   </label>
       <label class="setting-range">
     <span><strong>背景のブラー</strong><output data-setting-output="headerBlur">14px</output></span>
-    <input type="range" min="0" max="30" step="1" value="14" data-setting-range="headerBlur" aria-label="背景のブラー">
+    <input type="range" min="0" max="30" step="1" value="14" style="--range-progress:46.666666666666664%" data-setting-range="headerBlur" aria-label="背景のブラー">
 
   </label>
     </div>
@@ -291,6 +296,7 @@
           <small>線と白黒、影なし</small>
         </button></div>
   </div>
+    <p class="theme-compatibility-note">標準以外のテーマでは、コントラストが不足したり、一部の表示や操作に問題が出たりする場合があります。完全な動作は保証しません。</p>
     <div class="setting-field">
     <span class="setting-label">カラーテーマ</span>
     <div class="setting-choices" role="group" aria-label="カラーテーマ"><button type="button" data-setting="accent" data-value="standard" aria-pressed="true">
@@ -342,9 +348,20 @@
   </div>
     <label class="setting-range">
     <span><strong>UIの大きさ</strong><output data-setting-output="uiScale">100%</output></span>
-    <input type="range" min="90" max="110" step="1" value="100" data-setting-range="uiScale" aria-label="UIの大きさ">
+    <input type="range" min="90" max="110" step="1" value="100" style="--range-progress:50%" data-setting-range="uiScale" aria-label="UIの大きさ">
 
   </label>
+  </section>
+        <section class="settings-card floating">
+    <div class="settings-heading"><div><h2>アクセシビリティ</h2></div></div>
+    <button class="setting-toggle" type="button" role="switch" aria-checked="false" data-setting-toggle="reduceMotion">
+    <span><strong>動きを減らす</strong><small>サイトのアニメーションや画面の切り替えを抑える</small></span>
+    <i aria-hidden="true"></i>
+  </button>
+    <button class="setting-toggle" type="button" role="switch" aria-checked="false" data-setting-toggle="underlineLinks">
+    <span><strong>本文のリンクに下線を付ける</strong><small>リンクを色だけに頼らず見分けられるようにする</small></span>
+    <i aria-hidden="true"></i>
+  </button>
   </section>
         <section class="settings-card floating secret-settings" id="appearance-secret" hidden>
     <div class="settings-heading">
@@ -463,21 +480,21 @@
     <script type="importmap">
       {
         "imports": {
-          "/analytics.js": "/analytics.js?v=ea6b34596052",
-          "/appearance-settings.js": "/appearance-settings.js?v=ea6b34596052",
-          "/cookie-consent.js": "/cookie-consent.js?v=ea6b34596052",
-          "/csv.js": "/csv.js?v=ea6b34596052",
-          "/easter-eggs.js": "/easter-eggs.js?v=ea6b34596052",
-          "/legal-markdown.js": "/legal-markdown.js?v=ea6b34596052",
-          "/member-dialog.js": "/member-dialog.js?v=ea6b34596052",
-          "/page-views.js": "/page-views.js?v=ea6b34596052",
-          "/project-dialog.js": "/project-dialog.js?v=ea6b34596052",
-          "/site-data.js": "/site-data.js?v=ea6b34596052",
-          "/site-schema.js": "/site-schema.js?v=ea6b34596052",
-          "/ui.js": "/ui.js?v=ea6b34596052"
+          "/analytics.js": "/analytics.js?v=201a99c5422b",
+          "/appearance-settings.js": "/appearance-settings.js?v=201a99c5422b",
+          "/cookie-consent.js": "/cookie-consent.js?v=201a99c5422b",
+          "/csv.js": "/csv.js?v=201a99c5422b",
+          "/easter-eggs.js": "/easter-eggs.js?v=201a99c5422b",
+          "/legal-markdown.js": "/legal-markdown.js?v=201a99c5422b",
+          "/member-dialog.js": "/member-dialog.js?v=201a99c5422b",
+          "/page-views.js": "/page-views.js?v=201a99c5422b",
+          "/project-dialog.js": "/project-dialog.js?v=201a99c5422b",
+          "/site-data.js": "/site-data.js?v=201a99c5422b",
+          "/site-schema.js": "/site-schema.js?v=201a99c5422b",
+          "/ui.js": "/ui.js?v=201a99c5422b"
         }
       }
     </script>
-    <script type="module" src="/app-v2.js?v=ea6b34596052"></script>
+    <script type="module" src="/app-v2.js?v=201a99c5422b"></script>
   </body>
 </html>

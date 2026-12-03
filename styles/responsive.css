@@ -157,8 +157,7 @@
   }
   .product-toolbar .filters,
   .news-toolbar .filters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    flex-wrap: wrap;
     padding-bottom: 6px;
     scrollbar-width: none;
   }
@@ -231,18 +230,32 @@
     color: var(--muted);
   }
   #news-results .news-card-copy {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-content: center;
-    column-gap: 8px;
+    justify-content: flex-start;
   }
   #news-results .news-card-more {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
-    margin: 0;
-    padding: 0;
+    align-self: flex-end;
+    margin: auto 0 0;
+    padding: 6px 0 0;
     white-space: nowrap;
+  }
+  #news-results :is(.news-card-art, .news-list-art) {
+    position: relative;
+    height: 100%;
+    min-height: 100px;
+  }
+  #news-results :is(.news-card-image, .news-list-image) {
+    position: absolute;
+    inset: 0;
+    object-fit: contain;
+  }
+  #news-results .news-list-copy {
+    display: flex;
+    flex-direction: column;
+  }
+  #news-results .news-list-more {
+    align-self: flex-end;
+    margin-top: auto;
+    padding-top: 6px;
   }
   .product-description,
   .news-card .news-card-copy p {

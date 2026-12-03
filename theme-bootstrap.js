@@ -35,6 +35,11 @@
     root.dataset.density = settings.density || "comfortable";
     root.dataset.glass = settings.glass === false ? "off" : "on";
     root.dataset.headerMotion = "none";
+    root.toggleAttribute("data-reduce-motion", settings.reduceMotion === true);
+    root.toggleAttribute(
+      "data-underline-links",
+      settings.underlineLinks === true,
+    );
     root.style.setProperty(
       "--custom-accent",
       settings.customColor || "#ffff99",

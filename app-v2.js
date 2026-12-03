@@ -64,7 +64,10 @@ function renderNavigation(route) {
   const nav = document.querySelector(".header nav");
   if (!nav.querySelector("[data-route]")) nav.innerHTML = headerNavigation();
   nav.querySelectorAll("[data-route]").forEach((link) => {
-    link.classList.toggle("active", link.dataset.route === route);
+    const active = link.dataset.route === route;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
   });
 }
 
@@ -338,6 +341,7 @@ function reveal() {
   const items = [...document.querySelectorAll(".floating,.section-heading")];
   if (
     matchMedia("(prefers-reduced-motion:reduce)").matches ||
+    appearanceSettings.reduceMotion ||
     appearanceSettings.motion === "none"
   ) {
     observer?.disconnect();
@@ -433,6 +437,7 @@ function positionSelection() {
     previous &&
     previous !== selected &&
     !skipNavigationAnimation &&
+    !appearanceSettings.reduceMotion &&
     !matchMedia("(prefers-reduced-motion:reduce)").matches &&
     appearanceSettings.motion !== "none";
   const appearAtHome =
@@ -441,6 +446,7 @@ function positionSelection() {
     !previous &&
     selected.dataset.route === "" &&
     !skipNavigationAnimation &&
+    !appearanceSettings.reduceMotion &&
     !matchMedia("(prefers-reduced-motion:reduce)").matches &&
     appearanceSettings.motion !== "none";
 
@@ -519,7 +525,10 @@ document.addEventListener("click", (event) => {
 });
 
 document.querySelector(".back-top").addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const reduceMotion =
+    appearanceSettings.reduceMotion ||
+    matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
 });
 
 window.addEventListener("resize", positionSelection);

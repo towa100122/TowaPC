@@ -5,9 +5,9 @@
   --fluent-subtle: #f0f0f0;
   --fluent-hover: #e8e8e8;
   --fluent-stroke: #d1d1d1;
-  --fluent-brand: #0f6cbd;
+  --fluent-brand: color-mix(in srgb, var(--accent) 38%, #151515);
   --fluent-on-brand: #fff;
-  --fluent-link: #115ea3;
+  --fluent-link: var(--fluent-brand);
   --fluent-focus: #242424;
   --fluent-shadow: 0 2px 4px #00000024, 0 0 2px #0000001f;
   --fluent-dialog-shadow: 0 16px 48px #0004, 0 4px 8px #0002;
@@ -23,9 +23,9 @@
   --fluent-subtle: #333;
   --fluent-hover: #444;
   --fluent-stroke: #666;
-  --fluent-brand: #479ef5;
+  --fluent-brand: color-mix(in srgb, var(--accent) 42%, #fff);
   --fluent-on-brand: #151515;
-  --fluent-link: #77b7f7;
+  --fluent-link: var(--fluent-brand);
   --fluent-focus: #fff;
   --fluent-shadow: 0 2px 4px #0005, 0 0 2px #0004;
   --fluent-dialog-shadow: 0 16px 48px #0009, 0 4px 8px #0004;
@@ -229,4 +229,31 @@
 }
 :root[data-surface="fluent"] .motion-preview small {
   color: var(--muted);
+}
+
+:root[data-surface="fluent"] .setting-toggle i {
+  width: 40px;
+  height: 20px;
+  border: 1px solid var(--fluent-stroke);
+  background: transparent;
+  box-shadow: none;
+}
+:root[data-surface="fluent"] .setting-toggle i::after {
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  background: var(--muted);
+  box-shadow: none;
+}
+:root[data-surface="fluent"] .setting-toggle[aria-checked="true"] i {
+  background: var(--fluent-brand);
+  border-color: transparent;
+}
+:root[data-surface="fluent"] .setting-toggle[aria-checked="true"] i::after {
+  transform: translateX(20px);
+  background: var(--fluent-on-brand);
+}
+:root[data-surface="fluent"] .hero h1,
+:root[data-surface="fluent"] .settings-heading h2 {
+  font-family: "Segoe UI", "Noto Sans JP", sans-serif;
 }

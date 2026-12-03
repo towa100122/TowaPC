@@ -5,6 +5,8 @@ const STORAGE_KEY = "towapc-appearance-v1";
 const TEMP_THEME_KEY = "towapc-temporary-theme";
 
 const defaults = {
+  reduceMotion: false,
+  underlineLinks: false,
   theme: "light",
   themePinned: false,
   motion: "standard",
@@ -81,6 +83,8 @@ function normalizeSettings(source, base = defaults) {
     "themePinned",
     "animationMode",
     "newYearCountdown",
+    "reduceMotion",
+    "underlineLinks",
   ]) {
     if (typeof source[key] === "boolean") settings[key] = source[key];
   }
@@ -137,6 +141,11 @@ function resolvedTheme() {
 
 export function applyAppearance() {
   const root = document.documentElement;
+  root.toggleAttribute("data-reduce-motion", appearanceSettings.reduceMotion);
+  root.toggleAttribute(
+    "data-underline-links",
+    appearanceSettings.underlineLinks,
+  );
   const theme = resolvedTheme();
   root.dataset.theme = theme;
   root.style.backgroundColor = theme === "dark" ? "#10120f" : "#f5f5f2";
@@ -230,7 +239,7 @@ function settingRange(key, label, minimum, maximum, step, unit) {
       : "";
   return `<label class="setting-range">
     <span><strong>${label}</strong><output data-setting-output="${key}">${shown}${unit}</output></span>
-    <input type="range" min="${minimum}" max="${maximum}" step="${step}" value="${value}" data-setting-range="${key}" aria-label="${label}">
+    <input type="range" min="${minimum}" max="${maximum}" step="${step}" value="${value}" style="--range-progress:${rangeProgress(value, minimum, maximum)}" data-setting-range="${key}" aria-label="${label}">
     ${hints}
   </label>`;
 }
@@ -315,6 +324,7 @@ function themeSettings() {
     ${settingToggle("themePinned", "テーマを任意で固定する", "オフなら端末の設定を優先")}
     ${settingChoices("theme", "固定する明るさ", themes)}
     ${settingChoices("surface", "デザインテーマ", surfaces)}
+    <p class="theme-compatibility-note">標準以外のテーマでは、コントラストが不足したり、一部の表示や操作に問題が出たりする場合があります。完全な動作は保証しません。</p>
     ${settingChoices("accent", "カラーテーマ", accents)}
     ${colorPicker()}
   </section>`;
@@ -337,6 +347,14 @@ function shapeSettings() {
     ${settingChoices("corners", "カードの角", corners)}
     ${settingChoices("density", "余白", densities)}
     ${settingRange("uiScale", "UIの大きさ", 90, 110, 1, "%")}
+  </section>`;
+}
+
+function accessibilitySettings() {
+  return `<section class="settings-card floating">
+    <div class="settings-heading"><div><h2>アクセシビリティ</h2></div></div>
+    ${settingToggle("reduceMotion", "動きを減らす", "サイトのアニメーションや画面の切り替えを抑える")}
+    ${settingToggle("underlineLinks", "本文のリンクに下線を付ける", "リンクを色だけに頼らず見分けられるようにする")}
   </section>`;
 }
 
@@ -407,6 +425,7 @@ export function renderAppearanceLab() {
         ${headerSettings()}
         ${themeSettings()}
         ${shapeSettings()}
+        ${accessibilitySettings()}
         ${secretSettings()}
         ${importSettings()}
       </div>
@@ -578,11 +597,19 @@ function rangeUnit(key) {
   return "ms";
 }
 
+function rangeProgress(value, min, max) {
+  return `${((value - min) / (max - min)) * 100}%`;
+}
+
 function syncRangeOutputs() {
   document.querySelectorAll("[data-setting-range]").forEach((input) => {
     const key = input.dataset.settingRange;
     const value = appearanceSettings[key];
     input.value = value;
+    input.style.setProperty(
+      "--range-progress",
+      rangeProgress(value, Number(input.min), Number(input.max)),
+    );
     const shown = key === "startScale" ? (value / 10).toFixed(1) : value;
     const output = document.querySelector(`[data-setting-output="${key}"]`);
     if (output) output.textContent = `${shown}${rangeUnit(key)}`;

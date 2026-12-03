@@ -245,3 +245,24 @@
     will-change: auto;
   }
 }
+
+:root[data-reduce-motion],
+:root[data-reduce-motion] *,
+:root[data-reduce-motion] *::before,
+:root[data-reduce-motion] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+:root[data-reduce-motion] .reveal {
+  filter: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+:root[data-reduce-motion] .animation-sweep {
+  display: none;
+}
+:root[data-underline-links] main :is(p, li) a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}

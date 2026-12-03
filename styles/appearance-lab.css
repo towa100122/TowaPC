@@ -535,3 +535,112 @@
 :root[data-theme="dark"] .setting-toggle i::after {
   background: #f4f5ef;
 }
+
+.theme-compatibility-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Shared native range inputs retain keyboard and touch controls. */
+:root:is([data-surface="material"], [data-surface="fluent"])
+  .setting-range
+  input {
+  appearance: none;
+  height: 32px;
+  background: transparent;
+}
+:root[data-surface="material"] {
+  --settings-track: var(--m3-surface-container-high);
+  --settings-fill: var(--m3-primary);
+  --settings-track-height: 12px;
+  --settings-thumb-width: 6px;
+  --settings-thumb-height: 28px;
+}
+:root[data-surface="fluent"] {
+  --settings-track: var(--fluent-stroke);
+  --settings-fill: var(--fluent-brand);
+  --settings-track-height: 4px;
+  --settings-thumb-width: 18px;
+  --settings-thumb-height: 18px;
+}
+:root:is([data-surface="material"], [data-surface="fluent"])
+  .setting-range
+  input::-webkit-slider-runnable-track {
+  height: var(--settings-track-height);
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--settings-fill) var(--range-progress),
+    var(--settings-track) var(--range-progress)
+  );
+}
+:root:is([data-surface="material"], [data-surface="fluent"])
+  .setting-range
+  input::-moz-range-track {
+  height: var(--settings-track-height);
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--settings-fill) var(--range-progress),
+    var(--settings-track) var(--range-progress)
+  );
+}
+:root:is([data-surface="material"], [data-surface="fluent"])
+  .setting-range
+  input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--settings-thumb-width);
+  height: var(--settings-thumb-height);
+  margin-top: calc(
+    (var(--settings-track-height) - var(--settings-thumb-height)) / 2
+  );
+  border: 0;
+  border-radius: 999px;
+  background: var(--settings-fill);
+}
+:root:is([data-surface="material"], [data-surface="fluent"])
+  .setting-range
+  input::-moz-range-thumb {
+  width: var(--settings-thumb-width);
+  height: var(--settings-thumb-height);
+  border: 0;
+  border-radius: 999px;
+  background: var(--settings-fill);
+}
+
+@media (forced-colors: active) {
+  :root:is([data-surface="material"], [data-surface="fluent"]) {
+    --settings-track: GrayText;
+    --settings-fill: Highlight;
+  }
+  :root:is([data-surface="material"], [data-surface="fluent"])
+    .setting-range
+    input {
+    appearance: auto;
+  }
+}
+:root:is([data-surface="material"], [data-surface="fluent"])
+  :is(
+    main .floating,
+    .header,
+    .page-hero,
+    .header nav,
+    .filter,
+    .view-button,
+    .catalog-sort,
+    .catalog-search,
+    .cta,
+    .soft-button,
+    .file-attachment,
+    .theme-switch,
+    .settings-card,
+    .setting-choices button,
+    .settings-reset,
+    .preview-button,
+    .back-top,
+    .cookie-consent,
+    .cookie-actions button
+  ) {
+  border-color: transparent !important;
+}
