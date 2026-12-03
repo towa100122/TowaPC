@@ -14,6 +14,9 @@ import {
   newsTagLabels,
   productColors,
   productTypeLabels,
+  englishFields,
+  englishSiteKeys,
+  translationKey,
 } from "../site-schema.js";
 
 const root = resolve(import.meta.dirname, "..");
@@ -35,7 +38,13 @@ const datasets = {
   partners: "partners.csv",
   contacts: "contacts.csv",
 };
-const documents = { terms: "terms.md", privacy: "privacy.md" };
+const documents = {
+  terms: "terms.md",
+  privacy: "privacy.md",
+  englishTerms: "en/terms.md",
+  englishPrivacy: "en/privacy.md",
+};
+const englishFile = resolve(root, "data/en/content.json");
 const isOfficialContact = ({ key }) =>
   key === "contactUrl" || /^(?:socials|labels)\./.test(key);
 const uploadRules = {
@@ -180,11 +189,14 @@ async function atomicWrite(path, content) {
 }
 
 async function readState() {
+  const english = JSON.parse(await readFile(englishFile, "utf8"));
   const result = {
     datasets: {},
     documents: {},
     schemas: csvSchemas,
     files: { ...datasets, ...documents },
+    englishFields,
+    englishSiteKeys,
     csrfToken,
   };
   for (const [name, file] of Object.entries(datasets)) {
@@ -196,6 +208,22 @@ async function readState() {
       name === "site" ? rows.filter((row) => !isOfficialContact(row)) : rows;
     if (name === "site")
       result.datasets.officialContacts = rows.filter(isOfficialContact);
+  }
+  for (const [name, [key]] of Object.entries(englishFields)) {
+    for (const row of result.datasets[name]) {
+      const identity = translationKey(row[key]);
+      row.english = Object.hasOwn(english[name], identity)
+        ? english[name][identity]
+        : {};
+    }
+  }
+  for (const row of result.datasets.site) {
+    if (englishSiteKeys.includes(row.key))
+      row.english = {
+        value: row.key.startsWith("about.")
+          ? english.about[row.key.slice(6)] || ""
+          : english[row.key] || "",
+      };
   }
   for (const [name, file] of Object.entries(documents)) {
     result.documents[name] = await readFile(
@@ -272,7 +300,74 @@ async function save(request) {
       .filter(Boolean)
       .concat(edited);
   }
-  await atomicWrite(resolve(root, "data", file), stringifyCsv(headers, rows));
+  const name = body.name;
+  const csvPath = resolve(root, "data", file);
+  let englishUpdate;
+  if (
+    (name === "site" || Object.hasOwn(englishFields, name)) &&
+    (body.rows.length === 0 ||
+      body.rows.some((row) => Object.hasOwn(row, "english")))
+  ) {
+    const source = await readFile(englishFile, "utf8");
+    const english = JSON.parse(source);
+    if (name === "site") {
+      for (const row of body.rows) {
+        if (
+          !englishSiteKeys.includes(row.key) ||
+          typeof row.english?.value !== "string"
+        )
+          continue;
+        const text = row.english.value.trim();
+        if (row.key.startsWith("about."))
+          english.about[row.key.slice(6)] = text;
+        else english[row.key] = text;
+      }
+    } else {
+      const [key, ...fields] = englishFields[name];
+      const existing = parseCsv(
+        await readFile(resolve(root, "data", file), "utf8"),
+      ).rows;
+      const entries = new Map(Object.entries(english[name]));
+      if (!body.rows.every((row) => Object.hasOwn(row, "english"))) {
+        return json(
+          { error: "エディタを再読み込みしてから保存してください。" },
+          400,
+        );
+      }
+      for (const row of existing) entries.delete(translationKey(row[key]));
+      const seen = new Set();
+      for (const row of body.rows) {
+        const identity = translationKey(String(row[key] ?? ""));
+        if (!identity || seen.has(identity))
+          return json(
+            { error: "翻訳と対応付ける項目名が空欄、または重複しています。" },
+            400,
+          );
+        seen.add(identity);
+        const values = fields.flatMap((field) => {
+          const value = row.english?.[field];
+          return typeof value === "string" && value.trim()
+            ? [[field, value.trim()]]
+            : [];
+        });
+        if (values.length) entries.set(identity, Object.fromEntries(values));
+      }
+      english[name] = Object.fromEntries(entries);
+    }
+    if (JSON.stringify(english) !== JSON.stringify(JSON.parse(source))) {
+      englishUpdate = JSON.stringify(english, null, 2) + "\n";
+    }
+  }
+  const previousCsv = englishUpdate ? await readFile(csvPath, "utf8") : null;
+  await atomicWrite(csvPath, stringifyCsv(headers, rows));
+  if (englishUpdate) {
+    try {
+      await atomicWrite(englishFile, englishUpdate);
+    } catch (error) {
+      await atomicWrite(csvPath, previousCsv);
+      throw error;
+    }
+  }
   return finishSave(file, body.check === true);
 }
 

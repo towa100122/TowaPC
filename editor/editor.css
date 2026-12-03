@@ -109,6 +109,7 @@ aside select {
   font-weight: 650;
 }
 #preview,
+#preview-en,
 #add,
 #save-check {
   border: 1px solid #c9cec3;
@@ -116,9 +117,21 @@ aside select {
   color: #20231e;
   text-align: center;
 }
-#preview[aria-disabled="true"] {
+:is(#preview, #preview-en)[aria-disabled="true"] {
   opacity: 0.55;
   cursor: default;
+}
+.english-fields {
+  grid-column: 1 / -1;
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #d8dad2;
+  border-radius: 12px;
+}
+.english-fields p {
+  margin: 0;
 }
 .section-heading {
   display: flex;

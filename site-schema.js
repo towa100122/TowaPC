@@ -98,3 +98,22 @@ export const requiredSiteKeys = [
 export const nonEmptySiteKeys = requiredSiteKeys.filter(
   (key) => key !== "joinUrl",
 );
+
+export const englishFields = {
+  news: ["id", "title", "body", "links", "attachments"],
+  products: ["id", "name", "category", "description", "links"],
+  members: ["name", "role", "description"],
+  partners: ["name", "role", "description"],
+  history: ["date", "date", "title", "description"],
+  contacts: ["label", "label", "description"],
+};
+
+export const englishSiteKeys = [
+  "headline",
+  "description",
+  "about.originTitle",
+  "about.originBody",
+  "about.statement",
+];
+export const translationKey = (value) =>
+  value.replace(/\\n|\r\n/g, "\n").trim();

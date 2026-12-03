@@ -9,6 +9,8 @@ const labels = {
   contacts: "追加の連絡先",
   terms: "利用規約",
   privacy: "プライバシーポリシー",
+  englishTerms: "利用規約（参考英訳）",
+  englishPrivacy: "プライバシーポリシー（参考英訳）",
 };
 let state;
 let current = "news";
@@ -27,6 +29,7 @@ const saveCheckButton = document.querySelector("#save-check");
 const checkButton = document.querySelector("#check");
 const addButton = document.querySelector("#add");
 const previewLink = document.querySelector("#preview");
+const englishPreview = document.querySelector("#preview-en");
 const contactLabels = {
   contactUrl: "お問い合わせ先（メール・URL）",
   "socials.youtube": "YouTubeのURL",
@@ -69,6 +72,8 @@ const hints = {
   attachments:
     "表示名|/files/ファイル名。アップロードすると自動で追加されます。",
   image: "サイト内の画像パス。ファイルを選ぶと自動で入力されます。",
+  category: "一覧のタグと絞り込みには「種類」が使われます。",
+  reading: "五十音順の並べ替えに使います。",
 };
 
 function snapshot(name) {
@@ -93,6 +98,10 @@ function syncButtons() {
   previewLink.setAttribute(
     "aria-disabled",
     String(!state || busy || dirty || !previewReady),
+  );
+  englishPreview.setAttribute(
+    "aria-disabled",
+    previewLink.getAttribute("aria-disabled"),
   );
   saveButton.disabled = !dirty || busy;
   saveCheckButton.disabled = !state || busy;
@@ -159,7 +168,7 @@ async function request(path, options) {
     throw new Error(result.error || result.output || "処理に失敗しました。");
   return result;
 }
-function fieldControl(row, field, index) {
+function fieldControl(row, field, index, english = false) {
   const wrapper = document.createElement("div");
   wrapper.className = `field ${["body", "description", "value", "links", "attachments"].includes(field) ? "wide" : ""}`;
   const label = document.createElement("label");
@@ -167,9 +176,12 @@ function fieldControl(row, field, index) {
     current === "history" && field === "date"
       ? "日時・学年"
       : fields[field] || field;
-  label.htmlFor = `${field}-${index}`;
+  label.htmlFor = `${english ? "en-" : ""}${field}-${index}`;
   wrapper.append(label);
-  const options = state.options[field];
+  const options =
+    english || (current === "history" && field === "color")
+      ? null
+      : state.options[field];
   let control;
   if (options) {
     control = document.createElement("select");
@@ -183,7 +195,7 @@ function fieldControl(row, field, index) {
     control = document.createElement("input");
     control.type = "text";
   }
-  control.id = `${field}-${index}`;
+  control.id = label.htmlFor;
   const value = row[field] || "";
   control.value = ["body", "description", "links", "attachments"].includes(
     field,
@@ -195,20 +207,26 @@ function fieldControl(row, field, index) {
   control.addEventListener("input", () => {
     row[field] = control.value;
     syncButtons();
-    renderRowList();
-    const heading = editor.querySelector("h2");
-    heading.textContent = rowTitle(row, index);
-    updatePreview();
+    if (!english) {
+      renderRowList();
+      const heading = editor.querySelector("h2");
+      heading.textContent = rowTitle(row, index);
+      updatePreview();
+    }
   });
   wrapper.append(control);
-  if (hints[field]) {
+  if (hints[field] || (current === "history" && field === "color")) {
     const hint = document.createElement("small");
     hint.id = `${control.id}-hint`;
-    hint.textContent = hints[field];
+    hint.textContent =
+      hints[field] || "色付きカードが有効なときに使う色。例：#91B89D";
     control.setAttribute("aria-describedby", hint.id);
     wrapper.append(hint);
   }
-  if (field === "image" || (current === "news" && field === "attachments")) {
+  if (
+    !english &&
+    (field === "image" || (current === "news" && field === "attachments"))
+  ) {
     const upload = document.createElement("input");
     upload.type = "file";
     upload.setAttribute(
@@ -262,6 +280,8 @@ function updatePreview() {
     officialContacts: "contact/",
     terms: "terms/",
     privacy: "privacy/",
+    englishTerms: "terms/",
+    englishPrivacy: "privacy/",
   };
   const row = state.datasets[current]?.[selected];
   const path =
@@ -273,6 +293,7 @@ function updatePreview() {
           ? "about/"
           : targets[current] || "";
   previewLink.href = `http://127.0.0.1:4174/${path}`;
+  englishPreview.href = `http://127.0.0.1:4174/en/${path}`;
 }
 
 function render() {
@@ -313,6 +334,20 @@ function render() {
   state.schemas[state.files[current]].forEach((field) =>
     card.append(fieldControl(row, field, selected)),
   );
+  if (row.english) {
+    const translations = document.createElement("fieldset");
+    translations.className = "english-fields";
+    const legend = document.createElement("legend");
+    legend.textContent = "英語版";
+    const note = document.createElement("p");
+    note.textContent = "空欄の項目は日本語の設定を使います。";
+    translations.append(legend, note);
+    const fields =
+      current === "site" ? ["value"] : state.englishFields[current].slice(1);
+    for (const field of fields)
+      translations.append(fieldControl(row.english, field, selected, true));
+    card.append(translations);
+  }
   const actions = document.createElement("div");
   actions.className = "row-actions";
   const remove = document.createElement("button");
@@ -364,9 +399,10 @@ dataset.addEventListener("change", () => {
 rowSearch.addEventListener("input", renderRowList);
 addButton.addEventListener("click", () => {
   const file = state.files[current];
-  state.datasets[current].push(
-    Object.fromEntries(state.schemas[file].map((field) => [field, ""])),
-  );
+  state.datasets[current].push({
+    ...Object.fromEntries(state.schemas[file].map((field) => [field, ""])),
+    ...(Object.hasOwn(state.englishFields, current) ? { english: {} } : {}),
+  });
   selected = state.datasets[current].length - 1;
   rowSearch.value = "";
   render();
@@ -438,8 +474,8 @@ saveCheckButton.addEventListener("click", () =>
   runAction(() => saveCurrent(true)),
 );
 checkButton.addEventListener("click", () => runAction(checkSaved));
-previewLink.addEventListener("click", (event) => {
-  if (previewLink.getAttribute("aria-disabled") !== "true") return;
+function verifyPreview(event) {
+  if (event.currentTarget.getAttribute("aria-disabled") !== "true") return;
   event.preventDefault();
   if (state && !busy)
     setStatus(
@@ -447,7 +483,9 @@ previewLink.addEventListener("click", (event) => {
         ? "保存するとプレビューに反映されます。"
         : "検査からプレビューを更新してください。",
     );
-});
+}
+previewLink.addEventListener("click", verifyPreview);
+englishPreview.addEventListener("click", verifyPreview);
 window.addEventListener("beforeunload", (event) => {
   if (![...saved.keys()].some((name) => isDirty(name))) return;
   event.preventDefault();

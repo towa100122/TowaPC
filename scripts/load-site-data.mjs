@@ -1,7 +1,12 @@
 import { readFile, stat } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parseCsv } from "../csv.js";
-import { dataFiles, directSiteKeys } from "../site-schema.js";
+import {
+  dataFiles,
+  directSiteKeys,
+  englishFields,
+  translationKey,
+} from "../site-schema.js";
 
 function formatSize(bytes) {
   if (bytes < 1024) return `${bytes} B`;
@@ -87,22 +92,20 @@ export async function loadEnglishContent(root, data) {
   );
   const translated = {
     ...data,
-    description: content.description,
-    about: { ...data.about, ...content.about },
+    headline: content.headline || data.headline,
+    description: content.description || data.description,
+    about: {
+      ...data.about,
+      ...Object.fromEntries(
+        Object.entries(content.about).filter(([, value]) => value),
+      ),
+    },
     legal: {},
   };
-  const identity = {
-    news: "id",
-    products: "id",
-    members: "name",
-    partners: "name",
-    history: "date",
-    contacts: "label",
-  };
-  for (const [group, key] of Object.entries(identity)) {
+  for (const [group, [key]] of Object.entries(englishFields)) {
     translated[group] = data[group].map((item) => {
       const translations = content[group];
-      const sourceKey = item[key].replace(/\\n|\r\n/g, "\n");
+      const sourceKey = translationKey(item[key]);
       const entry = Object.hasOwn(translations, sourceKey)
         ? translations[sourceKey]
         : undefined;

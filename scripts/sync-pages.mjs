@@ -55,7 +55,7 @@ const english = await loadEnglishContent(root, data);
 
 globalThis.location = new URL("https://towapc.com/");
 globalThis.localStorage = { getItem: () => null, setItem: () => {} };
-const [{ site }, views, appearance, ui] = await Promise.all([
+const [{ site, safeImageSource }, views, appearance, ui] = await Promise.all([
   import("../site-data.js"),
   import("../page-views.js"),
   import("../appearance-settings.js"),
@@ -170,7 +170,11 @@ function renderDocument(page) {
             label: "お知らせの記事",
             links: localizedPages
               .filter((entry) => entry.route === "news" && entry.id)
-              .map(({ file, title }) => ({ path: pathFor(file), title })),
+              .map(({ file, id, title }) => ({
+                path: pathFor(file),
+                title:
+                  content.news.find((item) => item.id === id)?.title || title,
+              })),
           },
           {
             label: "旧URL",
@@ -191,6 +195,9 @@ function renderDocument(page) {
     ? `<div class="page-home-link wrap"><a class="text-link" href="${aboutChild ? "/about/" : "/"}">${ui.icon("left")} ${aboutChild ? "Aboutに戻る" : "ホームに戻る"}</a></div>`
     : "";
   const replacements = {
+    "{{SITE_LOGO}}": escapeAttribute(
+      safeImageSource(content.logo) || "/assets/TowaPC.svg",
+    ),
     "{{LANGUAGE}}": page.language,
     "{{TITLE}}": escapeAttribute(title),
     "{{DESCRIPTION}}": escapeAttribute(description),
