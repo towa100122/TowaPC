@@ -36,15 +36,6 @@
   }
 }
 @media (max-width: 720px) {
-  :root:is([data-surface="material"], [data-surface="fluent"]) .news-toolbar {
-    align-items: flex-start;
-  }
-  :root:is([data-surface="material"], [data-surface="fluent"])
-    .news-toolbar
-    .filters {
-    flex-wrap: wrap;
-    overflow: visible;
-  }
   :root {
     --header-height: 64px;
   }
