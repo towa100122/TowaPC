@@ -1,4 +1,8 @@
 /* Keep focus indicators and content separators while removing card edges. */
+:root[data-surface="shadowless"] {
+  --control-drop-shadow: none;
+}
+
 :root[data-surface="shadowless"] main *,
 :root[data-surface="shadowless"] .header,
 :root[data-surface="shadowless"] footer,

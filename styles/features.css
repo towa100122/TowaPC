@@ -141,7 +141,7 @@ body.dialog-open {
   padding: 0;
   place-items: center;
   border: 0;
-  border-radius: 50%;
+  border-radius: inherit;
   background: #eceee8;
 }
 
@@ -238,7 +238,7 @@ body.dialog-open {
   padding: 0;
   place-items: center;
   border: 0;
-  border-radius: 50%;
+  border-radius: inherit;
   background: #eceee8;
 }
 
@@ -604,11 +604,6 @@ body.dialog-open {
   filter: grayscale(1) contrast(1.4) invert(1);
 }
 
-:root[data-theme="dark"] .member-dialog-close,
-:root[data-theme="dark"] .project-dialog-close {
-  background: transparent;
-}
-
 :root[data-surface="standard"] .setting-choices button {
   border-color: transparent;
   box-shadow: var(--inner);
@@ -948,7 +943,8 @@ body.dialog-open {
 :root .section.join-section .join-box .join-pending {
   background: #ededed;
   color: #555;
-  box-shadow: none;
+  border-radius: inherit;
+  box-shadow: var(--control-drop-shadow);
   cursor: default;
 }
 
@@ -993,13 +989,12 @@ body.dialog-open {
 
 .member-dialog-close,
 .project-dialog-close {
-  background: transparent;
+  box-shadow: var(--control-drop-shadow);
 }
 
 .project-dialog:has(> .project-dialog-image) .project-dialog-close {
   background: rgba(255, 255, 255, 0.86);
   color: #171a16;
-  box-shadow: none;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }

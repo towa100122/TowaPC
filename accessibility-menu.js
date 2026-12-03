@@ -128,6 +128,7 @@ export function setupAccessibilityMenu() {
       <h2 id="accessibility-title">アクセシビリティ</h2>
       <form method="dialog"><button aria-label="閉じる" autofocus>${icon("close")}</button></form>
     </div>
+    <div class="accessibility-body">
     <fieldset>
       <legend>ワンクリック設定</legend>
       <div class="accessibility-actions">
@@ -147,8 +148,8 @@ export function setupAccessibilityMenu() {
         ${select("font", "フォント", ["標準", "ゴシック体", "明朝体", "等幅"])}
         ${select("cursor", "カーソル", ["標準", "大きく"])}
         ${select("saturation", "色彩度の設定", ["標準", "抑える", "モノクロ", "鮮やかに"])}
-        ${toggles.map(check).join("")}
       </div>
+      <div class="accessibility-toggles">${toggles.map(check).join("")}</div>
     </fieldset>
     <fieldset>
       <legend>読み上げと操作</legend>
@@ -164,7 +165,8 @@ export function setupAccessibilityMenu() {
       <p class="accessibility-help">ページの読み上げは Ctrl + Shift + 1、選んだ文の読み上げは Ctrl + Shift + 2。読み上げには端末の音声を使います。</p>
     </fieldset>
     <p class="accessibility-status" role="status"></p>
-    <section class="accessibility-output" aria-label="結果" hidden></section>`;
+    <section class="accessibility-output" aria-label="結果" hidden></section>
+    </div>`;
   const status = dialog.querySelector(".accessibility-status");
   const output = dialog.querySelector(".accessibility-output");
   const tooltip = document.createElement("div");
@@ -509,6 +511,24 @@ export function setupAccessibilityMenu() {
       });
   });
   dialog.addEventListener("close", () => recognition?.abort());
+  function isBackdrop(event) {
+    if (event.target !== dialog) return false;
+    const box = dialog.getBoundingClientRect();
+    return (
+      event.clientX < box.left ||
+      event.clientX >= box.right ||
+      event.clientY < box.top ||
+      event.clientY >= box.bottom
+    );
+  }
+  let backdropPress = false;
+  dialog.addEventListener("pointerdown", (event) => {
+    backdropPress = event.button === 0 && isBackdrop(event);
+  });
+  dialog.addEventListener("click", (event) => {
+    if (backdropPress && isBackdrop(event)) dialog.close();
+    backdropPress = false;
+  });
   document.addEventListener("focusin", (event) => {
     if (
       event.target.closest("main, .header") &&

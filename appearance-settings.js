@@ -6,6 +6,7 @@ const TEMP_THEME_KEY = "towapc-temporary-theme";
 
 const defaults = {
   accessibilityMenu: false,
+  secretUnlocked: false,
   reduceMotion: false,
   underlineLinks: false,
   theme: "light",
@@ -87,6 +88,7 @@ function normalizeSettings(source, base = defaults) {
     "reduceMotion",
     "underlineLinks",
     "accessibilityMenu",
+    "secretUnlocked",
   ]) {
     if (typeof source[key] === "boolean") settings[key] = source[key];
   }
@@ -489,8 +491,10 @@ export function renderAppearanceLab() {
         ${headerSettings()}
         ${themeSettings()}
         ${shapeSettings()}
-        ${accessibilitySettings()}
-        ${secretSettings()}
+        <div class="settings-secret-pair">
+          ${accessibilitySettings()}
+          ${secretSettings()}
+        </div>
         ${importSettings()}
       </div>
       <div class="settings-reset floating">
@@ -599,13 +603,24 @@ function setupSecretSettings() {
       taps = 0;
     }
     if (++taps < 5) return;
-    panel.hidden = false;
-    trigger.setAttribute("aria-expanded", "true");
+    appearanceSettings.secretUnlocked = true;
+    saveSettings();
+    syncControls();
     panel.querySelector("button")?.focus();
   });
 }
 
 function syncControls() {
+  const secretVisible =
+    appearanceSettings.secretUnlocked ||
+    appearanceSettings.animationMode ||
+    appearanceSettings.newYearCountdown;
+  const secret = document.getElementById("appearance-secret");
+  if (secret) secret.hidden = !secretVisible;
+  document
+    .querySelector("[data-secret-trigger]")
+    ?.setAttribute("aria-expanded", String(secretVisible));
+
   document.querySelectorAll("[data-setting]").forEach((button) => {
     button.setAttribute(
       "aria-pressed",

@@ -4,8 +4,7 @@
     grid-template-columns: 1fr;
   }
   .settings-motion,
-  .settings-header,
-  .secret-settings {
+  .settings-header {
     grid-column: auto;
   }
   .settings-card {
