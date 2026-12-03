@@ -364,16 +364,12 @@ function themeSettings() {
     ["dark", "Dark", "暗い表示"],
   ];
   const surfaces = [
-    ["standard", "標準", "TowaPCの基本"],
-    ["material", "Material 3 Expressive", "色の階層と、選択に応じて変わる形"],
-    [
-      "fluent",
-      "Fluent Design",
-      "細い枠線と控えめな影。差し色はカラーテーマに連動",
-    ],
-    ["paper", "Paper", "影を抑えた紙面"],
-    ["shadowless", "Shadowless", "影と飾り枠なし"],
-    ["monochrome", "Monochrome", "線と白黒、影なし"],
+    ["standard", "標準"],
+    ["material", "Material 3 Expressive"],
+    ["fluent", "Fluent Design"],
+    ["paper", "Paper"],
+    ["shadowless", "Shadowless"],
+    ["monochrome", "Monochrome"],
   ];
   const accents = [
     ["standard", "標準", "TowaPC Yellow"],
