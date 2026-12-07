@@ -37,6 +37,14 @@ function expectPreviewHeaders(response, path) {
 
 try {
   const state = await waitForEditor();
+  const editorPage = await fetch(origin);
+  if (
+    !editorPage.ok ||
+    !editorPage.headers.get("content-type")?.startsWith("text/html") ||
+    !(await editorPage.text()).includes('<meta name="robots" content="noindex"')
+  ) {
+    throw new Error("EditorのHTMLまたはnoindexを確認できません。");
+  }
   const invalidBody = JSON.stringify({ kind: "dataset", name: "invalid" });
   for (const path of ["/api/save", "/api/upload", "/api/check"]) {
     await expectStatus(

@@ -108,7 +108,7 @@ const requiredClientFiles = [
   "assets/social-youtube.svg",
   "data/terms.md",
   "data/privacy.md",
-  "editor/index.html",
+  "editor/index.html.tmpl",
   "editor/editor.css",
   "editor/server.mjs",
   "files/.gitkeep",

@@ -7,8 +7,8 @@
     "sync-pages": "bun scripts/sync-pages.mjs",
     "sync:views": "bun scripts/sync-catalog-views.mjs",
     "check": "bun scripts/check-site.mjs",
-    "format": "prettier --write \"*.js\" \"scripts/*.mjs\" \"editor/*.{js,mjs,css,html}\" \"styles/*.css\" templates/page.html",
-    "format:check": "prettier --check \"*.js\" \"scripts/*.mjs\" \"editor/*.{js,mjs,css,html}\" \"styles/*.css\" templates/page.html"
+    "format": "prettier --write \"*.js\" \"scripts/*.mjs\" \"editor/*.{js,mjs,css}\" \"styles/*.css\" && prettier --write --parser html templates/page.html.tmpl editor/index.html.tmpl",
+    "format:check": "prettier --check \"*.js\" \"scripts/*.mjs\" \"editor/*.{js,mjs,css}\" \"styles/*.css\" && prettier --check --parser html templates/page.html.tmpl editor/index.html.tmpl"
   },
   "devDependencies": {
     "@fluentui/react-theme": "9.2.3",

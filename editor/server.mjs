@@ -437,7 +437,7 @@ function queueSiteUpdate(task) {
 }
 
 const staticFiles = {
-  "/": "index.html",
+  "/": "index.html.tmpl",
   "/editor.js": "editor.js",
   "/editor.css": "editor.css",
 };

@@ -34,7 +34,7 @@
 - CSSは `styles` 内で基礎、ページ、レスポンシブ、ダーク、Cookie、Appearance Lab、Material 3 Expressive、Fluent Design、Monochrome、特殊演出に分ける。巨大なCSSへ再結合しない。
 - HTML内へ長いJavaScriptやCSSを書かない。初期テーマは `theme-bootstrap.js`、アクセス解析は `analytics.js` を使う。
 - `theme-bootstrap.js`は`sync-pages`がテンプレートの`/*__THEME_BOOTSTRAP__*/`へインライン展開し、外部ファイル待ちより前にテーマを確定する。Cloudflare Rocket Loaderによる遅延を防ぐため、このscriptの`data-cfasync="false"`を外さない。
-- 全ページ共通のHTMLは `templates/page.html` だけを直接編集する。
+- 全ページ共通のHTMLは `templates/page.html.tmpl` だけを直接編集する。
 - 正式URLは`/products/`、`/news/`、`/news/{id}/`。旧`/product/`、`/information/`、`/information/{id}/`は静的移動ページとしてのみ維持する。
 - `bun run editor`は127.0.0.1専用の管理GUIを起動する。POST APIはEditor自身のOriginと起動ごとのCSRF tokenを両方検証し、CSV・規約Markdown・画像・News添付をOS非依存のパス検証で許可先だけへatomic writeする。画像uploadはPNG、JPEG、WebP、GIFだけを許可し、SVGは追加できない。Git操作は行わない。
 - ローカルエディタでは対象ページと一覧から1件ずつ編集する。メール・SNSなど `site.csv` の公式連絡先は「連絡先」に分類する。英訳の欄は `data/en/content.json`、規約の参考英訳は `data/en/` のMarkdownに保存する。保存後に日英のプレビュー用ページを生成し、「保存して検査」では追加で検査を行う。

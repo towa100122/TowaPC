@@ -12,7 +12,10 @@ import {
 
 const root = resolve(import.meta.dirname, "..");
 await buildThemePalettes(root);
-const template = await readFile(resolve(root, "templates/page.html"), "utf8");
+const template = await readFile(
+  resolve(root, "templates/page.html.tmpl"),
+  "utf8",
+);
 const themeBootstrap = await readFile(
   resolve(root, "theme-bootstrap.js"),
   "utf8",
