@@ -1,6 +1,6 @@
 {
   "news": {
-    "site-update-2026-12-04": 3,
+    "site-update-2026-12-04": 4,
     "site-interface-update-2026-12-03": 4,
     "site-updating-comp": 11,
     "site-updating-1": 2,
@@ -8,7 +8,7 @@
     "site-teams-of-service": 5
   },
   "product": {
-    "neko-bousai-now": 7,
-    "necoos": 0
+    "neko-bousai-now": 11,
+    "necoos": 1
   }
 }
