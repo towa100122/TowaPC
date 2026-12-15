@@ -53,8 +53,8 @@
   cursor: pointer;
 }
 .product-art {
-  height: 120px;
-  flex: 0 0 120px;
+  height: 140px;
+  flex: 0 0 140px;
   overflow: hidden;
   display: grid;
   place-items: center;
