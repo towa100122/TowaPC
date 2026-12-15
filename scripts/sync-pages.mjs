@@ -43,7 +43,7 @@ const publicScriptFiles = [
   "ui.js",
 ];
 const assetSources = await Promise.all(
-  [...styleFiles, ...publicScriptFiles].map((file) =>
+  [...styleFiles, ...publicScriptFiles, "assets/TowaPC.svg"].map((file) =>
     readFile(resolve(root, file), "utf8"),
   ),
 );
@@ -199,7 +199,10 @@ function renderDocument(page) {
     : "";
   const replacements = {
     "{{SITE_LOGO}}": escapeAttribute(
-      safeImageSource(content.logo) || "/assets/TowaPC.svg",
+      (safeImageSource(content.logo) || "/assets/TowaPC.svg").replace(
+        /^\/assets\/TowaPC\.svg$/,
+        `/assets/TowaPC.svg?v=${assetVersion}`,
+      ),
     ),
     "{{LANGUAGE}}": page.language,
     "{{TITLE}}": escapeAttribute(title),

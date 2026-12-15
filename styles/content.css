@@ -67,6 +67,16 @@
   object-fit: contain;
   background: var(--product-image-matte, transparent);
 }
+[data-project-card="neko-bousai-now"] .product-art {
+  container-type: size;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+@container (min-aspect-ratio: 3/2) {
+  [data-project-card="neko-bousai-now"] .product-image {
+    object-fit: cover;
+    object-position: center;
+  }
+}
 [data-project-card="neko-bousai-now"] {
   --product-image-matte: #17181d;
 }
