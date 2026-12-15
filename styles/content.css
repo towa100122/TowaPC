@@ -67,6 +67,11 @@
   object-fit: contain;
   background: var(--product-image-matte, transparent);
 }
+@media (min-width: 721px) {
+  [data-project-card="neko-bousai-now"] .product-image {
+    scale: 1.12;
+  }
+}
 [data-project-card="neko-bousai-now"] .product-art {
   container-type: size;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
