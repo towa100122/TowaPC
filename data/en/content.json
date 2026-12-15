@@ -7,7 +7,7 @@
   },
   "products": {
     "neko-bousai-now": {
-      "name": "NekoBousaiNow",
+      "name": "NecoBousaiNow",
       "category": "NO-LONGER-USE-THIS",
       "description": "Coming soon..."
     },
@@ -49,7 +49,7 @@
   "members": {
     "towa": {
       "role": "Lead",
-      "description": "Towa leads TowaPC. He started using Scratch in 2022 and largely stepped away in 2026. His main strength is UI design. He is developing NekoBousaiNow, disaster preparedness software, and continues to learn programming."
+      "description": "Towa leads TowaPC. He started using Scratch in 2022 and largely stepped away in 2026. His main strength is UI design. He is developing NecoBousaiNow, disaster preparedness software, and continues to learn programming."
     }
   },
   "partners": {

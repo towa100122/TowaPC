@@ -141,6 +141,13 @@ p {
   height: auto;
   max-height: 44px;
 }
+.header > .brand {
+  min-width: 0;
+}
+.header .custom-logo {
+  max-width: 100%;
+  object-fit: contain;
+}
 .header nav {
   display: flex;
   align-items: center;
