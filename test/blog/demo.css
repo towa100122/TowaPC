@@ -1,0 +1,233 @@
+[data-tint="0"] {
+  --tint: #c3e4ff;
+  --deep: #17558c;
+}
+[data-tint="1"] {
+  --tint: #ffd6df;
+  --deep: #91274e;
+}
+[data-tint="2"] {
+  --tint: #e3d9ff;
+  --deep: #563897;
+}
+[data-tint="3"] {
+  --tint: #ffdfb4;
+  --deep: #874511;
+}
+[data-tint="4"] {
+  --tint: #bcefdc;
+  --deep: #126147;
+}
+.demo-filters {
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.demo-filters label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.demo-filters select {
+  border-radius: 22px;
+  min-width: 115px;
+}
+.blog-picker,
+.blog-tags,
+.blog-credit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.blog-picker {
+  order: -1;
+  flex-wrap: wrap;
+}
+.blog-picker button,
+.act-tag[data-tint] {
+  color: var(--deep, var(--ink));
+  background: var(--tint, var(--paper));
+  border: 0;
+  border-radius: 99px;
+  font-weight: 600;
+}
+.blog-picker button {
+  font-size: 14px;
+  cursor: pointer;
+  padding: 10px 18px;
+  min-height: 42px;
+  transition:
+    background 0.16s,
+    transform 0.16s;
+}
+.blog-picker button:hover {
+  transform: translateY(-2px);
+}
+.blog-picker button[aria-pressed="true"] {
+  background: var(--deep, var(--ink));
+  color: var(--tint, var(--paper));
+}
+.blog-picker button[aria-pressed="true"]:not(:first-child)::before {
+  content: "✓ ";
+  font-weight: bold;
+}
+.blog-feed {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.blog-entry {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.blog-entry[hidden] {
+  display: none;
+}
+.blog-entry:first-child:not([hidden]) {
+  grid-column: 1/-1;
+  grid-template-columns: 55% minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 60px);
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+}
+.blog-cover {
+  aspect-ratio: 1.5;
+  overflow: hidden;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--line);
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.blog-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.32s;
+}
+.blog-entry:hover img {
+  transform: scale(1.035);
+}
+.blog-entry:first-child .blog-cover {
+  aspect-ratio: 1.95;
+}
+.blog-copy h2 {
+  font-size: 19px;
+  line-height: 1.5;
+  margin: 9px 0;
+}
+.blog-entry:first-child h2 {
+  font-size: clamp(24px, 2.45vw, 34px);
+}
+.blog-copy p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.blog-entry:first-child p {
+  font-size: 16px;
+  -webkit-line-clamp: 3;
+}
+.blog-credit {
+  margin-top: 14px;
+  font-size: 13px;
+  gap: 14px;
+}
+.blog-credit time {
+  color: var(--muted);
+}
+.blog-tags {
+  flex-wrap: wrap;
+}
+.act-tag[data-tint] {
+  padding: 3px 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+@media (max-width: 960px) {
+  .blog-feed {
+    grid-template-columns: 1fr;
+  }
+  .blog-entry {
+    grid-template-columns: 32% 1fr;
+  }
+  .blog-entry:first-child:not([hidden]) {
+    grid-template-columns: 48% 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .blog-entry:first-child:not([hidden]) {
+    display: block;
+  }
+  .blog-entry:first-child .blog-cover {
+    margin-bottom: 18px;
+  }
+  .blog-picker {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 4px 0;
+    max-width: 100%;
+  }
+  .blog-picker button {
+    flex: none;
+    padding: 8px 14px;
+  }
+  .blog-entry {
+    gap: 14px;
+  }
+  .blog-copy h2 {
+    font-size: 16px;
+  }
+  .blog-entry:not(:first-child) p {
+    display: none;
+  }
+  .blog-credit {
+    font-size: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .demo-filters {
+    gap: 10px;
+  }
+  .blog-feed {
+    gap: 24px;
+  }
+}
+
+.demo-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 26px;
+}
+.demo-filters label {
+  font-weight: 600;
+}
+.demo-filters select {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  color: inherit;
+  border: 0;
+  font: inherit;
+  padding: 10px 16px;
+}
+.demo-filters option {
+  background: Canvas;
+  color: CanvasText;
+}
+.blog-entry[hidden] {
+  display: none;
+}
+.demo-notice {
+  font-size: 14px;
+  line-height: 1.7;
+  display: block;
+  margin-top: 10px;
+}
