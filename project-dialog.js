@@ -1,5 +1,5 @@
 import { escapeHtml, safeHttpUrl, safeImageSource, site } from "./site-data.js";
-import { shareLinks, icon, textWithBreaks } from "./ui.js";
+import { icon, textWithBreaks } from "./ui.js";
 import { localizeMarkup } from "./locale.js";
 
 let previousFocus;
@@ -84,15 +84,12 @@ function openDialog(project, trigger) {
     <div class="project-dialog-copy">
       <h2 id="project-dialog-title">${escapeHtml(project.name)}</h2>
       <p>${textWithBreaks(project.description || "")}</p>
-      ${shareLinks(project.name, (document.documentElement.lang === "en" ? "/en" : "") + "/products/?product=" + encodeURIComponent(project.id))}
       ${action ? `<a class="project-dialog-move" href="${escapeHtml(action.url)}" target="_blank" rel="noopener">${escapeHtml(action.label)} ${icon("external")}</a>` : '<span class="project-dialog-move is-disabled">リンク準備中</span>'}
     </div>
   </section>`);
   document.body.append(backdrop);
   setBackgroundInert(backdrop);
   document.body.classList.add("dialog-open");
-  if (navigator.share)
-    backdrop.querySelector("[data-share-native]").hidden = false;
   const dialog = backdrop.querySelector(".project-dialog");
   backdrop.querySelector("[data-project-dialog-close]").focus();
   backdrop.addEventListener("keydown", (event) => trapFocus(event, dialog));

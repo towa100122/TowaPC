@@ -72,10 +72,10 @@ export function shareLinks(title, path) {
   const url = "https://towapc.com" + path;
   const encoded = encodeURIComponent(url);
   return `<div class="share-links" data-share-url="${escapeHtml(url)}" data-share-title="${escapeHtml(title)}">
- <span>共有</span>
- <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&amp;url=${encoded}" target="_blank" rel="noopener noreferrer">X</a>
- <a href="https://social-plugins.line.me/lineit/share?url=${encoded}" target="_blank" rel="noopener noreferrer">LINE</a>
- <button type="button" data-share-copy>リンクをコピー</button>
- <button type="button" data-share-native hidden>その他の共有先</button>
+
+ <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&amp;url=${encoded}" target="_blank" rel="noopener noreferrer" class="share-x" aria-label="Xで共有"></a>
+ <a href="https://social-plugins.line.me/lineit/share?url=${encoded}" target="_blank" rel="noopener noreferrer" class="share-line" aria-label="LINEで共有"></a>
+ <button type="button" data-share-copy aria-label="リンクをコピー">${icon("copy")}</button>
+ <button type="button" data-share-native hidden aria-label="その他の共有先"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5 15.4 6.5M8.6 13.5 15.4 17.5"/></svg></button>
  <small role="status"></small></div>`;
 }
