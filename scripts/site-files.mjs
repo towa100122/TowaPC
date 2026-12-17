@@ -12,6 +12,7 @@ const basePages = [
   ["join/index.html", "join", "", "Join"],
   ["members/index.html", "members", "", "Members"],
   ["products/index.html", "products", "", "Products"],
+  ["act/index.html", "act", "", "Act to"],
   ["news/index.html", "news", "", "News"],
   ["privacy/index.html", "privacy", "", "Privacy Policy"],
   ["terms/index.html", "terms", "", "Terms of Service"],
@@ -22,7 +23,22 @@ export async function getPageDescriptors(root) {
   const news = parseCsv(
     await readFile(resolve(root, "data/news.csv"), "utf8"),
   ).rows;
+  const act = parseCsv(
+    await readFile(resolve(root, "data/act.csv"), "utf8"),
+  ).rows;
+  const ids = new Set();
+  for (const { id } of act) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || ids.has(id))
+      throw new Error("act.csv: invalid or duplicate id: " + id);
+    ids.add(id);
+  }
   const pages = [
+    ...act.map(({ id, title }) => ({
+      file: "act/" + id + "/index.html",
+      route: "act",
+      id,
+      title,
+    })),
     ...basePages.map(([file, route, id, title]) => ({
       file,
       route,

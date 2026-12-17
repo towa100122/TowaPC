@@ -1,5 +1,6 @@
 const labels = {
   news: "お知らせ",
+  act: "Act to（ブログ）",
   products: "製品",
   site: "サイト基本情報",
   history: "沿革",
@@ -45,6 +46,8 @@ const fields = {
   id: "識別子",
   date: "日付",
   tag: "タグ",
+  author: "執筆者",
+  tags: "タグ",
   title: "タイトル",
   body: "本文",
   image: "画像パス",
@@ -67,6 +70,8 @@ const fields = {
 };
 
 const hints = {
+  tags: "複数のタグは「、」で区切ります。",
+  body: "見出しは「### 」、箇条書きは「- 」で始めます。",
   id: "半角英小文字・数字・ハイフン。詳細ページのURLに使います。",
   links: "表示名|URL で入力します。複数ある場合は改行で区切ります。",
   attachments:
@@ -106,7 +111,16 @@ function syncButtons() {
   saveButton.disabled = !dirty || busy;
   saveCheckButton.disabled = !state || busy;
   checkButton.disabled = !state || busy;
+
   dataset.disabled = !state || busy;
+  document.querySelectorAll("[data-section]").forEach((button) => {
+    button.disabled = busy;
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.section === current),
+    );
+    button.classList.toggle("unsaved", isDirty(button.dataset.section));
+  });
   rowBrowser.inert = busy;
   editor.inert = busy;
 }
@@ -138,7 +152,14 @@ function renderRowList() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "row-picker";
+
     button.textContent = title;
+    const meta = [row.date, row.author, row.tag].filter(Boolean).join(" · ");
+    if (meta) {
+      const caption = document.createElement("small");
+      caption.textContent = meta;
+      button.append(caption);
+    }
     button.setAttribute("aria-current", index === selected ? "true" : "false");
     button.addEventListener("click", () => {
       selected = index;
@@ -194,6 +215,8 @@ function fieldControl(row, field, index, english = false) {
   else {
     control = document.createElement("input");
     control.type = "text";
+    if (field === "date" && ["news", "act"].includes(current))
+      control.placeholder = "YYYY.MM.DD";
   }
   control.id = label.htmlFor;
   const value = row[field] || "";
@@ -214,6 +237,21 @@ function fieldControl(row, field, index, english = false) {
       updatePreview();
     }
   });
+
+  if (field === "author") {
+    const names = document.createElement("datalist");
+    names.id = "authors-" + index;
+    for (const name of new Set(
+      [
+        ...state.datasets.members.map((m) => m.name),
+        ...state.datasets.act.map((p) => p.author),
+      ].filter(Boolean),
+    ))
+      names.append(new Option(name, name));
+    control.setAttribute("list", names.id);
+    wrapper.append(names);
+  }
+  if (field === "body") control.rows = 10;
   wrapper.append(control);
   if (hints[field] || (current === "history" && field === "color")) {
     const hint = document.createElement("small");
@@ -253,6 +291,7 @@ function fieldControl(row, field, index, english = false) {
                   .filter(Boolean)
                   .join(";;");
           control.value = row[field];
+          control.dispatchEvent(new Event("input"));
           syncButtons();
           setStatus(
             `${result.path}へ追加しました。保存するとCSVへ反映されます。`,
@@ -264,7 +303,24 @@ function fieldControl(row, field, index, english = false) {
         }
       }),
     );
+
     wrapper.append(upload);
+    if (field === "image") {
+      const preview = document.createElement("img");
+      preview.alt = "画像プレビュー";
+      preview.className = "image-preview";
+      const refresh = () => {
+        preview.hidden =
+          !/^\/assets\/[a-zA-Z0-9_./-]+$/.test(control.value) ||
+          control.value.includes("..");
+        if (!preview.hidden)
+          preview.src = "http://127.0.0.1:4174" + control.value;
+      };
+      preview.onerror = () => (preview.hidden = true);
+      control.addEventListener("input", refresh);
+      refresh();
+      wrapper.append(preview);
+    }
   }
   return wrapper;
 }
@@ -272,6 +328,7 @@ function fieldControl(row, field, index, english = false) {
 function updatePreview() {
   const targets = {
     news: "news/",
+    act: "act/",
     products: "products/",
     history: "about/",
     members: "members/",
@@ -285,8 +342,8 @@ function updatePreview() {
   };
   const row = state.datasets[current]?.[selected];
   const path =
-    current === "news" && /^[a-z0-9-]+$/.test(row?.id || "")
-      ? `news/${row.id}/`
+    ["news", "act"].includes(current) && /^[a-z0-9-]+$/.test(row?.id || "")
+      ? `${current}/${row.id}/`
       : current === "site" && row?.key === "joinUrl"
         ? "join/"
         : current === "site" && row?.key?.startsWith("about.")
@@ -316,12 +373,16 @@ function render() {
     return;
   }
   rowBrowser.hidden = false;
+  addButton.textContent =
+    { news: "お知らせを追加", act: "記事を書く", products: "製品を追加" }[
+      current
+    ] || "項目を追加";
   addButton.hidden = current === "officialContacts";
   renderRowList();
   const row = state.datasets[current][selected];
   if (!row) {
     const empty = document.createElement("p");
-    empty.textContent = "「項目を追加」から編集を始められます。";
+    empty.textContent = `「${addButton.textContent}」から編集を始められます。`;
     editor.append(empty);
     return;
   }
@@ -335,10 +396,10 @@ function render() {
     card.append(fieldControl(row, field, selected)),
   );
   if (row.english) {
-    const translations = document.createElement("fieldset");
+    const translations = document.createElement("details");
     translations.className = "english-fields";
-    const legend = document.createElement("legend");
-    legend.textContent = "英語版";
+    const legend = document.createElement("summary");
+    legend.textContent = "英語版を編集";
     const note = document.createElement("p");
     note.textContent = "空欄の項目は日本語の設定を使います。";
     translations.append(legend, note);
@@ -385,7 +446,27 @@ async function load() {
     else dataset.add(item);
     saved.set(name, snapshot(name));
   }
+
   dataset.append(contactGroup);
+  const shortcuts = document.createElement("nav");
+  shortcuts.className = "editor-shortcuts";
+  shortcuts.setAttribute("aria-label", "記事と製品");
+  for (const [key, text] of [
+    ["news", "News"],
+    ["act", "Act to"],
+    ["products", "Products"],
+  ]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = text;
+    button.addEventListener("click", () => {
+      dataset.value = key;
+      dataset.dispatchEvent(new Event("change"));
+    });
+    button.dataset.section = key;
+    shortcuts.append(button);
+  }
+  dataset.after(shortcuts);
   dataset.value = current;
   render();
 }
@@ -403,10 +484,32 @@ addButton.addEventListener("click", () => {
     ...Object.fromEntries(state.schemas[file].map((field) => [field, ""])),
     ...(Object.hasOwn(state.englishFields, current) ? { english: {} } : {}),
   });
+
   selected = state.datasets[current].length - 1;
+  if (["act", "news"].includes(current)) {
+    const now = new Date();
+    const date = [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, "0"),
+      String(now.getDate()).padStart(2, "0"),
+    ].join(".");
+    const row = state.datasets[current][selected];
+    row.date = date;
+    if (current === "news") row.tag = "new";
+    let id = current + "-" + date.replaceAll(".", "-");
+    let suffix = 2;
+    const base = id;
+    while (state.datasets[current].some((entry) => entry.id === id))
+      id = base + "-" + suffix++;
+    row.id = id;
+  }
+
   rowSearch.value = "";
   render();
-  editor.querySelector("input, textarea, select")?.focus();
+  (
+    editor.querySelector("[id^=title-]") ||
+    editor.querySelector("input, textarea, select")
+  )?.focus();
 });
 async function saveCurrent(check = false) {
   if (!isDirty()) {

@@ -230,6 +230,8 @@ for (const [file, expectedHeaders] of Object.entries(csvSchemas)) {
         if (!row[field])
           problem(`${file} ${rowNumber}行目: ${field}は必須です。`);
       }
+      if (file === "act.csv" && !/^\d{4}\.\d{2}\.\d{2}$/.test(row.date))
+        problem("act.csv: invalid date at row " + rowNumber);
       checkImage(file, rowNumber, row.image);
       const validRowUrl =
         file === "contacts.csv" ? isContactUrl(row.url) : isHttpUrl(row.url);
@@ -247,7 +249,7 @@ for (const [file, expectedHeaders] of Object.entries(csvSchemas)) {
   }
 }
 
-for (const file of ["products.csv", "news.csv"]) {
+for (const file of ["products.csv", "news.csv", "act.csv"]) {
   const ids = new Set();
   for (const [index, row] of (csvData[file] || []).entries()) {
     if (row.pinned && row.pinned !== "y")
@@ -368,7 +370,8 @@ try {
     if (!html.includes(`<html lang="${page.language}">`))
       problem(`${page.file}: HTMLの言語指定が一致しません。`);
     const japanesePath = `/${(page.language === "en" ? page.file.slice(3) : page.file).replace(/index\.html$/, "")}`;
-    const translated = !page.id || Object.hasOwn(translations.news, page.id);
+    const translated =
+      !page.id || Object.hasOwn(translations[page.route], page.id);
     if (
       translated &&
       (!html.includes(
@@ -465,6 +468,7 @@ try {
     "",
     "products",
     "news",
+    "act",
     "about",
     "cooperation",
     "members",
@@ -481,7 +485,7 @@ try {
         !(
           page.language === "en" &&
           page.id &&
-          !Object.hasOwn(translations.news, page.id)
+          !Object.hasOwn(translations[page.route], page.id)
         ),
     )
     .map((page) =>

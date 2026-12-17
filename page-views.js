@@ -7,12 +7,13 @@ import {
 } from "./site-data.js";
 import { renderLegalMarkdown } from "./legal-markdown.js";
 import { newsTagLabels, productTypeLabels } from "./site-schema.js";
-import { brandIcon, icon, image, textWithBreaks } from "./ui.js";
+import { shareLinks, brandIcon, icon, image, textWithBreaks } from "./ui.js";
 
 export const routes = [
   ["/", "Home"],
   ["/products", "Products"],
   ["/news", "News"],
+  ["/act", "Act to"],
   ["/about", "About"],
   ["/cooperation", "Cooperation"],
   ["/members", "Members"],
@@ -146,6 +147,10 @@ export function newsResults(items, view) {
 }
 
 function newsBadge(item) {
+  if (item.author)
+    return articleTags(item)
+      .map((tag) => `<span class="badge act-tag">${escapeHtml(tag)}</span>`)
+      .join("");
   const tag = String(item.tag || "").toLowerCase();
   return `<span class="badge ${escapeHtml(tag)}" data-tag="${escapeHtml(tag)}">${escapeHtml(newsTagLabels[tag] || item.tag)}</span>`;
 }
@@ -224,15 +229,16 @@ export function newsRows(items) {
     .join("")}</div>`;
 }
 
-export function newsCards(items) {
+export function newsCards(items, section = "news") {
   const cards = items
     .map(
       (
         item,
-      ) => `<a class="news-card floating" href="/news/${escapeHtml(item.id)}/" aria-label="${escapeHtml(item.title)}"${item.language === "ja" ? ' lang="ja"' : ""}>
+      ) => `<a class="news-card floating" ${section === "act" ? `data-author="${escapeHtml(item.author)}" data-tags="${escapeHtml(JSON.stringify(articleTags(item)))}"` : ""} href="/${section}/${escapeHtml(item.id)}/" aria-label="${escapeHtml(item.title)}"${item.language === "ja" ? ' lang="ja"' : ""}>
         <div class="news-card-art">${newsArt(item, "news-card-image")}</div>
         <div class="news-card-copy">
           ${newsCardHeading(item)}
+          ${item.author ? `<small class="act-author">${escapeHtml(item.author)}</small>` : ""}
           <p>${newsExcerpt(item)}</p>
           <span class="news-card-more">詳しく見る ${icon("right")}</span>
         </div>
@@ -563,9 +569,42 @@ function newsBody(body) {
     .join("");
 }
 
-function detail(kind, id) {
-  if (kind !== "news") return missing();
-  const item = site.news.find((entry) => entry.id === id);
+function articleTags(item) {
+  return [
+    ...new Set(
+      (item.tags || "")
+        .split(/[,、]/)
+        .map((tag) => tag.trim())
+        .filter(Boolean),
+    ),
+  ];
+}
+function act() {
+  const posts = [...site.act].sort((a, b) => b.date.localeCompare(a.date));
+  const options = (values) =>
+    [...new Set(values)]
+      .map(
+        (value) =>
+          `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`,
+      )
+      .join("");
+  return (
+    pageHero("Act to", "TowaPCのブログ") +
+    `<section class="section wrap news-section" data-act>
+ ${
+   posts.length
+     ? `<div class="act-filters">
+ <label>執筆者<select data-author><option value="">全員</option>${options(posts.map((p) => p.author))}</select></label>
+ <label>タグ<select data-tags><option value="">すべて</option>${options(posts.flatMap(articleTags))}</select></label>
+ </div>${newsCards(posts, "act")}<p role="status" hidden>条件に合う記事がありません。</p>`
+     : "<p>記事はまだありません。</p>"
+ }</section>`
+  );
+}
+function detail(kind, id, language) {
+  if (!["act", "news"].includes(kind)) return missing();
+  const blog = kind === "act";
+  const item = site[kind].find((entry) => entry.id === id);
   if (!item) return missing();
   const links = parseRelatedLinks(item.links);
   const attachments = parseAttachments(item.attachments);
@@ -595,19 +634,22 @@ function detail(kind, id) {
             .join("")}</section>`
         : ""
     }
+    ${blog ? `<div class="act-byline"><span>この記事の執筆者</span><strong>${escapeHtml(item.author)}</strong></div>` : ""}
+    ${shareLinks(title, (language === "en" ? "/en" : "") + "/" + kind + "/" + id + "/")}
     <div class="detail-actions">
-      <a class="text-link back-link" href="/news/">${icon("left")} 一覧に戻る</a>
+      <a class="text-link back-link" href="/${kind}/">${icon("left")} ${blog ? "記事一覧へ" : "一覧に戻る"}</a>
       ${linkButtons}
     </div>
   </div>`;
   const content = `${image(item.image, item.title, "article-image")}${copy}`;
-  const otherNews = site.news.filter((entry) => entry.id !== id);
+  const moreLabel = blog ? "ほかの記事" : "ほかのお知らせ";
+  const otherNews = site[kind].filter((entry) => entry.id !== id);
   const sidebar = otherNews.length
-    ? `<aside class="article-sidebar" aria-label="ほかのお知らせ">
-        <h2>ほかのお知らせ</h2>
+    ? `<aside class="article-sidebar" aria-label="${moreLabel}">
+        <h2>${moreLabel}</h2>
         ${otherNews
           .map(
-            (entry) => `<a href="/news/${escapeHtml(entry.id)}/">
+            (entry) => `<a href="/${kind}/${escapeHtml(entry.id)}/">
               <strong>${escapeHtml(entry.title)}</strong>
               <span>${escapeHtml(entry.date)} ${newsBadge(entry)}</span>
             </a>`,
@@ -615,7 +657,7 @@ function detail(kind, id) {
           .join("")}
       </aside>`
     : "";
-  return `${pageHero("News", "お知らせ")}
+  return `${blog ? pageHero("Act to", "TowaPCのブログ") : pageHero("News", "お知らせ")}
     <section class="section wrap detail-layout">
       <article class="article floating news-article">${item.language === "ja" ? `<p class="translated-content-note">This article is available in Japanese.</p><div lang="ja">${content}</div>` : content}</article>
       ${sidebar}
@@ -668,11 +710,12 @@ export function siteTree(groups) {
 }
 
 export function renderPage(route, id, appearanceView, language = "ja") {
-  if (id) return detail(route, id);
+  if (id) return detail(route, id, language);
   const pages = {
     "": () => home(language),
     products,
     news,
+    act,
     about,
     appearance: appearanceView,
     join,

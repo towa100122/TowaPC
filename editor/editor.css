@@ -273,3 +273,49 @@ aside select {
     grid-column: auto;
   }
 }
+
+.editor-shortcuts {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.editor-shortcuts button {
+  flex: 1;
+  padding: 9px 5px;
+  font-size: 13px;
+  background: #fff;
+  color: inherit;
+  white-space: nowrap;
+}
+.editor-shortcuts [aria-pressed="true"],
+#add {
+  background: #283b2e;
+  color: white;
+}
+.editor-shortcuts .unsaved::after {
+  content: " •";
+  color: #c78610;
+}
+.row-picker small {
+  display: block;
+  font-weight: 400;
+  margin-top: 5px;
+}
+.image-preview {
+  max-width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.english-fields summary {
+  grid-column: 1/-1;
+  cursor: pointer;
+  font-weight: 600;
+}
+details.english-fields:not([open]) {
+  display: block;
+}
+.field textarea[id^="body-"] {
+  min-height: 240px;
+  line-height: 1.75;
+}

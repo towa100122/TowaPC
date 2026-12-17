@@ -30,6 +30,7 @@ const allowedOrigins = new Set([
 ]);
 const datasets = {
   news: "news.csv",
+  act: "act.csv",
   products: "products.csv",
   site: "site.csv",
   officialContacts: "site.csv",
@@ -100,6 +101,7 @@ const previewRootDirectories = new Set([
   "information",
   "join",
   "members",
+  "act",
   "news",
   "privacy",
   "product",
@@ -267,6 +269,26 @@ async function save(request) {
       headers.map((header) => [header, String(row[header] ?? "")]),
     ),
   );
+  if (
+    file === "act.csv" &&
+    rows.some(
+      (row) =>
+        !(
+          /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.id) &&
+          /^\d{4}\.\d{2}\.\d{2}$/.test(row.date) &&
+          row.title.trim() &&
+          row.author.trim() &&
+          row.body.trim()
+        ),
+    )
+  )
+    return json(
+      {
+        error:
+          "記事の識別子、日付（YYYY.MM.DD）、執筆者、タイトル、本文を確認してください。",
+      },
+      400,
+    );
   if (file === "site.csv") {
     const existing = parseCsv(
       await readFile(resolve(root, "data", file), "utf8"),

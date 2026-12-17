@@ -67,3 +67,15 @@ export function textWithBreaks(value) {
     "<br>",
   );
 }
+
+export function shareLinks(title, path) {
+  const url = "https://towapc.com" + path;
+  const encoded = encodeURIComponent(url);
+  return `<div class="share-links" data-share-url="${escapeHtml(url)}" data-share-title="${escapeHtml(title)}">
+ <span>共有</span>
+ <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&amp;url=${encoded}" target="_blank" rel="noopener noreferrer">X</a>
+ <a href="https://social-plugins.line.me/lineit/share?url=${encoded}" target="_blank" rel="noopener noreferrer">LINE</a>
+ <button type="button" data-share-copy>リンクをコピー</button>
+ <button type="button" data-share-native hidden>その他の共有先</button>
+ <small role="status"></small></div>`;
+}

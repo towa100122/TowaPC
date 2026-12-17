@@ -103,7 +103,7 @@ function renderDocument(page) {
   const content = isEnglish ? english : data;
   Object.assign(site, content);
   const article = page.id
-    ? content.news.find((item) => item.id === page.id)
+    ? content[page.route].find((item) => item.id === page.id)
     : null;
   const label =
     article?.title ||
@@ -111,6 +111,7 @@ function renderDocument(page) {
   const title = `TowaPC — ${label}`;
   const routeDescriptions = {
     products: "TowaPCの製品と開発プロジェクトを紹介します。",
+    act: "TowaPCのブログ",
     news: "TowaPCからの最新のお知らせです。",
     about: "TowaPCの考え方、歩み、名前の由来を紹介します。",
     members: "TowaPCのメンバーを紹介します。",
@@ -125,6 +126,7 @@ function renderDocument(page) {
   };
   const englishDescriptions = {
     products: "Explore products and development projects from TowaPC.",
+    act: "The TowaPC blog",
     news: "The latest news from TowaPC.",
     about: "Learn about TowaPC, our history, and our name.",
     members: "Meet the TowaPC team.",
@@ -154,7 +156,7 @@ function renderDocument(page) {
   </details>`;
   const languageMeta =
     page.id &&
-    english.news.find((item) => item.id === page.id)?.language === "ja"
+    english[page.route].find((item) => item.id === page.id)?.language === "ja"
       ? ""
       : `<link rel="alternate" hreflang="ja" href="https://towapc.com${japanesePath}"><link rel="alternate" hreflang="en" href="https://towapc.com${alternate}">`;
   const localizedPages = pages.filter(
@@ -177,6 +179,15 @@ function renderDocument(page) {
                 path: pathFor(file),
                 title:
                   content.news.find((item) => item.id === id)?.title || title,
+              })),
+          },
+          {
+            label: "Act to",
+            links: localizedPages
+              .filter((p) => p.route === "act" && p.id)
+              .map(({ file, id, title }) => ({
+                path: pathFor(file),
+                title: content.act.find((a) => a.id === id)?.title || title,
               })),
           },
           {
@@ -240,6 +251,7 @@ function renderDocument(page) {
 function embeddedDataFor(page, content) {
   const {
     products,
+    act,
     news,
     partners,
     members,
@@ -309,6 +321,7 @@ const sitemapRoutes = new Set([
   "",
   "products",
   "news",
+  "act",
   "about",
   "cooperation",
   "members",
@@ -325,7 +338,8 @@ const sitemapUrls = pages
       !(
         page.language === "en" &&
         page.id &&
-        english.news.find((item) => item.id === page.id)?.language === "ja"
+        english[page.route].find((item) => item.id === page.id)?.language ===
+          "ja"
       ),
   )
   .map((page) => `  <url><loc>${canonicalFor(page)}</loc></url>`)
@@ -355,6 +369,8 @@ for (const section of [
   "news",
   "product",
   "information",
+  "act",
+  "en/act",
   "en/news",
 ]) {
   const sectionPath = resolve(root, section);

@@ -270,7 +270,49 @@ function setupViewButtons(kind, applyView) {
   return true;
 }
 
+function setupSharing() {
+  if (navigator.share)
+    document
+      .querySelectorAll("[data-share-native]")
+      .forEach((b) => (b.hidden = false));
+  document.addEventListener("click", async (e) => {
+    const button = e.target.closest("[data-share-copy],[data-share-native]");
+    if (!button) return;
+    const group = button.closest("[data-share-url]");
+    const url = group.dataset.shareUrl;
+    const status = group.querySelector("small");
+    const en = document.documentElement.lang === "en";
+    try {
+      if (button.hasAttribute("data-share-native")) {
+        await navigator.share({ title: group.dataset.shareTitle, url });
+      } else {
+        status.textContent = (await copyText(url))
+          ? en
+            ? "Copied"
+            : "コピーしました"
+          : url;
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") status.textContent = url;
+    }
+  });
+}
 function setupPageControls() {
+  const filters = document.querySelector(".act-filters");
+  filters?.addEventListener("change", () => {
+    const author = filters.querySelector("[data-author]").value;
+    const tag = filters.querySelector("[data-tags]").value;
+    const cards = document.querySelectorAll("[data-act] .news-card");
+    for (const card of cards)
+      card.hidden = !!(
+        (author && author !== card.dataset.author) ||
+        (tag && !JSON.parse(card.dataset.tags).includes(tag))
+      );
+    document.querySelector("[data-act] [role=status]").hidden = [...cards].some(
+      (card) => !card.hidden,
+    );
+  });
+
   document.querySelectorAll("[data-filter]").forEach((button) => {
     button.addEventListener("click", () => filterProducts(button));
   });
@@ -290,6 +332,12 @@ function setupPageControls() {
     ?.addEventListener("change", renderCatalog);
   setupMemberDialogs();
   if (!restoredProductView) setupProjectDialogs();
+  setupSharing();
+  if (currentLocation().route === "products") {
+    const id = new URLSearchParams(location.search).get("product");
+    if (id)
+      document.querySelector(`[data-project-id="${CSS.escape(id)}"]`)?.click();
+  }
   setupContactActions();
   setupAppearanceControls();
   setupShredEgg();

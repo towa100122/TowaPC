@@ -14,6 +14,7 @@ export const site = {
   about: {},
   products: [],
   news: [],
+  act: [],
   partners: [],
   members: [],
   history: [],

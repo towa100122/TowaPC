@@ -167,6 +167,18 @@ const english = {
   一覧に戻る: "Back to news",
   ほかのお知らせ: "More news",
   お知らせ: "News",
+  TowaPCのブログ: "The TowaPC blog",
+  執筆者: "Author",
+  タグ: "Tag",
+  全員: "All authors",
+  "記事はまだありません。": "No posts yet.",
+  "条件に合う記事がありません。": "No matching posts.",
+  記事一覧へ: "All posts",
+  ほかの記事: "More posts",
+  この記事の執筆者: "Written by",
+  共有: "Share",
+  リンクをコピー: "Copy link",
+  その他の共有先: "More sharing options",
   "ページが見つかりませんでした。": "The page could not be found.",
   サイト一覧: "Site directory",
   "TowaPC.comのページへのリンク": "Links to pages on TowaPC.com",
@@ -274,7 +286,7 @@ export function translate(text, language = currentLanguage()) {
 }
 
 const localPath =
-  /^(?:\/(?:about|appearance|contact|cooperation|join|members|products|news|privacy|terms|sitetree)(?=\/|[?#]|$)|\/404\.html$|\/$)/;
+  /^(?:\/(?:about|appearance|contact|cooperation|join|members|products|act|news|privacy|terms|sitetree)(?=\/|[?#]|$)|\/404\.html$|\/$)/;
 
 export function localizeHref(value, language = currentLanguage()) {
   if (language !== "en") return value;

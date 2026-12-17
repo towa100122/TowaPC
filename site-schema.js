@@ -1,6 +1,7 @@
 export const dataFiles = [
   ["site", "/data/site.csv"],
   ["products", "/data/products.csv"],
+  ["act", "/data/act.csv"],
   ["news", "/data/news.csv"],
   ["partners", "/data/partners.csv"],
   ["members", "/data/members.csv"],
@@ -21,6 +22,16 @@ export const csvSchemas = {
     "links",
     "pinned",
     "reading",
+  ],
+  "act.csv": [
+    "id",
+    "date",
+    "author",
+    "tags",
+    "title",
+    "body",
+    "image",
+    "links",
   ],
   "news.csv": [
     "id",
@@ -49,6 +60,7 @@ export const csvSchemas = {
 
 export const requiredFields = {
   "products.csv": ["id", "name", "category", "type", "description"],
+  "act.csv": ["id", "date", "author", "title", "body"],
   "news.csv": ["id", "date", "tag", "title", "body"],
   "partners.csv": ["name", "role", "description"],
   "members.csv": ["name", "role", "description"],
@@ -100,6 +112,7 @@ export const nonEmptySiteKeys = requiredSiteKeys.filter(
 );
 
 export const englishFields = {
+  act: ["id", "title", "body", "tags", "links"],
   news: ["id", "title", "body", "links", "attachments"],
   products: ["id", "name", "category", "description", "links"],
   members: ["name", "role", "description"],

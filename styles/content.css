@@ -891,3 +891,109 @@ body.animation-mode .nav-selection {
 .pending {
   cursor: default;
 }
+
+.act-filters,
+.share-links,
+.act-byline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.act-filters {
+  margin-bottom: 24px;
+}
+.act-filters label {
+  display: grid;
+  gap: 6px;
+  min-width: min(185px, 100%);
+  max-width: 100%;
+  font-weight: 600;
+}
+.act-filters select,
+.share-links :is(a, button) {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  color: inherit;
+  border: 0;
+  font: inherit;
+  padding: 10px 16px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 12px #0002;
+  cursor: pointer;
+  max-width: 100%;
+}
+.act-filters select {
+  min-width: 0;
+}
+.share-links {
+  margin-block: 20px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.share-links :is(a, button):hover {
+  text-decoration: underline;
+}
+.share-links small {
+  overflow-wrap: anywhere;
+}
+[data-act] .news-card[hidden],
+.share-links [hidden] {
+  display: none;
+}
+.act-byline {
+  margin-block: 24px;
+  padding-block: 16px;
+  border-block: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+.act-tag {
+  background: var(--accent, #fff59d);
+  color: #20231e;
+}
+[data-act] .news-meta {
+  flex-wrap: wrap;
+}
+[data-act] .news-card-copy {
+  height: auto;
+  max-height: none;
+}
+.act-author {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.act-filters option {
+  background: Canvas;
+  color: CanvasText;
+}
+[data-act] .news-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+[data-act] .news-card {
+  max-width: 420px;
+}
+[data-act] .news-meta {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-act] .news-card .badge {
+  max-width: 100%;
+  white-space: normal;
+}
+@media (max-width: 720px) {
+  [data-act] .news-grid {
+    grid-template-columns: 1fr;
+  }
+  [data-act] .news-card {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+  [data-act] .news-card-art {
+    height: 100%;
+    min-height: 100px;
+  }
+  .act-filters label {
+    min-width: 0;
+    flex: 1;
+  }
+}
