@@ -262,7 +262,7 @@ export function pageHero(
     <div class="wrap">
       <div class="breadcrumbs">${breadcrumbs}</div>
       ${tools ? '<div class="catalog-hero-row"><div>' : ""}
-      ${extraClass === "act-hero" ? `<h1 class="act-heading">${escapeHtml(title)} <span>TowaPC</span></h1>` : `<h1>${escapeHtml(title)}</h1>`}
+      ${extraClass === "act-hero" ? `<h1 class="act-heading">${escapeHtml(title)} <img src="/assets/towapc-wordmark.svg" alt="TowaPC" width="362" height="67"></h1>` : `<h1>${escapeHtml(title)}</h1>`}
       <p>${escapeHtml(subtitle)}</p>
       ${tools ? "</div>" + tools + "</div>" : ""}
     </div>

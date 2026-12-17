@@ -1002,9 +1002,13 @@ body.animation-mode .nav-selection {
   align-items: center;
   gap: clamp(14px, 2vw, 26px);
 }
-.act-heading span {
-  font: inherit;
-  color: inherit;
+.act-heading img {
+  width: 3.95em;
+  height: auto;
+  min-width: 0;
+}
+:root[data-theme="dark"] .act-heading img {
+  filter: invert(1);
 }
 @media (max-width: 480px) {
   .page-hero h1.act-heading {
