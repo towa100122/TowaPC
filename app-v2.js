@@ -32,6 +32,7 @@ const headerRoutes = [
   ["", "Home"],
   ["products", "Products"],
   ["news", "News"],
+  ["act", "Act to"],
   ["about", "About"],
   ["contact", "Contact"],
 ];

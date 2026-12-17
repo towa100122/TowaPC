@@ -214,7 +214,7 @@
     position: fixed;
     inset: auto 0 var(--cookie-consent-height, 0px);
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     min-height: var(--m3-nav-bar-height);
     padding: 6px max(4px, env(safe-area-inset-right))
       env(safe-area-inset-bottom, 0px) max(4px, env(safe-area-inset-left));

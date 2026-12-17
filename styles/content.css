@@ -997,3 +997,20 @@ body.animation-mode .nav-selection {
     flex: 1;
   }
 }
+.act-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 26px);
+}
+.act-heading h1 {
+  flex: none;
+}
+.act-heading img {
+  width: clamp(98px, 16vw, 180px);
+  height: auto;
+  min-width: 0;
+  object-fit: contain;
+}
+:root[data-theme="dark"] .act-heading img {
+  filter: invert(1);
+}

@@ -79,6 +79,7 @@ function headerNavigation() {
     ["", "Home", "home"],
     ["products", "Products", "grid"],
     ["news", "News", "file"],
+    ["act", "Act to", "list"],
     ["about", "About", "about"],
     ["contact", "Contact", "mail"],
   ];

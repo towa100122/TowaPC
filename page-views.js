@@ -262,7 +262,7 @@ export function pageHero(
     <div class="wrap">
       <div class="breadcrumbs">${breadcrumbs}</div>
       ${tools ? '<div class="catalog-hero-row"><div>' : ""}
-      <h1>${escapeHtml(title)}</h1>
+      ${extraClass === "act-hero" ? `<div class="act-heading"><h1>${escapeHtml(title)}</h1><img src="${escapeHtml(safeImageSource(site.logo) || "/assets/TowaPC.svg")}" width="485" height="100" alt="TowaPC"></div>` : `<h1>${escapeHtml(title)}</h1>`}
       <p>${escapeHtml(subtitle)}</p>
       ${tools ? "</div>" + tools + "</div>" : ""}
     </div>
@@ -589,7 +589,7 @@ function act() {
       )
       .join("");
   return (
-    pageHero("Act to", "TowaPCのブログ") +
+    pageHero("Act to", "TowaPCのブログ", "act-hero") +
     `<section class="section wrap news-section" data-act>
  ${
    posts.length
@@ -657,7 +657,7 @@ function detail(kind, id, language) {
           .join("")}
       </aside>`
     : "";
-  return `${blog ? pageHero("Act to", "TowaPCのブログ") : pageHero("News", "お知らせ")}
+  return `${blog ? pageHero("Act to", "TowaPCのブログ", "act-hero") : pageHero("News", "お知らせ")}
     <section class="section wrap detail-layout">
       <article class="article floating news-article">${item.language === "ja" ? `<p class="translated-content-note">This article is available in Japanese.</p><div lang="ja">${content}</div>` : content}</article>
       ${sidebar}
