@@ -14,6 +14,7 @@
     const settings = JSON.parse(
       localStorage.getItem("towapc-appearance-v1") || "{}",
     );
+    root.toggleAttribute("data-kasane", settings.kasane === true);
     const pinnedTheme = ["light", "dark"].includes(settings.theme)
       ? settings.theme
       : systemTheme;
@@ -95,53 +96,52 @@
         color-scheme: dark;
       }
     </style>
-    <link
-      rel="preload"
-      href="/assets/kasane/KasaneSansEmbedJP.ttf"
-      as="font"
-      type="font/ttf"
-      crossorigin
-    />
-    <link rel="stylesheet" href="/styles/foundation.css?v=8cee976ceb33" />
-    <link rel="stylesheet" href="/styles/home.css?v=8cee976ceb33" />
-    <link rel="stylesheet" href="/styles/content.css?v=8cee976ceb33" />
-    <link rel="stylesheet" href="/styles/footer.css?v=8cee976ceb33" />
-    <link rel="stylesheet" href="/styles/responsive.css?v=8cee976ceb33" />
-    <link rel="stylesheet" href="/styles/dark-motion.css?v=8cee976ceb33" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="/styles/legal-cookie.css?v=8cee976ceb33"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans&amp;family=Noto+Sans+JP:wght@400;500;600;700&amp;display=swap"
     />
+    <link rel="stylesheet" href="/styles/foundation.css?v=b489e00d3cdd" />
+    <link rel="stylesheet" href="/styles/home.css?v=b489e00d3cdd" />
+    <link rel="stylesheet" href="/styles/content.css?v=b489e00d3cdd" />
+    <link rel="stylesheet" href="/styles/footer.css?v=b489e00d3cdd" />
+    <link rel="stylesheet" href="/styles/responsive.css?v=b489e00d3cdd" />
+    <link rel="stylesheet" href="/styles/dark-motion.css?v=b489e00d3cdd" />
     <link
       rel="stylesheet"
-      href="/styles/appearance-lab.css?v=8cee976ceb33"
-    />
-    <link rel="stylesheet" href="/styles/ui-polish.css?v=8cee976ceb33" />
-    <link rel="stylesheet" href="/styles/features.css?v=8cee976ceb33" />
-    <link
-      rel="stylesheet"
-      href="/styles/material-theme.css?v=8cee976ceb33"
+      href="/styles/legal-cookie.css?v=b489e00d3cdd"
     />
     <link
       rel="stylesheet"
-      href="/styles/fluent-theme.css?v=8cee976ceb33"
+      href="/styles/appearance-lab.css?v=b489e00d3cdd"
+    />
+    <link rel="stylesheet" href="/styles/ui-polish.css?v=b489e00d3cdd" />
+    <link rel="stylesheet" href="/styles/features.css?v=b489e00d3cdd" />
+    <link
+      rel="stylesheet"
+      href="/styles/material-theme.css?v=b489e00d3cdd"
     />
     <link
       rel="stylesheet"
-      href="/assets/theme-palettes.css?v=8cee976ceb33"
+      href="/styles/fluent-theme.css?v=b489e00d3cdd"
     />
     <link
       rel="stylesheet"
-      href="/styles/shadowless-theme.css?v=8cee976ceb33"
+      href="/assets/theme-palettes.css?v=b489e00d3cdd"
     />
     <link
       rel="stylesheet"
-      href="/styles/monochrome-theme.css?v=8cee976ceb33"
+      href="/styles/shadowless-theme.css?v=b489e00d3cdd"
     />
-    <link rel="stylesheet" href="/styles/easter-eggs.css?v=8cee976ceb33" />
     <link
       rel="stylesheet"
-      href="/styles/accessibility.css?v=8cee976ceb33"
+      href="/styles/monochrome-theme.css?v=b489e00d3cdd"
+    />
+    <link rel="stylesheet" href="/styles/easter-eggs.css?v=b489e00d3cdd" />
+    <link
+      rel="stylesheet"
+      href="/styles/accessibility.css?v=b489e00d3cdd"
     />
 
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=3" />
@@ -150,7 +150,7 @@
       sizes="180x180"
       href="/apple-touch-icon.png?v=3"
     />
-    <link rel="preload" href="/assets/TowaPC.svg?v=8cee976ceb33" as="image" type="image/svg+xml" />
+    <link rel="preload" href="/assets/TowaPC.svg?v=b489e00d3cdd" as="image" type="image/svg+xml" />
     <script src="/analytics.js"></script>
   </head>
   <body>
@@ -158,7 +158,7 @@
       <a class="brand" href="/en/" aria-label="TowaPC home">
         <img
           class="custom-logo"
-          src="/assets/TowaPC.svg?v=8cee976ceb33"
+          src="/assets/TowaPC.svg?v=b489e00d3cdd"
           alt="TowaPC"
           width="485"
           height="100"
@@ -209,7 +209,7 @@
         <a class="brand" href="/en/" aria-label="TowaPC home">
           <img
             class="custom-logo"
-            src="/assets/TowaPC.svg?v=8cee976ceb33"
+            src="/assets/TowaPC.svg?v=b489e00d3cdd"
             alt="TowaPC"
             width="485"
             height="100"
@@ -271,24 +271,24 @@
     <script type="importmap">
       {
         "imports": {
-          "/accessibility-menu.js": "/accessibility-menu.js?v=8cee976ceb33",
-          "/analytics.js": "/analytics.js?v=8cee976ceb33",
-          "/appearance-settings.js": "/appearance-settings.js?v=8cee976ceb33",
-          "/assets/theme-palettes.js": "/assets/theme-palettes.js?v=8cee976ceb33",
-          "/cookie-consent.js": "/cookie-consent.js?v=8cee976ceb33",
-          "/csv.js": "/csv.js?v=8cee976ceb33",
-          "/easter-eggs.js": "/easter-eggs.js?v=8cee976ceb33",
-          "/legal-markdown.js": "/legal-markdown.js?v=8cee976ceb33",
-          "/locale.js": "/locale.js?v=8cee976ceb33",
-          "/member-dialog.js": "/member-dialog.js?v=8cee976ceb33",
-          "/page-views.js": "/page-views.js?v=8cee976ceb33",
-          "/project-dialog.js": "/project-dialog.js?v=8cee976ceb33",
-          "/site-data.js": "/site-data.js?v=8cee976ceb33",
-          "/site-schema.js": "/site-schema.js?v=8cee976ceb33",
-          "/ui.js": "/ui.js?v=8cee976ceb33"
+          "/accessibility-menu.js": "/accessibility-menu.js?v=b489e00d3cdd",
+          "/analytics.js": "/analytics.js?v=b489e00d3cdd",
+          "/appearance-settings.js": "/appearance-settings.js?v=b489e00d3cdd",
+          "/assets/theme-palettes.js": "/assets/theme-palettes.js?v=b489e00d3cdd",
+          "/cookie-consent.js": "/cookie-consent.js?v=b489e00d3cdd",
+          "/csv.js": "/csv.js?v=b489e00d3cdd",
+          "/easter-eggs.js": "/easter-eggs.js?v=b489e00d3cdd",
+          "/legal-markdown.js": "/legal-markdown.js?v=b489e00d3cdd",
+          "/locale.js": "/locale.js?v=b489e00d3cdd",
+          "/member-dialog.js": "/member-dialog.js?v=b489e00d3cdd",
+          "/page-views.js": "/page-views.js?v=b489e00d3cdd",
+          "/project-dialog.js": "/project-dialog.js?v=b489e00d3cdd",
+          "/site-data.js": "/site-data.js?v=b489e00d3cdd",
+          "/site-schema.js": "/site-schema.js?v=b489e00d3cdd",
+          "/ui.js": "/ui.js?v=b489e00d3cdd"
         }
       }
     </script>
-    <script type="module" src="/app-v2.js?v=8cee976ceb33"></script>
+    <script type="module" src="/app-v2.js?v=b489e00d3cdd"></script>
   </body>
 </html>

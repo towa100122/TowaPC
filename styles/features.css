@@ -86,7 +86,7 @@
 .history-card h3 {
   margin-bottom: 8px;
   font:
-    500 24px "Kasane Sans",
+    500 24px var(--display-font),
     sans-serif;
 }
 
@@ -168,7 +168,7 @@ body.dialog-open {
 .member-dialog-copy h2 {
   margin: 6px 0 16px;
   font:
-    500 28px "Kasane Sans",
+    500 28px var(--display-font),
     sans-serif;
 }
 

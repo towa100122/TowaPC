@@ -34,7 +34,7 @@
   color: white;
   text-align: center;
   font:
-    400 clamp(28px, 4.7vw, 68px)/1.27 "Kasane Sans",
+    400 clamp(28px, 4.7vw, 68px)/1.27 var(--display-font),
     sans-serif;
   max-width: 1100px;
   padding: 35px;
@@ -87,7 +87,7 @@
 .intro h2,
 .section-heading h2 {
   font:
-    500 34px "Kasane Sans",
+    500 34px var(--display-font),
     sans-serif;
 }
 .intro p {
@@ -136,7 +136,7 @@
 }
 .news-label {
   font:
-    15px "Kasane Sans",
+    15px var(--display-font),
     sans-serif;
   display: flex;
   gap: 9px;
@@ -166,7 +166,7 @@
   border-top: 1px solid color-mix(in srgb, var(--line) 38%, transparent);
 }
 .news-row time {
-  font-family: "Kasane Sans", sans-serif;
+  font-family: var(--display-font), sans-serif;
   color: #727669;
 }
 .news-row .news-meta {
@@ -186,7 +186,7 @@
 }
 .badge {
   font:
-    10px "Kasane Sans",
+    10px var(--display-font),
     sans-serif;
   min-width: 66px;
   padding: 3px 9px;
@@ -247,7 +247,7 @@
 .quick-link strong {
   display: block;
   font:
-    500 20px "Kasane Sans",
+    500 20px var(--display-font),
     sans-serif;
 }
 .quick-link small {

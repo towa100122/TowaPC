@@ -91,7 +91,7 @@
   background: transparent;
   padding: 0;
   font:
-    11px "Kasane Sans",
+    11px var(--display-font),
     sans-serif;
 }
 .theme-track {

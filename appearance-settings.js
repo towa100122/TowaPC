@@ -6,6 +6,7 @@ const STORAGE_KEY = "towapc-appearance-v1";
 const TEMP_THEME_KEY = "towapc-temporary-theme";
 
 const defaults = {
+  kasane: false,
   accessibilityMenu: false,
   secretUnlocked: false,
   reduceMotion: false,
@@ -88,6 +89,7 @@ function normalizeSettings(source, base = defaults) {
     "newYearCountdown",
     "reduceMotion",
     "underlineLinks",
+    "kasane",
     "accessibilityMenu",
     "secretUnlocked",
   ]) {
@@ -201,6 +203,7 @@ export function applyAppearance() {
     "data-accessibility-menu",
     appearanceSettings.accessibilityMenu,
   );
+  root.toggleAttribute("data-kasane", appearanceSettings.kasane);
   root.toggleAttribute("data-reduce-motion", appearanceSettings.reduceMotion);
   root.toggleAttribute(
     "data-underline-links",
@@ -389,6 +392,7 @@ function themeSettings() {
     <p class="theme-compatibility-note" id="theme-compatibility-note">標準以外のテーマでは、コントラストが不足したり、一部の表示や操作に問題が出たりする場合があります。完全な動作は保証しません。</p>
     ${settingChoices("accent", "カラーテーマ", accents)}
     ${colorPicker()}
+    ${settingToggle("kasane", "Kasane Sans（試験機能）", "日本語と英数字にKasane Sansを使用")}
   </section>`;
 }
 

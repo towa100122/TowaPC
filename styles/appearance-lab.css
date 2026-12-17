@@ -253,7 +253,7 @@
 }
 .settings-heading h2 {
   font:
-    500 23px "Kasane Sans",
+    500 23px var(--display-font),
     sans-serif;
 }
 .settings-heading p,
@@ -420,7 +420,7 @@
 }
 .motion-preview strong {
   font:
-    500 20px "Kasane Sans",
+    500 20px var(--display-font),
     sans-serif;
 }
 .motion-preview small {
@@ -449,7 +449,7 @@
 .setting-range output {
   color: var(--accent-strong);
   font:
-    600 11px "Kasane Sans",
+    600 11px var(--display-font),
     sans-serif;
 }
 .setting-range input {

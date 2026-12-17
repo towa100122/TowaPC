@@ -3,6 +3,23 @@
   src: url("/assets/kasane/KasaneSansEmbedJP.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
+  /* Keep spacing characters in the original typeface. */
+  unicode-range:
+    U+0021-009F, U+00A1-1FFF, U+200C-2027, U+2030-205E, U+2061-2FFF,
+    U+3001-10FFFF;
+  ascent-override: 108%;
+  descent-override: 34%;
+  line-gap-override: 0%;
+}
+:root {
+  --body-font: "Noto Sans JP";
+  --display-font: "Google Sans";
+  --fluent-font: "Segoe UI";
+}
+:root[data-kasane] {
+  --body-font: "Kasane Sans", "Noto Sans JP";
+  --display-font: "Kasane Sans", "Google Sans";
+  --fluent-font: "Kasane Sans", "Segoe UI";
 }
 /* Foundation, typography, and header */
 :root {
@@ -47,7 +64,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font:
-    var(--body-font-size) "Kasane Sans",
+    var(--body-font-size) var(--body-font),
     sans-serif;
   line-height: 1.85;
   display: flex;
@@ -172,7 +189,7 @@ p {
   padding: 10px 15px;
   border-radius: 11px;
   font:
-    15px "Kasane Sans",
+    15px var(--display-font),
     sans-serif;
   list-style: none;
   cursor: pointer;

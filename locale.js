@@ -51,6 +51,9 @@ const english = {
   余白: "Spacing",
   UIの大きさ: "Interface size",
   アクセシビリティ: "Accessibility",
+  "Kasane Sans（試験機能）": "Kasane Sans (experimental)",
+  "日本語と英数字にKasane Sansを使用":
+    "Use Kasane Sans for Japanese and Latin text",
   アクセシビリティメニュー: "Accessibility menu",
   アクセシビリティメニューを表示: "Show accessibility menu",
   各ページのボタンから表示や読み上げを調整:

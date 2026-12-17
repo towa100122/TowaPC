@@ -11,7 +11,8 @@
 .legal-title {
   margin-bottom: 18px;
   font:
-    500 clamp(28px, 5vw, 46px) / 1.2 "Kasane Sans",
+    500 clamp(28px, 5vw, 46px) / 1.2 var(--display-font),
+    var(--body-font),
     sans-serif;
   letter-spacing: -0.035em;
 }
@@ -25,7 +26,8 @@
 .legal-document section h2 {
   margin-bottom: 14px;
   font:
-    600 20px "Kasane Sans",
+    600 20px var(--display-font),
+    var(--body-font),
     sans-serif;
 }
 .legal-document p + p,

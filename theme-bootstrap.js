@@ -7,6 +7,7 @@
     const settings = JSON.parse(
       localStorage.getItem("towapc-appearance-v1") || "{}",
     );
+    root.toggleAttribute("data-kasane", settings.kasane === true);
     const pinnedTheme = ["light", "dark"].includes(settings.theme)
       ? settings.theme
       : systemTheme;
