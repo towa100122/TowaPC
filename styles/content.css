@@ -999,13 +999,16 @@ body.animation-mode .nav-selection {
 }
 .act-heading {
   display: flex;
-  align-items: center;
-  gap: clamp(14px, 2vw, 26px);
+  align-items: baseline;
+  gap: 0.28em;
 }
 .act-heading img {
-  width: 3.95em;
-  height: auto;
+  width: auto;
+  height: 0.78em;
+  height: 1.06cap;
   min-width: 0;
+  /* SVGの下端にある余白をベースラインの下へ出す */
+  transform: translateY(2.5%);
 }
 :root[data-theme="dark"] .act-heading img {
   filter: invert(1);
@@ -1013,7 +1016,6 @@ body.animation-mode .nav-selection {
 @media (max-width: 480px) {
   .page-hero h1.act-heading {
     font-size: min(8vw, 36px);
-    gap: 0.42em;
     flex-wrap: wrap;
   }
 }
