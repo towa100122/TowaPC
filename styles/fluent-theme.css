@@ -40,7 +40,7 @@
 :root[data-surface="fluent"] body {
   background: var(--fluent-canvas);
   color: var(--ink);
-  font-family: "Segoe UI", system-ui, "Noto Sans JP", sans-serif;
+  font-family: "Kasane Sans", system-ui, sans-serif;
 }
 :root[data-surface="fluent"]
   :is(h1, h2, h3, .header nav a, .setting-range output) {
@@ -61,8 +61,7 @@
 }
 :root[data-surface="fluent"] :is(.page-hero h1, .page-hero-title) {
   font:
-    600 clamp(30px, 4vw, 44px)/1.2 "Segoe UI",
-    "Noto Sans JP",
+    600 clamp(30px, 4vw, 44px)/1.2 "Kasane Sans",
     sans-serif;
 }
 :root[data-surface="fluent"][data-glass="off"] .header {

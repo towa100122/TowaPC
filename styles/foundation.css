@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Kasane Sans";
+  src: url("/assets/kasane/KasaneSansEmbedJP.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
 /* Foundation, typography, and header */
 :root {
   --ink: #242822;
@@ -41,7 +47,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font:
-    var(--body-font-size) "Noto Sans JP",
+    var(--body-font-size) "Kasane Sans",
     sans-serif;
   line-height: 1.85;
   display: flex;
@@ -166,7 +172,7 @@ p {
   padding: 10px 15px;
   border-radius: 11px;
   font:
-    15px "Google Sans",
+    15px "Kasane Sans",
     sans-serif;
   list-style: none;
   cursor: pointer;

@@ -33,7 +33,7 @@ footer {
   display: block;
   margin-bottom: 14px;
   font:
-    500 15px "Google Sans",
+    500 15px "Kasane Sans",
     sans-serif;
 }
 .footer-groups nav {
@@ -41,7 +41,7 @@ footer {
   grid-template-columns: repeat(2, max-content);
   gap: 7px 24px;
   font:
-    12px "Google Sans",
+    12px "Kasane Sans",
     sans-serif;
 }
 .footer-groups a:hover {
@@ -166,7 +166,7 @@ footer {
   border-radius: 16px;
   padding: 6px 14px;
   font:
-    11px "Google Sans",
+    11px "Kasane Sans",
     sans-serif;
 }
 .theme-switch button.active {

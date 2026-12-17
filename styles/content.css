@@ -210,7 +210,7 @@
 .page-hero-title {
   margin: 0;
   font:
-    500 54px "Google Sans",
+    500 54px "Kasane Sans",
     sans-serif;
   color: inherit;
 }
@@ -321,7 +321,7 @@
 .news-list-copy time {
   color: var(--muted);
   font:
-    11px "Google Sans",
+    11px "Kasane Sans",
     sans-serif;
 }
 .news-list-copy h2 {
@@ -399,7 +399,7 @@
 .news-card-copy time {
   color: var(--muted);
   font:
-    11px "Google Sans",
+    11px "Kasane Sans",
     sans-serif;
 }
 .news-card-copy h2 {
@@ -461,7 +461,7 @@
 }
 .article h2 {
   font:
-    500 25px "Noto Sans JP",
+    500 25px "Kasane Sans",
     sans-serif;
   margin: 16px 0;
 }
@@ -549,7 +549,7 @@
 }
 .value span {
   font:
-    12px "Google Sans",
+    12px "Kasane Sans",
     sans-serif;
   color: #818679;
 }
@@ -653,7 +653,7 @@
   display: block;
   margin-bottom: 10px;
   font:
-    500 clamp(58px, 9vw, 104px) / 1 "Google Sans",
+    500 clamp(58px, 9vw, 104px) / 1 "Kasane Sans",
     sans-serif;
   letter-spacing: -0.06em;
 }
@@ -673,7 +673,7 @@
 .not-found-label {
   margin: 0;
   font:
-    500 20px "Google Sans",
+    500 20px "Kasane Sans",
     sans-serif;
   letter-spacing: 0.04em;
 }
@@ -693,7 +693,7 @@
   color: #fff;
   box-shadow: 0 12px 40px #0007;
   font:
-    600 11px "Google Sans",
+    600 11px "Kasane Sans",
     sans-serif;
   letter-spacing: 0.12em;
   transform: translateX(-50%);
@@ -815,7 +815,7 @@ body.animation-mode .nav-selection {
 }
 .contact-card h2 {
   font:
-    500 24px "Google Sans",
+    500 24px "Kasane Sans",
     sans-serif;
 }
 .contact-card p {
@@ -1002,15 +1002,14 @@ body.animation-mode .nav-selection {
   align-items: center;
   gap: clamp(14px, 2vw, 26px);
 }
-.act-heading h1 {
-  flex: none;
+.act-heading span {
+  font: inherit;
+  color: inherit;
 }
-.act-heading img {
-  width: clamp(98px, 16vw, 180px);
-  height: auto;
-  min-width: 0;
-  object-fit: contain;
-}
-:root[data-theme="dark"] .act-heading img {
-  filter: invert(1);
+@media (max-width: 480px) {
+  .page-hero h1.act-heading {
+    font-size: min(8vw, 36px);
+    gap: 0.42em;
+    flex-wrap: wrap;
+  }
 }

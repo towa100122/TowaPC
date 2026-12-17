@@ -11,8 +11,7 @@
 .legal-title {
   margin-bottom: 18px;
   font:
-    500 clamp(28px, 5vw, 46px) / 1.2 "Google Sans",
-    "Noto Sans JP",
+    500 clamp(28px, 5vw, 46px) / 1.2 "Kasane Sans",
     sans-serif;
   letter-spacing: -0.035em;
 }
@@ -26,8 +25,7 @@
 .legal-document section h2 {
   margin-bottom: 14px;
   font:
-    600 20px "Google Sans",
-    "Noto Sans JP",
+    600 20px "Kasane Sans",
     sans-serif;
 }
 .legal-document p + p,
