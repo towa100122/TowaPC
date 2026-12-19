@@ -1,6 +1,6 @@
 import { escapeHtml } from "./site-data.js";
 
-function inline(text) {
+function inline(text, origin = location.origin) {
   const pattern = /\[([^\]]+)\]\(([^)]+)\)/g;
   let html = "";
   let offset = 0;
@@ -9,11 +9,11 @@ function inline(text) {
     const source = match[2].trim();
     let url = "";
     try {
-      const parsed = new URL(source, location.origin);
+      const parsed = new URL(source, origin);
       if (["http:", "https:"].includes(parsed.protocol)) url = parsed.href;
     } catch {}
     if (url) {
-      const external = new URL(url).origin !== location.origin;
+      const external = new URL(url).origin !== origin;
       html += `<a href="${escapeHtml(url)}"${external ? ' target="_blank" rel="noopener"' : ""}>${escapeHtml(match[1])}</a>`;
     } else html += escapeHtml(match[1]);
     offset = match.index + match[0].length;
@@ -87,4 +87,23 @@ export function renderLegalMarkdown(source) {
     );
   }
   return output.join("");
+}
+
+export function renderArticleBody(body) {
+  return body
+    .replace(/\\n/g, "\n")
+    .split(/\r?\n\s*\r?\n/)
+    .map((block) => {
+      if (
+        /^###\s+[^\r\n]+$/.test(block) ||
+        block.split(/\r?\n/).every((line) => /^-\s+\S/.test(line))
+      ) {
+        return renderLegalMarkdown(block);
+      }
+      return `<p>${block
+        .split(/\r?\n/)
+        .map((line) => inline(line, "https://towapc.com"))
+        .join("<br>")}</p>`;
+    })
+    .join("");
 }

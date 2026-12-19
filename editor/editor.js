@@ -1,3 +1,4 @@
+import { setupWriting } from "./writing.js";
 const labels = {
   news: "お知らせ",
   act: "Act to（ブログ）",
@@ -91,10 +92,105 @@ function isDirty(name = current) {
   return saved.has(name) && saved.get(name) !== snapshot(name);
 }
 
+const isArticle = () => current === "act" || current === "news";
+const draftKey = () => "towapc-editor-draft:" + current;
+const draftOwners = new Set();
+
+function clearDraft() {
+  try {
+    localStorage.removeItem(draftKey());
+    draftOwners.delete(current);
+  } catch {
+    setStatus("ブラウザの下書きを削除できませんでした。");
+  }
+}
+
+function updateDraft(dirty) {
+  if (!dirty) {
+    if (draftOwners.has(current)) clearDraft();
+    return;
+  }
+  try {
+    if (!draftOwners.has(current) && localStorage.getItem(draftKey())) {
+      setStatus("以前の下書きがあるため、今回の変更は自動保存されません。");
+      return;
+    }
+    localStorage.setItem(
+      draftKey(),
+      JSON.stringify({
+        base: saved.get(current),
+        rows: state.datasets[current],
+        selected,
+        time: Date.now(),
+      }),
+    );
+    draftOwners.add(current);
+  } catch {
+    setStatus("下書きを保存できません。タブを閉じる前に保存してください。");
+  }
+}
+
+function showDraft() {
+  if (isDirty() || draftOwners.has(current)) return;
+  let draft;
+  try {
+    draft = JSON.parse(localStorage.getItem(draftKey()));
+  } catch {
+    return;
+  }
+  if (!Array.isArray(draft?.rows)) return;
+  const conflict = draft.base !== saved.get(current);
+  const notice = document.createElement("div");
+  notice.className = "draft-notice";
+  const message = document.createElement("span");
+  message.textContent =
+    new Date(draft.time).toLocaleString("ja-JP") +
+    " の下書きがあります。" +
+    (conflict
+      ? "保存済みのデータが変わったため、下書きを別ファイルで確認できます。"
+      : "");
+  const restore = document.createElement("button");
+  restore.type = "button";
+  restore.textContent = conflict ? "下書きをダウンロード" : "復元";
+  restore.onclick = () => {
+    if (conflict) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify(draft.rows, null, 2)], {
+          type: "application/json",
+        }),
+      );
+      a.download = current + "-draft.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      return;
+    }
+    if (isDirty() && !confirm("現在の未保存の変更を下書きで置き換えますか？"))
+      return;
+    state.datasets[current] = draft.rows;
+    selected = draft.selected || 0;
+    draftOwners.add(current);
+    render();
+  };
+  const discard = document.createElement("button");
+  discard.type = "button";
+  discard.textContent = "破棄";
+  discard.onclick = () => {
+    if (confirm("この下書きを破棄しますか？")) {
+      clearDraft();
+      render();
+    }
+  };
+  notice.append(message, restore, discard);
+  editor.append(notice);
+}
 function syncButtons() {
   const dirty = state && isDirty();
+  if (state && isArticle()) updateDraft(dirty);
   document.querySelector("#save-state").textContent = dirty
-    ? "未保存"
+    ? draftOwners.has(current)
+      ? "下書き保存済み（ブラウザ内）"
+      : "未保存"
     : state
       ? previewReady
         ? "保存済み"
@@ -253,6 +349,7 @@ function fieldControl(row, field, index, english = false) {
   }
   if (field === "body") control.rows = 10;
   wrapper.append(control);
+  if (field === "body") setupWriting(control, wrapper);
   if (hints[field] || (current === "history" && field === "color")) {
     const hint = document.createElement("small");
     hint.id = `${control.id}-hint`;
@@ -357,6 +454,7 @@ function render() {
   document.querySelector("#title").textContent = labels[current];
   document.querySelector("#file").textContent = `data/${state.files[current]}`;
   editor.replaceChildren();
+  if (isArticle()) showDraft();
   updatePreview();
   syncButtons();
   if (current in state.documents) {
@@ -527,6 +625,7 @@ async function saveCurrent(check = false) {
     body: JSON.stringify({ ...body, check }),
   });
   saved.set(current, snapshot(current));
+  if (isArticle() && draftOwners.has(current)) clearDraft();
   previewReady = result.preview.ok;
   if (check || !previewReady) showLog(result.preview.output, !previewReady);
   setStatus(

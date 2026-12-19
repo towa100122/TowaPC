@@ -319,3 +319,64 @@ details.english-fields:not([open]) {
   min-height: 240px;
   line-height: 1.75;
 }
+.writing-tools,
+.draft-notice {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.writing-tools button,
+.draft-notice button {
+  padding: 8px 12px;
+  background: #edf0e7;
+  color: #20231e;
+  font-size: 14px;
+  font-weight: 600;
+}
+.writing-tools button[aria-pressed="true"],
+.writing-tools button:hover,
+.draft-notice button:hover {
+  background: #283b2e;
+  color: #fff;
+}
+.writing-tools small {
+  margin-left: auto;
+}
+.writing-pane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.article-preview {
+  overflow-wrap: anywhere;
+  line-height: 1.85;
+  overflow: auto;
+  max-height: 60vh;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f6f7f2;
+}
+.article-preview a {
+  padding: 0;
+  color: #195c49;
+  background: transparent;
+  text-decoration: underline;
+}
+.article-preview :first-child {
+  margin-top: 0;
+}
+.draft-notice {
+  background: #fff6c2;
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.draft-notice span {
+  flex: 1 1 210px;
+}
+@media (min-width: 1050px) {
+  .writing-pane:has(.article-preview:not([hidden])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

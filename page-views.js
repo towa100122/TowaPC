@@ -5,7 +5,7 @@ import {
   safeImageSource,
   site,
 } from "./site-data.js";
-import { renderLegalMarkdown } from "./legal-markdown.js";
+import { renderArticleBody, renderLegalMarkdown } from "./legal-markdown.js";
 import { newsTagLabels, productTypeLabels } from "./site-schema.js";
 import { shareLinks, brandIcon, icon, image, textWithBreaks } from "./ui.js";
 
@@ -553,22 +553,6 @@ function contact() {
     </section>`;
 }
 
-function newsBody(body) {
-  return body
-    .replace(/\\n/g, "\n")
-    .split(/\r?\n\s*\r?\n/)
-    .map((block) => {
-      if (
-        /^###\s+[^\r\n]+$/.test(block) ||
-        block.split(/\r?\n/).every((line) => /^-\s+\S/.test(line))
-      ) {
-        return renderLegalMarkdown(block);
-      }
-      return `<p>${textWithBreaks(block)}</p>`;
-    })
-    .join("");
-}
-
 function articleTags(item) {
   return [
     ...new Set(
@@ -620,7 +604,7 @@ function detail(kind, id, language) {
   const copy = `<div class="detail-copy">
     <h2>${escapeHtml(title)}</h2>
     <div class="category detail-category"><time datetime="${escapeHtml(item.date.replaceAll(".", "-"))}">${escapeHtml(item.date)}</time>${newsBadge(item)}</div>
-    <div class="news-article-body">${newsBody(item.body)}</div>
+    <div class="news-article-body">${renderArticleBody(item.body)}</div>
     ${
       attachments.length
         ? `<section class="news-attachments" aria-label="添付ファイル"><h3>Attachments</h3>${attachments
