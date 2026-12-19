@@ -156,7 +156,7 @@
   background: url("/assets/hero-original.jpg") center/cover;
 }
 [data-author="制作ノート"] .blog-credit strong::before {
-  background-image: url("/assets/necobousainow-thumbnail.png");
+  background-image: url("/assets/necobousainow-thumbnail-v2.png");
 }
 .act-tag[data-tint] {
   font-size: 12px;
