@@ -274,3 +274,25 @@
   display: block;
   margin-top: 10px;
 }
+
+:root[data-theme="dark"] .blog-picker button,
+:root[data-theme="dark"] .demo-filters select {
+  background: #242922;
+  color: var(--ink);
+}
+:root[data-theme="dark"] .blog-picker [data-tint] {
+  background: color-mix(in srgb, var(--tint) 12%, #171916);
+  color: var(--tint);
+}
+:root[data-theme="dark"] .blog-picker button[aria-pressed="true"] {
+  background: var(--tint, #eef1e8);
+  color: #242822;
+  box-shadow: inset 0 0 10px #0005;
+}
+:root[data-theme="dark"] .badge.act-tag[data-tint] {
+  background: var(--tint);
+  color: #242822;
+}
+:root[data-theme="dark"][data-surface="monochrome"] [data-tint] {
+  --tint: #fff;
+}
