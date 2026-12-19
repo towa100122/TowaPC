@@ -12,7 +12,7 @@ const basePages = [
   ["join/index.html", "join", "", "Join"],
   ["members/index.html", "members", "", "Members"],
   ["products/index.html", "products", "", "Products"],
-  ["act/index.html", "act", "", "Act to"],
+  ["blog/index.html", "act", "", "Blog"],
   ["news/index.html", "news", "", "News"],
   ["privacy/index.html", "privacy", "", "Privacy Policy"],
   ["terms/index.html", "terms", "", "Terms of Service"],
@@ -34,7 +34,7 @@ export async function getPageDescriptors(root) {
   }
   const pages = [
     ...act.map(({ id, title }) => ({
-      file: "act/" + id + "/index.html",
+      file: "blog/" + id + "/index.html",
       route: "act",
       id,
       title,
@@ -64,10 +64,19 @@ export async function getPageDescriptors(root) {
 }
 
 export async function getRedirectDescriptors(root) {
+  const actIds = (await getPageDescriptors(root))
+    .filter((page) => page.route === "act" && page.language === "ja" && page.id)
+    .map((page) => page.id);
   const news = parseCsv(
     await readFile(resolve(root, "data/news.csv"), "utf8"),
   ).rows;
   return [
+    ...["", "en/"].flatMap((prefix) =>
+      ["", ...actIds.map((id) => id + "/")].map((part) => ({
+        file: prefix + "act/" + part + "index.html",
+        target: "/" + prefix + "blog/" + part,
+      })),
+    ),
     { file: "product/index.html", target: "/products/" },
     { file: "information/index.html", target: "/news/" },
     ...news.map((item) => ({

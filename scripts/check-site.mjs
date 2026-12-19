@@ -52,6 +52,7 @@ try {
 }
 
 const clientScripts = [
+  "blog.js",
   "analytics.js",
   "app-v2.js",
   "appearance-settings.js",
@@ -79,6 +80,7 @@ const serverScripts = [
   "scripts/sync-pages.mjs",
 ];
 const stylesheets = [
+  "styles/blog.css",
   "styles/foundation.css",
   "styles/home.css",
   "styles/content.css",
@@ -529,7 +531,14 @@ try {
   const expectedPages = new Set(
     pageFiles.map((page) => page.replaceAll("\\", "/")),
   );
-  for (const section of ["products", "news", "product", "information"]) {
+  for (const section of [
+    "products",
+    "news",
+    "product",
+    "information",
+    "blog",
+    "en/blog",
+  ]) {
     const entries = await readdir(resolve(root, section), {
       withFileTypes: true,
     });

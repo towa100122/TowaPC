@@ -1,7 +1,7 @@
 import { setupWriting } from "./writing.js";
 const labels = {
   news: "お知らせ",
-  act: "Act to（ブログ）",
+  act: "Blog（Act to）",
   products: "製品",
   site: "サイト基本情報",
   history: "沿革",
@@ -425,7 +425,7 @@ function fieldControl(row, field, index, english = false) {
 function updatePreview() {
   const targets = {
     news: "news/",
-    act: "act/",
+    act: "blog/",
     products: "products/",
     history: "about/",
     members: "members/",
@@ -440,7 +440,7 @@ function updatePreview() {
   const row = state.datasets[current]?.[selected];
   const path =
     ["news", "act"].includes(current) && /^[a-z0-9-]+$/.test(row?.id || "")
-      ? `${current}/${row.id}/`
+      ? `${targets[current]}${row.id}/`
       : current === "site" && row?.key === "joinUrl"
         ? "join/"
         : current === "site" && row?.key?.startsWith("about.")
@@ -551,7 +551,7 @@ async function load() {
   shortcuts.setAttribute("aria-label", "記事と製品");
   for (const [key, text] of [
     ["news", "News"],
-    ["act", "Act to"],
+    ["act", "Blog"],
     ["products", "Products"],
   ]) {
     const button = document.createElement("button");

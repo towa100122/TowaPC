@@ -176,6 +176,12 @@ const english = {
   全員: "All authors",
   "記事はまだありません。": "No posts yet.",
   "条件に合う記事がありません。": "No matching posts.",
+  前後の記事: "Adjacent posts",
+  記事一覧: "Articles",
+  記事を検索: "Search articles",
+  条件をクリア: "Clear filters",
+  前の記事: "Previous article",
+  次の記事: "Next article",
   記事一覧へ: "All posts",
   ほかの記事: "More posts",
   この記事の執筆者: "Written by",
@@ -290,7 +296,7 @@ export function translate(text, language = currentLanguage()) {
 }
 
 const localPath =
-  /^(?:\/(?:about|appearance|contact|cooperation|join|members|products|act|news|privacy|terms|sitetree)(?=\/|[?#]|$)|\/404\.html$|\/$)/;
+  /^(?:\/(?:about|appearance|contact|cooperation|join|members|products|blog|news|privacy|terms|sitetree)(?=\/|[?#]|$)|\/404\.html$|\/$)/;
 
 export function localizeHref(value, language = currentLanguage()) {
   if (language !== "en") return value;

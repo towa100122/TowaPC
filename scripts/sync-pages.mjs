@@ -27,6 +27,8 @@ const publicScriptFiles = [
   "accessibility-menu.js",
   "analytics.js",
   "app-v2.js",
+  "blog.js",
+  "styles/blog.css",
   "appearance-settings.js",
   "assets/theme-palettes.js",
   "cookie-consent.js",
@@ -79,7 +81,7 @@ function headerNavigation() {
     ["", "Home", "home"],
     ["products", "Products", "grid"],
     ["news", "News", "file"],
-    ["act", "Act to", "list"],
+    ["blog", "Blog", "list"],
     ["about", "About", "about"],
     ["contact", "Contact", "mail"],
   ];
@@ -183,7 +185,7 @@ function renderDocument(page) {
               })),
           },
           {
-            label: "Act to",
+            label: "Blog",
             links: localizedPages
               .filter((p) => p.route === "act" && p.id)
               .map(({ file, id, title }) => ({
@@ -228,6 +230,10 @@ function renderDocument(page) {
     "{{MENU_ICON}}": ui.icon("menu"),
     "{{MENU_CLOSE_ICON}}": ui.icon("close"),
     "{{BACK_TOP_ICON}}": ui.icon("up"),
+    "{{BLOG_ASSETS}}":
+      page.route === "act"
+        ? `<link rel="stylesheet" href="/styles/blog.css?v=${assetVersion}"><script type="module" src="/blog.js?v=${assetVersion}"></script>`
+        : "",
     "{{MAIN}}": body + homeLink,
     "{{FOOTER_LINKS}}": views.renderFooterLinks(),
     "{{FOOTER_CONTACTS}}": views.renderFooterContacts(),
@@ -286,19 +292,20 @@ function embeddedDataFor(page, content) {
 }
 
 function redirectDocument(target) {
+  const englishRedirect = target.startsWith("/en/");
   const url = new URL(target, location.origin).href;
   const safeUrl = escapeAttribute(url);
   return `<!doctype html>
-<html lang="ja">
+<html lang="${englishRedirect ? "en" : "ja"}">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>ページを移動しました — TowaPC</title>
+    <title>${englishRedirect ? "Page moved" : "ページを移動しました"} — TowaPC</title>
     <link rel="canonical" href="${safeUrl}">
     <meta http-equiv="refresh" content="0;url=${safeUrl}">
     <script>location.replace(${JSON.stringify(url)});</script>
   </head>
-  <body><p>ページを移動しました。<a href="${safeUrl}">新しいページを開く</a></p></body>
+  <body><p>ページを移動しました。<a href="${safeUrl}">${englishRedirect ? "Open the new page" : "新しいページを開く"}</a></p></body>
 </html>
 `;
 }
@@ -372,6 +379,8 @@ for (const section of [
   "information",
   "act",
   "en/act",
+  "blog",
+  "en/blog",
   "en/news",
 ]) {
   const sectionPath = resolve(root, section);

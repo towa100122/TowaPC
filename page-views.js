@@ -13,7 +13,7 @@ export const routes = [
   ["/", "Home"],
   ["/products", "Products"],
   ["/news", "News"],
-  ["/act", "Act to"],
+  ["/blog", "Blog"],
   ["/about", "About"],
   ["/cooperation", "Cooperation"],
   ["/members", "Members"],
@@ -147,10 +147,7 @@ export function newsResults(items, view) {
 }
 
 function newsBadge(item) {
-  if (item.author)
-    return articleTags(item)
-      .map((tag) => `<span class="badge act-tag">${escapeHtml(tag)}</span>`)
-      .join("");
+  if (item.author) return blogTags(item);
   const tag = String(item.tag || "").toLowerCase();
   return `<span class="badge ${escapeHtml(tag)}" data-tag="${escapeHtml(tag)}">${escapeHtml(newsTagLabels[tag] || item.tag)}</span>`;
 }
@@ -563,31 +560,83 @@ function articleTags(item) {
     ),
   ];
 }
-function act() {
-  const posts = [...site.act].sort((a, b) => b.date.localeCompare(a.date));
-  const options = (values) =>
-    [...new Set(values)]
-      .map(
-        (value) =>
-          `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`,
-      )
-      .join("");
-  return (
-    pageHero("Act to", "TowaPCのブログ", "act-hero") +
-    `<section class="section wrap news-section" data-act>
- ${
-   posts.length
-     ? `<div class="act-filters">
- <label>執筆者<select data-author><option value="">全員</option>${options(posts.map((p) => p.author))}</select></label>
- <label>タグ<select data-tags><option value="">すべて</option>${options(posts.flatMap(articleTags))}</select></label>
- </div>${newsCards(posts, "act")}<p role="status" hidden>条件に合う記事がありません。</p>`
-     : "<p>記事はまだありません。</p>"
- }</section>`
+function blogPosts() {
+  return [...site.act].sort((a, b) => b.date.localeCompare(a.date));
+}
+function tagTint(tag) {
+  const palette = ["写真", "日記", "開発", "防災", "デザイン"];
+  const known = palette.indexOf(tag);
+  if (known >= 0) return known;
+  return Array.from(tag).reduce(
+    (sum, char) => (sum * 31 + char.codePointAt(0)) % 5,
+    0,
   );
+}
+function blogTags(item, linked = false) {
+  return articleTags(item)
+    .map((tag) => {
+      const label = "#" + escapeHtml(tag);
+      const attributes = `class="badge act-tag" data-tint="${tagTint(tag)}"`;
+      return linked
+        ? `<a ${attributes} href="/blog/?tag=${encodeURIComponent(tag)}">${label}</a>`
+        : `<span ${attributes}>${label}</span>`;
+    })
+    .join("");
+}
+function authorIcon(name) {
+  const member = site.members.find((person) => person.name === name);
+  const src = safeImageSource(member?.image);
+  return src
+    ? `<img src="${escapeHtml(src)}" alt="" width="52" height="52">`
+    : icon("people");
+}
+function blogEntry(item) {
+  return `<a class="blog-entry news-card floating" data-author="${escapeHtml(item.author)}" data-tags="${escapeHtml(JSON.stringify(articleTags(item)))}" data-body="${escapeHtml(item.body)}" href="/blog/${escapeHtml(item.id)}/"${item.language === "ja" ? ' lang="ja"' : ""}>
+ <div class="blog-cover">${item.image ? image(item.image, "", "blog-photo") : icon("file")}</div>
+ <div class="blog-copy"><time>${escapeHtml(item.date)}</time><h2>${escapeHtml(item.title)}</h2><p>${newsExcerpt(item)}</p>
+ <div class="blog-credit"><strong>${authorIcon(item.author)}${escapeHtml(item.author)}</strong><div class="blog-tags">${blogTags(item)}</div></div></div></a>`;
+}
+function act() {
+  const posts = blogPosts();
+  const hero = pageHero("Act to", "TowaPCのブログ", "act-hero");
+  if (!posts.length)
+    return (
+      hero +
+      '<section class="section wrap news-section"><p>記事はまだありません。</p></section>'
+    );
+  const authors = [...new Set(posts.map((post) => post.author))];
+  const tags = [...new Set(posts.flatMap(articleTags))];
+  return (
+    hero +
+    `<section class="section wrap news-section" data-act>
+ <div class="blog-head"><h2 class="blog-heading">記事一覧</h2>
+ <label class="blog-search">${icon("search")}<input type="search" aria-label="記事を検索" placeholder="記事を検索" data-blog-search></label></div>
+ <div class="blog-filters">
+ <label>執筆者<select data-author><option value="">全員</option>${authors.map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("")}</select></label>
+ <div class="blog-picker" role="group" aria-label="タグ"><button type="button" data-pick="" aria-pressed="true">すべて</button>${tags.map((tag) => `<button type="button" data-tint="${tagTint(tag)}" data-pick="${escapeHtml(tag)}" aria-pressed="false">#${escapeHtml(tag)}</button>`).join("")}</div>
+ </div><div class="blog-results"><span role="status" data-count></span><button hidden type="button" data-reset>条件をクリア</button></div>
+ <div class="blog-feed">${posts.map(blogEntry).join("")}</div></section>`
+  );
+}
+function blogByline(item) {
+  return `<a class="act-byline" href="/blog/?author=${encodeURIComponent(item.author)}">${authorIcon(item.author)}
+ <span><small>この記事の執筆者</small><strong>${escapeHtml(item.author)}</strong></span>
+ <span class="author-posts">記事一覧 ${icon("right")}</span></a>`;
+}
+function adjacentArticles(item) {
+  const posts = blogPosts();
+  const index = posts.indexOf(item);
+  if (posts.length < 2) return "";
+  const link = (post, label) =>
+    post
+      ? `<a href="/blog/${escapeHtml(post.id)}/"><small>${label}</small><strong>${escapeHtml(post.title)}</strong></a>`
+      : "";
+  return `<nav class="blog-adjacent" aria-label="前後の記事">${link(posts[index + 1], "前の記事")}${link(posts[index - 1], "次の記事")}</nav>`;
 }
 function detail(kind, id, language) {
   if (!["act", "news"].includes(kind)) return missing();
   const blog = kind === "act";
+  const section = blog ? "blog" : kind;
   const item = site[kind].find((entry) => entry.id === id);
   if (!item) return missing();
   const links = parseRelatedLinks(item.links);
@@ -603,7 +652,7 @@ function detail(kind, id, language) {
   const title = item.title;
   const copy = `<div class="detail-copy">
     <h2>${escapeHtml(title)}</h2>
-    <div class="category detail-category"><time datetime="${escapeHtml(item.date.replaceAll(".", "-"))}">${escapeHtml(item.date)}</time>${newsBadge(item)}</div>
+    <div class="category detail-category"><time datetime="${escapeHtml(item.date.replaceAll(".", "-"))}">${escapeHtml(item.date)}</time>${blog ? blogTags(item, true) : newsBadge(item)}</div>
     <div class="news-article-body">${renderArticleBody(item.body)}</div>
     ${
       attachments.length
@@ -618,22 +667,30 @@ function detail(kind, id, language) {
             .join("")}</section>`
         : ""
     }
-    ${blog ? `<div class="act-byline"><span>この記事の執筆者</span><strong>${escapeHtml(item.author)}</strong></div>` : ""}
-    ${shareLinks(title, (language === "en" ? "/en" : "") + "/" + kind + "/" + id + "/")}
-    <div class="detail-actions">
-      <a class="text-link back-link" href="/${kind}/">${icon("left")} ${blog ? "記事一覧へ" : "一覧に戻る"}</a>
+    ${blog ? blogByline(item) : ""}
+    ${shareLinks(title, (language === "en" ? "/en" : "") + "/" + section + "/" + id + "/")}
+    ${blog ? adjacentArticles(item) : ""} <div class="detail-actions">
+      <a class="text-link back-link" href="/${section}/">${icon("left")} ${blog ? "記事一覧へ" : "一覧に戻る"}</a>
       ${linkButtons}
     </div>
   </div>`;
   const content = `${image(item.image, item.title, "article-image")}${copy}`;
   const moreLabel = blog ? "ほかの記事" : "ほかのお知らせ";
   const otherNews = site[kind].filter((entry) => entry.id !== id);
+  if (blog) {
+    const tags = new Set(articleTags(item));
+    const score = (post) =>
+      articleTags(post).filter((tag) => tags.has(tag)).length;
+    otherNews
+      .sort((a, b) => score(b) - score(a) || b.date.localeCompare(a.date))
+      .splice(4);
+  }
   const sidebar = otherNews.length
     ? `<aside class="article-sidebar" aria-label="${moreLabel}">
         <h2>${moreLabel}</h2>
         ${otherNews
           .map(
-            (entry) => `<a href="/${kind}/${escapeHtml(entry.id)}/">
+            (entry) => `<a href="/${section}/${escapeHtml(entry.id)}/">
               <strong>${escapeHtml(entry.title)}</strong>
               <span>${escapeHtml(entry.date)} ${newsBadge(entry)}</span>
             </a>`,
@@ -642,7 +699,7 @@ function detail(kind, id, language) {
       </aside>`
     : "";
   return `${blog ? pageHero("Act to", "TowaPCのブログ", "act-hero") : pageHero("News", "お知らせ")}
-    <section class="section wrap detail-layout">
+    <section class="section wrap detail-layout${blog ? " blog-reading" : ""}">
       <article class="article floating news-article">${item.language === "ja" ? `<p class="translated-content-note">This article is available in Japanese.</p><div lang="ja">${content}</div>` : content}</article>
       ${sidebar}
     </section>`;

@@ -32,7 +32,7 @@ const headerRoutes = [
   ["", "Home"],
   ["products", "Products"],
   ["news", "News"],
-  ["act", "Act to"],
+  ["blog", "Blog"],
   ["about", "About"],
   ["contact", "Contact"],
 ];
@@ -299,21 +299,6 @@ function setupSharing() {
   });
 }
 function setupPageControls() {
-  const filters = document.querySelector(".act-filters");
-  filters?.addEventListener("change", () => {
-    const author = filters.querySelector("[data-author]").value;
-    const tag = filters.querySelector("[data-tags]").value;
-    const cards = document.querySelectorAll("[data-act] .news-card");
-    for (const card of cards)
-      card.hidden = !!(
-        (author && author !== card.dataset.author) ||
-        (tag && !JSON.parse(card.dataset.tags).includes(tag))
-      );
-    document.querySelector("[data-act] [role=status]").hidden = [...cards].some(
-      (card) => !card.hidden,
-    );
-  });
-
   document.querySelectorAll("[data-filter]").forEach((button) => {
     button.addEventListener("click", () => filterProducts(button));
   });
