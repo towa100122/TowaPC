@@ -30,3 +30,12 @@ function setBlogLink() {
 }
 setBlogLink();
 new MutationObserver(setBlogLink).observe(footer, { childList: true });
+
+if (filters) {
+  const author = new URLSearchParams(location.search).get("author");
+  const select = filters.querySelector("select[data-author]");
+  if (author && [...select.options].some((option) => option.value === author)) {
+    select.value = author;
+    filters.dispatchEvent(new Event("change"));
+  }
+}
